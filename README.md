@@ -21,7 +21,7 @@ This is the first spin-wave interaction term predicted by F. J. Dyson ([Phys. Re
 
 This paper proves the $T^4$ term with remainder $o(T^4)$ for every fixed spin.
 
-[Paper (PDF)](paper/heisenberg-dyson-t4.pdf) · [Manuscript (Markdown, Chinese)](manuscript/heisenberg-dyson-t4.md) · [Verification record](verification/README.md)
+[Zenodo (DOI 10.5281/zenodo.25503021)](https://doi.org/10.5281/zenodo.25503021) · [Paper (PDF)](paper/heisenberg-dyson-t4.pdf) · [Manuscript (Markdown, Chinese)](manuscript/heisenberg-dyson-t4.md) · [Verification record](verification/README.md)
 
 The manuscript is in Chinese.
 
@@ -80,7 +80,7 @@ In our project this problem is rated **104.7/120, layer 6-low**, the screening s
 
 ## How to cite
 
-Shuo Zhang, *The first interaction term in the magnetization of the three-dimensional quantum Heisenberg ferromagnet*, preprint, version 1.0, Zenodo, 2026.
+Shuo Zhang, *The first interaction term in the magnetization of the three-dimensional quantum Heisenberg ferromagnet*, preprint, version 1.0, Zenodo, 2026. [doi:10.5281/zenodo.25503021](https://doi.org/10.5281/zenodo.25503021) (all versions: [doi:10.5281/zenodo.25503020](https://doi.org/10.5281/zenodo.25503020)).
 
 ## Building the PDF
 
