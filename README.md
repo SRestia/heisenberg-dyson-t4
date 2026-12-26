@@ -21,9 +21,9 @@ This is the first spin-wave interaction term predicted by F. J. Dyson ([Phys. Re
 
 This paper proves the $T^4$ term with remainder $o(T^4)$ for every fixed spin.
 
-[Zenodo (DOI 10.5281/zenodo.25503021)](https://doi.org/10.5281/zenodo.25503021) · [Paper (PDF)](paper/heisenberg-dyson-t4.pdf) · [Manuscript (Markdown, Chinese)](manuscript/heisenberg-dyson-t4.md) · [Verification record](verification/README.md)
+[Zenodo (DOI 10.5281/zenodo.25665908)](https://doi.org/10.5281/zenodo.25665908) · [Paper (PDF)](paper/heisenberg-dyson-t4.pdf) · [Manuscript (Markdown)](manuscript/heisenberg-dyson-t4.md) · [Chinese original](manuscript/zh/heisenberg-dyson-t4.md) · [Verification record](verification/README.md)
 
-The manuscript is in Chinese.
+The paper is in English. Version 1.1 (27 December 2026) translates version 1.0, which was in Chinese. The mathematics is unchanged, and the Chinese original is kept in [`manuscript/zh/`](manuscript/zh/).
 
 ## Dependence on the OpenAI preprints
 
@@ -75,16 +75,16 @@ In our project this problem is rated **104.7/120, layer 6-low**, the screening s
 |---|---|
 | **Shuo Zhang** (author, [ORCID 0009-0001-3612-7703](https://orcid.org/0009-0001-3612-7703)) | Selected the problem, designed the research process and its acceptance standards, and made the strategic decisions |
 | **GPT** (OpenAI; GPT-6.3 Astra) | Found the route and wrote the proof, the paper and the revisions; independent final review; prior-art search |
-| **Claude** (Anthropic; Opus 5.5) | Independent final review; prior-art search; release |
+| **Claude** (Anthropic; Opus 5.5) | Independent final review; prior-art search; English translation; release |
 | **Gemini** (Google) | Problem screening |
 
 ## How to cite
 
-Shuo Zhang, *The first interaction term in the magnetization of the three-dimensional quantum Heisenberg ferromagnet*, preprint, version 1.0, Zenodo, 2026. [doi:10.5281/zenodo.25503021](https://doi.org/10.5281/zenodo.25503021) (all versions: [doi:10.5281/zenodo.25503020](https://doi.org/10.5281/zenodo.25503020)).
+Shuo Zhang, *The first interaction term in the magnetization of the three-dimensional quantum Heisenberg ferromagnet*, preprint, version 1.1, Zenodo, 2026. [doi:10.5281/zenodo.25665908](https://doi.org/10.5281/zenodo.25665908) (all versions: [doi:10.5281/zenodo.25503020](https://doi.org/10.5281/zenodo.25503020)).
 
 ## Building the PDF
 
-`paper/build.py` converts `manuscript/heisenberg-dyson-t4.md` to LaTeX, compiles it twice with XeLaTeX and adds the running heads. It needs MiKTeX or TeX Live with xeCJK, the fonts SimSun, Microsoft YaHei and Cambria, and the Python packages pymupdf, reportlab and Pillow.
+`paper/build.py` typesets `manuscript/heisenberg-dyson-t4.md` with pandoc and XeLaTeX.
 
     cd paper
     python build.py

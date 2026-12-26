@@ -1,12 +1,12 @@
-# 三维量子 Heisenberg 铁磁体的首个磁化相互作用项
+# The first interaction term in the magnetization of the three-dimensional quantum Heisenberg ferromagnet
 
-**简单立方晶格，固定自旋，零场右导数**
+**Simple cubic lattice, fixed spin, right derivative at zero field**
 
-Shuo Zhang（独立研究者，ORCID 0009-0001-3612-7703）· 2026 年 12 月 22 日预印本
+Shuo Zhang (independent researcher, ORCID 0009-0001-3612-7703) · Preprint, 22 December 2026
 
-## 问题和结论
+## Problem and result
 
-取 $S\in\{\frac12,1,\frac32,\ldots\}$，每条无向最近邻边计一次。令
+Take $S\in\{\frac12,1,\frac32,\ldots\}$ and count each undirected nearest-neighbor edge once. Let
 $$
  H_\Lambda=\sum_{\{x,y\}\subset\Lambda,\ |x-y|_1=1}
  (S^2-\mathbf S_x\cdot\mathbf S_y),\qquad
@@ -14,518 +14,517 @@ $$
  \lim_{\Lambda\uparrow\mathbb Z^3}\frac{T}{|\Lambda|}
  \log\operatorname{Tr}\exp\{(-H_\Lambda+h\sum_x S_x^z)/T\}\right|_{h=0}.
 $$
-下文 $\int_p$ 指 $[-\pi,\pi)^3$ 上的概率 Haar 积分。设 $l=2S$，
-$\epsilon_p=l\sum_i(1-\cos p_i)$，$b_p=(e^{\epsilon_p/T}-1)^{-1}$，$\rho=\rho_{\rm free,S}(T)=\int_p b_p$。
-定义
+Below, $\int_p$ denotes the probability Haar integral on $[-\pi,\pi)^3$. Set $l=2S$,
+$\epsilon_p=l\sum_i(1-\cos p_i)$, $b_p=(e^{\epsilon_p/T}-1)^{-1}$, $\rho=\rho_{\rm free,S}(T)=\int_p b_p$.
+Define
 $$
 g(z)=\int_p\frac{\cos(p\cdot z)}{2\sum_{i=1}^3(1-\cos p_i)},\qquad
 \alpha=6g(0)-1,\qquad \Gamma=6[g(e_1)-g(e_1+e_2)] .
 $$
-**定理。** 在上述约定下，对每个固定 $S$，
+**Theorem.** Under the above conventions, for each fixed $S$,
 $$
 \boxed{\displaystyle
 \lim_{T\downarrow0}\frac{S-m_S(T)-\rho}{T^4}=
 \frac{3\zeta(3/2)\zeta(5/2)}{512\pi^3 S^5}
 \left(1+\frac{\alpha}{3S}+\frac{4\Gamma}{3(2S-\Gamma)}\right).}
 $$
-保留晶格积分并精确求解 Dyson 的双体散射方程，得到的四阶系数与上式相同。以 $S=1/2$ 为例，括号为 $1.6473926582\ldots$。只将 $\Gamma$ 换成 $1/5$ 得 $1.67759\ldots$，同时取 $\alpha=0.52$、$\Gamma=1/5$ 则得到 Dyson 文中列出的 $1.68$。本文扣除完整的 $\rho$，其中已包含所有单粒子晶格修正。
+Keeping the lattice integrals and solving Dyson's two-body scattering equation exactly gives the same fourth-order coefficient as the formula above. For example, for $S=1/2$ the bracket equals $1.6473926582\ldots$. Replacing only $\Gamma$ by $1/5$ gives $1.67759\ldots$, while taking both $\alpha=0.52$ and $\Gamma=1/5$ gives the value $1.68$ listed in Dyson's paper. Here we subtract the full $\rho$, which already contains all one-particle lattice corrections.
 
-## 证明路线
+## Route of the proof
 
-用 $\lambda=\sqrt T$ 记小参数。取正场极限态，使磁化亏损等于单格下自旋数的期望 $\bar n$。将归一化升自旋 $a_x$ 视为湮灭算符，记其等时动量谱为 $\mu$。两个交换子把 $\mu$ 拆为 Bose 项、能量的一阶修正和正余量。余量是自旋电流的谱积分，必须同时处理三种尺度。
+We write $\lambda=\sqrt T$ for the small parameter. We take a limiting state from positive field, so that the magnetization deficit equals the expectation $\bar n$ of the number of down spins at a single site. We regard the normalized raising operator $a_x$ as an annihilation operator and denote its equal-time momentum spectrum by $\mu$. Two commutators split $\mu$ into a Bose term, a first-order correction to the energy, and a positive remainder. The remainder is a spectral integral of the spin current, and three kinds of scales must be treated simultaneously.
 
-* **原点附近。** 正场钉扎的交换圈表示给任意固定阶的同刻粒数矩。对双插入作开弧求和，通过余子式与流改道得静态界 (2)。它控制半径 $\lambda^{3.1}$ 的整个球，包括可能的原点原子。
-* **热动量和较软的环带。** 排斥热核、混合虚时间粒数矩和一次 KMS 分部积分控制电流。余量到 $\lambda^8$ 阶只留下两创造子的真空收缩。相对排斥游走从 $e_1$ 到 $\{\pm e_1\}$ 的总占时 $G$ 因此进入系数。先作粗估可得 $\|\mu-b_p\,dp/l\|_{\rm TV}=O(\lambda^6)$，再确定 (21)，无须已有的磁化渐近。
-* **高动量。** 先将两湮灭子的接触配对比较到 (23)，再由谱积分 (24) 得高动量质量 $2\rho^2/l^3+o(\lambda^8)$。它是 $\lambda^6$ 阶，须与磁化计数及零阶交换子的修正一起抵消。高通粗估和这个精算相互独立。
+* **Near the origin.** The cycle representation of the exchange process with positive-field pinning gives same-time particle-number moments of any fixed order. We sum over open arcs for the double insertion and obtain the static bound (2) through cofactors and flow rerouting. It controls the whole ball of radius $\lambda^{3.1}$, including a possible atom at the origin.
+* **Thermal momenta and softer annuli.** The current is controlled by the repulsive heat kernel, mixed imaginary-time particle-number moments, and one KMS integration by parts. To order $\lambda^8$ the remainder leaves only the vacuum contraction of two creation operators. The total occupation time $G$ of the relative repulsive walk from $e_1$ to $\{\pm e_1\}$ therefore enters the coefficient. A preliminary rough estimate gives $\|\mu-b_p\,dp/l\|_{\rm TV}=O(\lambda^6)$, and then (21) is determined, without any previously known asymptotics of the magnetization.
+* **High momenta.** We first compare the contact pairing of two annihilation operators to (23), and then obtain from the spectral integral (24) the high-momentum mass $2\rho^2/l^3+o(\lambda^8)$. It is of order $\lambda^6$ and must be cancelled together with the corrections to the magnetization count and to the zeroth-order commutator. The rough high-pass estimate and this precise computation are independent of each other.
 
-§1 列出并使用上游钉扎和几何定理，§2 的相同概率输入均可由 §1 取得。§§3–8 给出本题的分析论证。§9 将 $G$ 化为晶格积分并另行核对 Dyson。§9.2–9.4 的历史对照和数值核验不参与极限的证明。除所列外部定理外，所用的一般工具包括谱定理、Schatten Hölder 不等式、有限图 Markov 半群与 Fourier 分析。附录 A 另证本题所需的钉扎输入，以便不依赖上游定理复核。该路线与正文共用 §1.3 的能量估计、§§2.2–2.3 的有限图恒等式及 §§2.4–2.4a 的确定性几何。正文可独立于附录阅读。
+§1 lists and uses the upstream pinning and geometric theorems, and the identical probabilistic inputs of §2 can all be obtained from §1. §§3–8 give the analytic argument for the present problem. §9 reduces $G$ to lattice integrals and separately checks against Dyson. The historical comparison and numerical verification in §§9.2–9.4 take no part in the proof of the limit. Apart from the external theorems listed, the general tools used include the spectral theorem, the Schatten Hölder inequality, Markov semigroups on finite graphs, and Fourier analysis. Appendix A gives a separate proof of the pinning input needed here, so that the result can be checked without relying on the upstream theorems. That route shares with the main text the energy estimate of §1.3, the finite-graph identities of §§2.2–2.3, and the deterministic geometry of §§2.4–2.4a. The main text can be read independently of the appendix.
 
-### 统一约定
+### General conventions
 
-所有常数允许依赖 $l$ 和所取的固定阶。取充分小且与温度无关的 $\delta>0$，
+All constants are allowed to depend on $l$ and on the fixed order chosen. Take $\delta>0$ sufficiently small and independent of the temperature, and set
 $$
  K_0=\lambda^{1-\delta},\quad t_*=\lambda^{-2+\delta},\quad
  s_1=\lambda^{-2+3\delta/2},\quad s_0=\lambda^{-2+3\delta}.
 $$
-符号 $\lesssim_*$ 或 $O_*$ 只允许多出 $\lambda^{-C\delta}$ 及固定次对数，指数系数 $C$ 与 $\delta$ 无关。允许依赖 $\delta$ 的高阶粒数矩只用于截尾或插值。先看有限次下游估计的无损幂余量，再选 $\delta$，最后选截尾和插值阶数。§8 的临界壳求和只用无星号界。下文的“真空收缩”指全上态矩阵元，发生收缩后其余算符仍在实际热态中取期望。
+The symbols $\lesssim_*$ and $O_*$ allow only an extra factor $\lambda^{-C\delta}$ and a fixed power of the logarithm, where the coefficient $C$ in the exponent is independent of $\delta$. High-order particle-number moments whose constants may depend on $\delta$ are used only for tail truncation or interpolation. We first look at the lossless power margins of the finitely many downstream estimates, then choose $\delta$, and finally choose the orders of truncation and interpolation. The summation over critical shells in §8 uses only unstarred bounds. Below, "vacuum contraction" refers to the matrix element in the all-up state; after a contraction the remaining operators are still averaged in the actual thermal state.
 
-## 1  取极限与同刻矩
+## 1  Taking limits and same-time moments
 
-### 1.1  钉扎和热力学极限
+### 1.1  Pinning and the thermodynamic limit
 
-在立方体内每格引入 $l$ 个自旋 $1/2$ 槽。用 $T_{ij}$ 表示换位，$i\sim j$ 表示槽所在格最近邻。未投影哈密顿量 $\sum_{\{i,j\}:i\sim j}(I-T_{ij})/2$ 限制到各格对称子空间恰为题给哈密顿量。因为交换和与各格排列可交换，在时间圆一处作各格内独立均匀排列平均即实现对称投影。各无向槽边独立以速率 $1/2$ 换位，期望即给热半群。
+At each site of a cube introduce $l$ spin-$1/2$ slots. Let $T_{ij}$ denote the transposition, and let $i\sim j$ mean that the sites of the slots are nearest neighbors. The unprojected Hamiltonian $\sum_{\{i,j\}:i\sim j}(I-T_{ij})/2$, restricted to the symmetric subspace at each site, is exactly the given Hamiltonian. Since the exchange sum commutes with the permutations at each site, the symmetric projection is realized by averaging, at one point of the time circle, over independent uniform permutations within each site. Each undirected slot edge undergoes transpositions independently at rate $1/2$, and the expectation gives the heat semigroup.
 
-记 $D_0$ 为最外层所有槽全时段上钉。在内部的量子系统中，这相当于把哈密顿量压缩到边界全上态，每条接边界的格边变成内部端点上的 $S n_x$，其中 $n_x=S-S_x^z$。确实，每一时段的 Poisson 展开只保留经每次换位后边界仍全上的着色，等价于在每次换位两侧作此压缩。也可用稠密切点的乘积极限。内点正场写为 $h\sum_x n_x$，相差的常数在取压力时还原。令每个内槽独立以强度 $h$ 加上钉。对给定着色，所有钉均避开下色部分的概率正是场权。该表示对指定非负矩阵元的局域插入同样成立。固定额外有限钉集合 $F$，置 $D=D_0\cup F$，以 $\mathbb P_D$ 表示 Poisson 和缝排列基准测度按 $2^{c_D}$ 重加权的概率，$c_D$ 为避开 $D$ 的圈数，记这些圈之并为 $B_D$。圈遇钉时全上，余圈各独立公平取色。随机加钉需按各 $D$ 的配分函数再加权，故对 $D$ 一致的线性界可直接混合。
+Let $D_0$ denote up pins on all slots of the outermost layer for the whole time period. In the interior quantum system this amounts to compressing the Hamiltonian to the all-up state on the boundary, and each site edge touching the boundary becomes $S n_x$ at its interior endpoint, where $n_x=S-S_x^z$. Indeed, in each time interval the Poisson expansion keeps only the colorings for which the boundary is still all up after every transposition, which is equivalent to applying this compression on both sides of each transposition. One may also use the product limit over dense cut points. The positive field at interior sites is written as $h\sum_x n_x$, and the constant by which it differs is restored when the pressure is taken. Let each interior slot independently receive up pins with intensity $h$. For a given coloring, the probability that all pins avoid the down-colored part is exactly the field weight. This representation also holds for local insertions with specified nonnegative matrix elements. Fix an additional finite pin set $F$, put $D=D_0\cup F$, and let $\mathbb P_D$ denote the probability obtained by reweighting the reference measure of the Poisson process and seam permutations by $2^{c_D}$, where $c_D$ is the number of cycles avoiding $D$; denote the union of these cycles by $B_D$. A cycle that meets a pin is all up, and the remaining cycles are colored independently and fairly. Random added pins must be further weighted by the partition function of each $D$, so linear bounds uniform in $D$ can be mixed directly.
 
-用 $p_\Lambda(h)=(\beta |\Lambda|)^{-1}\log\operatorname{Tr} e^{-\beta(H_\Lambda-hM_\Lambda)}$，$M_\Lambda=\sum_x S_x^z$。边界固定时可保留其确定场项。删除边界相接各边后，固定和不固定的差只剩边界格，恢复各边的对数迹变化至多 $\beta$ 乘所加算符范数。故二者压力差 $O_{\beta,h}(|\partial\Lambda|/|\Lambda|)$。同样分块后删去跨块边给出热力学极限 $p$。先在 $p$ 可微的正场取体积极限。压缩 Gibbs 态作各格平移平均并取局域弱极限，所得态满足 $\omega_h(S_x^z)=p'(h)$，这是由凸函数差商夹逼得到。然后沿可微点 $h\downarrow0$ 再取子列，凸性给出
+We use $p_\Lambda(h)=(\beta |\Lambda|)^{-1}\log\operatorname{Tr} e^{-\beta(H_\Lambda-hM_\Lambda)}$, $M_\Lambda=\sum_x S_x^z$. When the boundary is fixed, its deterministic field term may be kept. After deleting the edges attached to the boundary, the fixed and unfixed versions differ only in the boundary sites, and restoring each edge changes the logarithm of the trace by at most $\beta$ times the norm of the added operator. Hence the two pressures differ by $O_{\beta,h}(|\partial\Lambda|/|\Lambda|)$. In the same way, partitioning into blocks and deleting the edges between blocks gives the thermodynamic limit $p$. We first take the volume limit at a positive field at which $p$ is differentiable. Average the compressed Gibbs state over site translations and take a local weak limit. The resulting state satisfies $\omega_h(S_x^z)=p'(h)$, which follows by squeezing between difference quotients of convex functions. We then take a further subsequence along differentiability points $h\downarrow0$, and convexity gives
 $$
 \omega(n_x)=S-p'_+(0)=S-m_S(T).
 $$
-平均时可将体积外补全上态，局域量落在边界附近所占比例趋于零。极限平移、立方群及绕 $z$ 轴旋转不变。
+In the averaging, the exterior of the volume may be filled with the all-up state, and the proportion of translations for which a local observable falls near the boundary tends to zero. The limit is invariant under translations, the cubic group, and rotations about the $z$ axis.
 
-以下给出所用 KMS 性质的取极限细节。实时间演化取 $\alpha_t(C)=e^{-itH}Ce^{itH}$。局域初值支撑有 $q$ 个点时，第 $j$ 次对易展开每步至多增加一个支撑点，范数和受 $\|C\|_{\rm op} C_0^j(q+j)!/q!$ 控制，对 $0\le h\le 1$ 一致。实时间小区间的 Taylor 余项由酉性及同一界控制，固定阶只用有限邻域。迭代小区间并用等距性，就得任意有界实时间区间上的局域逼近、远离边界的一致收敛及对场的连续性。因此所有有界实时间多点函数在上述取极限下收敛，且态平稳。令 $e^{it\tau}$ 为 GNS 中的实现，$\tau C\Omega=[C,H]\Omega$。下文省略 $\Omega$，$\|C\|^2=\omega(C^\dagger C)$。
+We now give the details of passing to the limit in the KMS properties that are used. The real-time evolution is taken as $\alpha_t(C)=e^{-itH}Ce^{itH}$. When the support of the local initial value has $q$ points, each step of the $j$-th commutator expansion adds at most one support point, and the sum of norms is controlled by $\|C\|_{\rm op} C_0^j(q+j)!/q!$, uniformly for $0\le h\le 1$. The Taylor remainder on a small real-time interval is controlled by unitarity and the same bound, and a fixed order uses only a finite neighborhood. Iterating over small intervals and using isometry, we obtain local approximation on any bounded real-time interval, uniform convergence away from the boundary, and continuity in the field. Therefore all bounded real-time multi-point functions converge under the above limits, and the state is stationary. Let $e^{it\tau}$ be the implementation in the GNS representation, $\tau C\Omega=[C,H]\Omega$. Below we omit $\Omega$, and $\|C\|^2=\omega(C^\dagger C)$.
 
-有限体积的向量模型是 $C\rho_\Lambda^{1/2}$，$\rho_\Lambda$ 为归一 Gibbs 矩阵，$\tau$ 为右乘能量减左乘能量。局域 $C$ 的能量谱测度和 $C^\dagger$ 的反射谱由权 $e^{\beta t}$ 互换，实时间收敛给出测度弱收敛，在紧谱区上取极限后再穷竭得同一恒等式。平移谱同时取反的版本也成立，可先对局域平移和极化，再用环面三角多项式稠密性。这也证明零场 KMS 条件所需的二点条带关系。条带内部虚时间量及时间积分可直接截断谱取极限，两端由总质量控制。
+The finite-volume vector model is $C\rho_\Lambda^{1/2}$, where $\rho_\Lambda$ is the normalized Gibbs matrix and $\tau$ is right multiplication by the energy minus left multiplication by the energy. The energy spectral measure of a local $C$ and the reflected spectrum of $C^\dagger$ are interchanged by the weight $e^{\beta t}$. Real-time convergence gives weak convergence of the measures, and taking the limit on compact spectral regions and then exhausting yields the same identity. The version in which the translation spectrum is simultaneously reversed also holds; one can first polarize local translation sums and then use the density of trigonometric polynomials on the torus. This also proves the two-point strip relation needed for the zero-field KMS condition. Imaginary-time quantities and time integrals inside the strip can be passed to the limit directly by truncating the spectrum, with the two ends controlled by the total mass.
 
-更一般地，对局域或准局域有界 $C_i$ 和非负 $t_i$ 有
+More generally, for local or quasilocal bounded $C_i$ and nonnegative $t_i$ we have
 $$
 \|e^{t_0\tau} C_1 e^{t_1\tau}\cdots e^{t_{m-1}\tau} C_m\Omega\|
 \le\prod_i\|C_i\|_{\rm op},\qquad \sum t_i\le\beta/2.
 $$
-有限体积中把 Gibbs 矩阵的各次幂分配到相邻算符之间，指数为 $t_i/\beta$ 及 $1/2-\sum t_i/\beta$，应用 Schatten Hölder。为传到极限，可由右向左归纳。每加入一个有界算符，含此前向量的实时间矩阵元收敛由此前向量的实时间多项式逼近及等距性得出。每加入正指数 $e^{t\tau}$ 且尚有条带余量时，在正谱端以有限体积更大指数的一致界、负谱端以指数衰减截尾。在紧区间用连续截断乘子，其光滑版本可由实时间 Fourier 积分逼近，因而所得向量可在范数中一致逼近至任意精度。此处一致指极限及足够大的体积，平移平均可用有限直和，先在远离边界的中心处理。端点 $\sum t_i=\beta/2$ 只需范数上界，由单调截断正谱或 Fatou 引理得到。准局域版本用算符范数近似。特别 $\|e^{\beta\tau/2}C\|=\|C^\dagger\|$。
+In finite volume, distribute the powers of the Gibbs matrix between adjacent operators, with exponents $t_i/\beta$ and $1/2-\sum t_i/\beta$, and apply Schatten Hölder. To pass to the limit, we can argue by induction from right to left. Each time a bounded operator is added, the convergence of real-time matrix elements containing the previous vector follows from approximation of the previous vector by real-time polynomials and from isometry. Each time a positive exponential $e^{t\tau}$ is added and some strip margin remains, truncate the positive spectral end by the uniform bound with a larger exponent in finite volume, and the negative spectral end by exponential decay. On compact intervals use continuous cutoff multipliers, whose smooth versions can be approximated by real-time Fourier integrals; the resulting vector can therefore be uniformly approximated in norm to arbitrary accuracy. Here uniformity refers to the limit and to sufficiently large volumes; translation averages can be handled by finite direct sums, treating first the centers that are far from the boundary. The endpoint $\sum t_i=\beta/2$ requires only an upper bound on the norm, which is obtained by monotone truncation of the positive spectrum or from Fatou's lemma. The quasilocal version is obtained by approximation in operator norm. In particular, $\|e^{\beta\tau/2}C\|=\|C^\dagger\|$.
 
-### 1.2  外部输入及适用范围
+### 1.2  External inputs and their range of validity
 
-正文的外部概率定理取自 OpenAI 预印本 [Spontaneous magnetization in the quantum Heisenberg ferromagnet，2026-09-24，以下称 P](https://github.com/openai/math/blob/main/preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026/paper.pdf)。下文页码按该版本的纸面页码。固定阶推广沿用预印本 [The first lattice correction to Bloch's law，2026-10-05](https://github.com/openai/math/blob/main/preprints/The-first-lattice-correction-to-Blochs-law-October-5-2026/first-lattice-correction-bloch-law.pdf) （下称 O）命题 4.2 的能量论证，细节见 §1.3。O 的该命题只陈述到六点。具体使用 P 的以下结果，均作外部定理。
+The external probabilistic theorems of the main text are taken from the OpenAI preprint [Spontaneous magnetization in the quantum Heisenberg ferromagnet, 2026-09-24, hereafter P](https://github.com/openai/math/blob/main/preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026/paper.pdf). Page numbers below are the printed page numbers of that version. The extension to fixed order follows the energy argument of Proposition 4.2 of the preprint [The first lattice correction to Bloch's law, 2026-10-05](https://github.com/openai/math/blob/main/preprints/The-first-lattice-correction-to-Blochs-law-October-5-2026/first-lattice-correction-bloch-law.pdf) (hereafter O); see §1.3 for details. That proposition of O is stated only up to six points. Specifically, we use the following results of P, all as external theorems.
 
-* P 命题 3.1、引理 4.4（第 11、22 页）。任取与 $D$ 不交的有限同刻槽集 $T_0$，$m=|T_0|$，令 $P'=D\cup T_0$，则
+* P, Proposition 3.1 and Lemma 4.4 (pages 11 and 22). For any finite same-time slot set $T_0$ disjoint from $D$, with $m=|T_0|$, let $P'=D\cup T_0$. Then
 $$
 \mathbb P_D(T_0\subset B_D)\le(2r)^m,\qquad
 mr=\sum_{j\in T_0}\mathbb E_{P'} q_j .
 $$
-在 $\mathbb P_{P'}$ 下露出 $B_{P'}$ 诸轨道，剩余槽称洞。$q_j$ 是从 $j$ 出发沿洞游走，在严格正时长先于 $D$ 命中 $T_0$ 的概率。每圈时间重采新的随机性，洞间边速率 $1/2$，跨障碍交换强制搬运，过缝在每格剩余槽间作均匀补全。这里没有测试集增长条件。
-* P 定理 7.5、命题 5.4 及其证明（第 25、28、45 页）。取 $p=(5/\beta)^{10/11}$，网格含零、所有额外钉及查询时刻，网格间距不超过 $p^{12}$。定理 7.5 给的是关于**稀疏**测试集的假设 $I_p(P')$，但其钉集允许任意多个额外网格钉。于是对任意锚点 $x$，半径 $R$ 足够大，每个确定时刻关于 $x$ 非正则的概率至多
+Under $\mathbb P_{P'}$, expose the trajectories of $B_{P'}$ and call the remaining slots holes. Here $q_j$ is the probability that the walk along holes started from $j$ hits $T_0$ before $D$ at a strictly positive duration. Fresh randomness is resampled on each turn around the time circle, edges between holes have rate $1/2$, exchanges across obstacles force a transport, and at the seam a uniform completion is made among the remaining slots of each site. There is no growth condition on the test set here.
+* P, Theorem 7.5 and Proposition 5.4 with its proof (pages 25, 28, 45). Take $p=(5/\beta)^{10/11}$ and a grid containing zero, all additional pins, and the query time, with grid spacing at most $p^{12}$. Theorem 7.5 gives the hypothesis $I_p(P')$ about **sparse** test sets, but its pin set may contain arbitrarily many additional grid pins. Hence for any anchor $x$ and radius $R$ sufficiently large, at each deterministic time the probability of being irregular with respect to $x$ is at most
 $$
 C R^3 p^6+C e^{-cR^\xi},\qquad \xi>0 .
 $$
-正则指 $B_{11R}(x)$ 内每个中心的固定半径 $M_*$ 球内都少于六个全阻塞格，且每个距 $x$ 为 $b>10R$ 的全阻塞格，其阻塞簇关于该格的半径至多 $(1+b)^{1/300}$。距离为最大范数，簇以最大范数八步连接。第二条件单独失败概率至多后一项。体积外所有槽延拓成洞。此估计也适用于 $D$ 本身和任意加钉 $D+i$。
-* P 命题 5.6、6.2（第 29–30、35–36 页）。正则时，支撑于 $B_R(x)$ 的非负洞函数满足 $\|v\|_2^{10/3}\le C\mathcal E(v)\|v\|_1^{4/3}$，$\mathcal E(v)=\frac12\sum_{\text{洞边}}|v_i-v_j|^2$，无向边计一次。从球内每个洞 $a$ 有单位流到无穷远，距 $a$ 为 $b$ 的边上流量至多 $C(1+b)^{-199/100}$。在 $b\le R$ 可改为 $C(1+b)^{-2}$。最后这一点从该命题的构造直接导出，原格流已有平方反比衰减，进入此范围的改道边离原边至多固定常数。确实其式 (6.5) 后的远簇包围盒离锚点至少 $9R$，近簇直径一致有界，故取代 (6.8) 的计数为常数。连接指定槽的附加路径也一致有界。
+Regular means that the ball of fixed radius $M_*$ around each center in $B_{11R}(x)$ contains fewer than six fully blocked sites, and that for each fully blocked site at distance $b>10R$ from $x$, its blocked cluster has radius at most $(1+b)^{1/300}$ about that site. Distances are in the maximum norm, and clusters are connected by maximum-norm steps of eight. The probability that the second condition alone fails is at most the last term. All slots outside the volume are extended as holes. This estimate also applies to $D$ itself and to any $D+i$ with an added pin.
+* P, Propositions 5.6 and 6.2 (pages 29–30, 35–36). In the regular case, a nonnegative function on holes supported in $B_R(x)$ satisfies $\|v\|_2^{10/3}\le C\mathcal E(v)\|v\|_1^{4/3}$, $\mathcal E(v)=\frac12\sum_{\text{hole edges}}|v_i-v_j|^2$, with each undirected edge counted once. From each hole $a$ in the ball there is a unit flow to infinity whose flow on edges at distance $b$ from $a$ is at most $C(1+b)^{-199/100}$. For $b\le R$ this can be replaced by $C(1+b)^{-2}$. This last point follows directly from the construction in that proposition: the original lattice flow already has inverse-square decay, and the rerouted edges entering this range are at most a fixed constant away from the original edges. Indeed, the enclosing boxes of the far clusters after its equation (6.5) are at distance at least $9R$ from the anchor, and the near clusters have uniformly bounded diameter, so the count replacing (6.8) is a constant. The additional path connecting a specified slot is also uniformly bounded.
 
-### 1.3  同刻稀疏性的固定阶推广
+### 1.3  Fixed-order extension of same-time sparsity
 
-固定上面的露出，$U$ 为从测试时刻到下一周期的正向洞核，仅在边界杀死，按列传递，即 $U_{ij}$ 为从 $j$ 到 $i$ 的未杀质量。因而质量向前用 $U$，命中概率向后用 $U^*$，与 P 引理 4.5 及式 (7.2) 一致。每个传播因子和转置均双向次随机，平滑时间段满足 $\frac d{dt}\|v\|_2^2=-2\mathcal E(v)$，其中边界及外部取零。令 $f$ 在 $T_0$ 为一，其余处为未被边界杀死前命中 $T_0$ 的概率。有限步极限给出 $0\le f\le1$ 且 $U^* f=f$ 于 $T_0$ 外，不要求一定被吸收。置 $\eta_0=1_{T_0}$，$g=f-\eta_0$，$Q=(U+U^*)/2$，$e_g=\langle g,(I-Q)g\rangle$。放松杀死条件，展开二次型得
+Fix the above exposure, and let $U$ be the forward hole kernel from the test time to the next period, killed only at the boundary and transferring by columns; that is, $U_{ij}$ is the unkilled mass from $j$ to $i$. Thus mass is propagated forward by $U$ and hitting probabilities backward by $U^*$, consistently with P, Lemma 4.5 and equation (7.2). Each propagation factor and its transpose are doubly substochastic, and on smooth time intervals $\frac d{dt}\|v\|_2^2=-2\mathcal E(v)$, where values on the boundary and in the exterior are taken to be zero. Let $f$ be one on $T_0$ and elsewhere the probability of hitting $T_0$ before being killed by the boundary. The limit over finitely many steps gives $0\le f\le1$ and $U^* f=f$ outside $T_0$, without requiring that absorption be certain. Put $\eta_0=1_{T_0}$, $g=f-\eta_0$, $Q=(U+U^*)/2$, $e_g=\langle g,(I-Q)g\rangle$. Relaxing the killing condition and expanding the quadratic form gives
 $$
 mr\le\mathbb E_{P'}[m-\langle f,(I-Q)f\rangle]
 =\mathbb E_{P'}[\langle\eta_0,Q\eta_0\rangle+\langle(U+U^*)\eta_0,g\rangle-e_g].
 $$
 
-从单个 $j$ 起正向或反向传递，在离其格位 $R=\lceil C_0\beta\rceil$ 外附加杀死，所损失的期望质量至多 $C e^{-c\beta}$。为看这一点，实际图上加一个换位使避钉圈数至多增一，Poisson 加点公式故给任意 $d$ 个不同实际标记的阶乘测度至多基准的 $2^d$ 倍。独立新标记可与之混合使用。一次遍历中，离球必有至少 $R$ 个按时间排列的空间步，每步来自实际或新标记，缝只改槽不改格。对方向、槽和步型求和，预期有序路径数至多 $C^R\beta^R/R!$。$C_0$ 取足够大即得断言。
+Starting from a single $j$ and propagating forward or backward, impose additional killing at distance greater than $R=\lceil C_0\beta\rceil$ from its site. The expected mass lost is at most $C e^{-c\beta}$. To see this, note that adding one transposition to the actual graph increases the number of pin-avoiding cycles by at most one, so the Poisson point-insertion formula shows that the factorial measure of any $d$ distinct actual marks is at most $2^d$ times the reference one. Independent new marks can be used together with them. In one traversal, leaving the ball requires at least $R$ time-ordered spatial steps, each coming from an actual or a new mark; the seam changes only the slot and not the site. Summing over directions, slots and step types, the expected number of ordered paths is at most $C^R\beta^R/R!$. Taking $C_0$ sufficiently large gives the claim.
 
-对每个起点，非正则总时长超过 $\beta/100$ 的概率和每个确定切点非正则概率均至多 $C\beta^{-27/11}$。在前一坏事件之外，时长至少 $\beta/3$ 的局域化传播满足 $\|v\|_2\le C\beta^{-3/4}$，因为正则时间上 $\partial_t\|v\|_2^2\le -c\|v\|_2^{10/3}$，其他时间不增。完整周期的局域化单项至多 $C\beta^{-3/2}$，由中点分割后在同一球内从两端演化得出。于是第一项期望至多 $C m^2\beta^{-3/2}$。
+For each starting point, the probability that the total irregular duration exceeds $\beta/100$ and the probability of irregularity at each deterministic cut point are both at most $C\beta^{-27/11}$. Outside the former bad event, localized propagation over a duration of at least $\beta/3$ satisfies $\|v\|_2\le C\beta^{-3/4}$, because $\partial_t\|v\|_2^2\le -c\|v\|_2^{10/3}$ at regular times and it does not increase at other times. A single localized term over a full period is at most $C\beta^{-3/2}$, obtained by splitting at the midpoint and evolving from both ends within the same ball. Hence the expectation of the first term is at most $C m^2\beta^{-3/2}$.
 
-若在正则切片局域质量 $\mu$ 满足 $\|\mu\|_1\le1,\ \|\mu\|_2\le C\beta^{-3/4}$，则
+If on a regular slice a localized mass $\mu$ satisfies $\|\mu\|_1\le1,\ \|\mu\|_2\le C\beta^{-3/4}$, then
 $$
 |\langle\mu,Y\rangle|\le C\beta^{-1/4}\mathcal E(Y)^{1/2}
 $$
-对所有有限支撑 $Y$ 成立。将各单位流按 $\mu$ 叠加，在距离 $\sqrt\beta$ 内用核的 $\ell^1$ 范数 $O(\sqrt\beta)$ 乘 $\|\mu\|_2$。从 $\sqrt\beta$ 到 $R$ 用核的 $\ell^2$ 范数 $O(\beta^{-1/4})$ 乘 $\|\mu\|_1$，更远部分同法得 $O(R^{-0.49})$。离散分部积分即可。对交叉项的 $2m$ 个配对逐个在 $u\in[\beta/3,2\beta/3]$ 处分割并平均，$Y(u)$ 为后段伴随传递 $g$。局域化误差和坏事件按 $\|Y\|_\infty\le1$ 支付。具体地，对每个源，坏总时长事件按 Markov 不等式控制。另由 Fubini，分割时刻非正则的平均概率不超过 $C\beta^{-27/11}$，两项均按此阶计入。又
+for all finitely supported $Y$. Superpose the unit flows according to $\mu$. Within distance $\sqrt\beta$, use the $\ell^1$ norm $O(\sqrt\beta)$ of the kernel times $\|\mu\|_2$. From $\sqrt\beta$ to $R$, use the $\ell^2$ norm $O(\beta^{-1/4})$ of the kernel times $\|\mu\|_1$, and the farther part gives $O(R^{-0.49})$ in the same way. Discrete integration by parts then suffices. For each of the $2m$ pairings of the cross term, split at $u\in[\beta/3,2\beta/3]$ and average, with $Y(u)$ the later segment of the adjoint propagation of $g$. Localization errors and bad events are paid for using $\|Y\|_\infty\le1$. Specifically, for each source, the bad total-duration event is controlled by Markov's inequality. In addition, by Fubini, the average probability that the splitting time is irregular does not exceed $C\beta^{-27/11}$, and both terms are counted at this order. Moreover,
 $$
 \int_0^\beta\mathcal E(Y(u))\,du
-\le(\|g\|_2^2-\|U_d^*g\|_2^2)/2\le e_g,\qquad U_d=U\ \text{或}\ U^* .
+\le(\|g\|_2^2-\|U_d^*g\|_2^2)/2\le e_g,\qquad U_d=U\ \text{or}\ U^* .
 $$
-因此交叉项期望至多 $C m(\beta^{-3/4}\mathbb E_{P'}\sqrt{e_g}+\beta^{-27/11})$。吸收 $e_g$ 得 $r\le C_m\beta^{-3/2}$。任意固定阶都得到 $\mathbb P_D(T_0\subset B_D)\le C_m\lambda^{3m}$。以上并未把非稀疏测试集代入 P 定理 7.5。
+Therefore the expectation of the cross term is at most $C m(\beta^{-3/4}\mathbb E_{P'}\sqrt{e_g}+\beta^{-27/11})$. Absorbing $e_g$ gives $r\le C_m\beta^{-3/2}$. For any fixed order we obtain $\mathbb P_D(T_0\subset B_D)\le C_m\lambda^{3m}$. In the above, no non-sparse test set was substituted into P, Theorem 7.5.
 
-取 $X$ 为 $k$ 个互异槽，$m_x$ 为各格的槽重数，$(r)_i=r(r-1)\cdots(r-i+1)$。定义
+Let $X$ be $k$ distinct slots, let $m_x$ be the slot multiplicities at the sites, and let $(r)_i=r(r-1)\cdots(r-i+1)$. Define
 $$
 A_X=\prod_x(S_x^+)^{m_x}/(l)_{m_x},\qquad a_x=S_x^+/l .
 $$
-重数超过 $l$ 时置零。若写成槽集，重槽的单槽乘积也置零。对压缩后的算符，若两组格重数为 $m_x,m_x^\prime$ 且 $m_x+m_x^\prime\le l$，则可在同格重选互异槽，合并时须乘 $\prod_x (l)_{m_x+m_x^\prime}/[(l)_{m_x}(l)_{m_x^\prime}]$。超容量的乘积为零。设 $n_x=S-S_x^z$。展开下降阶乘就是对互异槽下色事件求和，同一格总下数的函数与对称投影可交换。由前述钉集一致界和极限，
+It is set to zero when a multiplicity exceeds $l$. If written in terms of slot sets, the product of single slots with a repeated slot is also set to zero. For the compressed operators, if two families of site multiplicities are $m_x,m_x^\prime$ and $m_x+m_x^\prime\le l$, then distinct slots can be rechosen at the same site, and on merging one must multiply by $\prod_x (l)_{m_x+m_x^\prime}/[(l)_{m_x}(l)_{m_x^\prime}]$. Products exceeding the capacity are zero. Let $n_x=S-S_x^z$. Expanding the falling factorial amounts to summing the down-color events over distinct slots, and functions of the total down number at a site commute with the symmetric projection. By the preceding bound, uniform in the pin set, and passage to the limit,
 $$
 \omega\!\left(\prod_x(n_x)_{m_x}\right)\le C_k\lambda^{3k}. \tag{1}
 $$
-$A_X^\dagger A_X$ 在下数为 $n_x$ 的本征态上的值为
-$\prod_x (n_x)_{m_x}(l-n_x+m_x)_{m_x}/(l)_{m_x}^2$，故与左边算符双向可比。后面所有固定阶估计中的常数都允许依赖于该阶。
+The value of $A_X^\dagger A_X$ on an eigenstate with down numbers $n_x$ is
+$\prod_x (n_x)_{m_x}(l-n_x+m_x)_{m_x}/(l)_{m_x}^2$, hence it is comparable in both directions with the operator on the left. The constants in all later fixed-order estimates are allowed to depend on that order.
 
-## 2  双插入的静态红外界
+## 2  A static infrared bound for the double insertion
 
-设 $l=2S,\ \lambda=\beta^{-1/2},\ \epsilon_p=l\sum_{j=1}^3(1-\cos p_j)$，$dp$ 为三维动量环面的概率 Haar 测度，$a_x=S_x^+/l$。取非负实有限支撑 $f$，$a(f)=\sum f_xa_x$。在边界全时钉上、任意附加非负常场的有限立方体内，$f$ 支撑离开边界，则
+Let $l=2S,\ \lambda=\beta^{-1/2},\ \epsilon_p=l\sum_{j=1}^3(1-\cos p_j)$, let $dp$ be the probability Haar measure on the three-dimensional momentum torus, and let $a_x=S_x^+/l$. Take a nonnegative real finitely supported $f$, $a(f)=\sum f_xa_x$. In a finite cube with the boundary pinned up for the whole time and with an arbitrary additional nonnegative constant field, if the support of $f$ is away from the boundary, then
 $$
 \chi(f):=\int_0^\beta\langle a(f,t)a(f)^\dagger\rangle\,dt
 \le (1+C\lambda^3) F + C\beta\lambda^{18}\|f\|_1^2,\qquad
 F=\int \frac{|\widehat f(p)|^2}{l\epsilon_p}\,dp .\tag{2}
 $$
-这里 $a(f,t)=e^{tH_{\rm eff}}a(f)e^{-tH_{\rm eff}}$，$H_{\rm eff}$ 含边界压缩项及外场。虚时间积分不除以 $\beta$。常数只依赖于自旋，低温阈值也不依赖体积和外场。下文还证明只用预印本已陈述的六点版本即可得到末项 $\lambda^9$，对(19) 已够。
+Here $a(f,t)=e^{tH_{\rm eff}}a(f)e^{-tH_{\rm eff}}$, and $H_{\rm eff}$ contains the boundary compression term and the external field. The imaginary-time integral is not divided by $\beta$. The constant depends only on the spin, and the low-temperature threshold does not depend on the volume or the external field either. We also prove below that the six-point version already stated in the preprint alone suffices to obtain the last term with $\lambda^9$, which is enough for (19).
 
-### 2.1  本节使用的外部输入
+### 2.1  External inputs used in this section
 
-沿用 O§2.1 的有限图。各格有 $l$ 个槽，相邻格间任一对槽按速率 $1/2$ 交换。时间缝处各格独立均匀置换。固定全部内边界槽全时钉上和有限额外钉，记并集为 $D$。在基础随机图 $\omega$ 上记避开 $D$ 的圈数为 $n_D$，这些圈的并为 $B_D$，
+We use the finite graph of §2.1 of O. Each site has $l$ slots, and any pair of slots at neighboring sites is exchanged at rate $1/2$. At the time seam each site is permuted independently and uniformly. Fix up pins on all slots of the inner boundary for the whole time together with finitely many additional pins, and denote the union by $D$. On the base random graph $\omega$, let $n_D$ be the number of cycles avoiding $D$ and $B_D$ the union of these cycles, and set
 $$
 Z_D=E_b 2^{n_D},\qquad dP_D=2^{n_D}dP_b/Z_D .
 $$
-固定时刻，$B_D$ 占据的槽称障碍，其余为洞。格外全洞，无洞的格称阻塞格。阻塞格按 $\ell^\infty$ 步长不超过 8 连成簇。本节只用下列两条概率输入，含 $D$ 增加任意一个钉的情形。它们均见 §§1.2–1.3。第一条是 P 命题 5.4、定理 7.5 给出的远簇界，第二条由 P 的多点及正则性结论按 O 命题 4.2 的方法推出。若不用外部概率定理，第一条由附录 A.3–A.4 给出，第二条再用 A.1–A.2 与 §1.3 推得。下文 §2.4a 另给出 §1.3 所用的两个确定性估计的证明，不调用这两条概率结论，因此依赖无循环。
+At a fixed time, the slots occupied by $B_D$ are called obstacles and the others are holes. Outside the lattice region all slots are holes, and a site without holes is called a blocked site. Blocked sites are connected into clusters by $\ell^\infty$ steps of length at most 8. This section uses only the following two probabilistic inputs, including the case where one arbitrary pin is added to $D$. Both can be found in §§1.2–1.3. The first is the far-cluster bound given by P, Proposition 5.4 and Theorem 7.5; the second is derived from the multi-point and regularity conclusions of P by the method of Proposition 4.2 of O. If the external probabilistic theorems are not used, the first is given by Appendix A.3–A.4, and the second is then deduced from A.1–A.2 together with §1.3. In §2.4a below we also give a separate proof of the two deterministic estimates used in §1.3, without invoking these two probabilistic conclusions, so there is no circularity.
 
-* 对任意锚点 $x$ 和足够大的 $R$，存在阻塞格 $z$ 满足 $b=|z-x|_\infty>10R$ 且其簇关于 $z$ 的半径大于 $(1+b)^{1/300}$ 的概率至多 $Ce^{-cR^\xi}$，某 $\xi>0$。这也是 O 命题 4.1(1) 中第二正则条件的单独尾界。
-* 任意固定 $m$ 个同刻互异槽同时是障碍的概率至多 $C_m\lambda^{3m}$。要得 (2) 的 $18$ 次幂，只用到 $m=1,6,12$。若只引用 O 命题 4.2 陈述的 $m\le6$，下文另给出相应版本。
+* For any anchor $x$ and sufficiently large $R$, the probability that there exists a blocked site $z$ with $b=|z-x|_\infty>10R$ whose cluster has radius about $z$ greater than $(1+b)^{1/300}$ is at most $Ce^{-cR^\xi}$, for some $\xi>0$. This is also the separate tail bound for the second regularity condition in Proposition 4.1(1) of O.
+* The probability that any fixed $m$ distinct same-time slots are simultaneously obstacles is at most $C_m\lambda^{3m}$. To obtain the power $18$ in (2), only $m=1,6,12$ are used. If one cites only $m\le6$ as stated in Proposition 4.2 of O, the corresponding version is given below.
 
-### 2.2  开线权重与同一露出测度
+### 2.2  Open-line weights and a common exposure measure
 
-时间均按正向循环。$i=(u,s)$、$j=(v,t)$ 为不同的内部槽时点，取各自时刻与缝、钉以及彼此均不重合，稍后积分，这排除了零测集。$A_{ij}$ 表示二点同圈且从 $i$ 正向首次走至 $j$ 的有向弧避开 $D$，允许途中绕时间圆多周。槽 $i$ 处降自旋、$j$ 处升自旋的归一化权重为
+Time is always traversed in the positive cyclic direction. Let $i=(u,s)$, $j=(v,t)$ be distinct interior slot-time points whose times coincide neither with the seam or the pins nor with each other; we integrate later, and this excludes a null set. Let $A_{ij}$ denote the event that the two points lie on the same cycle and that the directed arc going in the positive direction from $i$ to the first arrival at $j$ avoids $D$, where the arc may wind several times around the time circle. The normalized weight with a lowering at slot $i$ and a raising at slot $j$ is
 $$
 W_D(i,j)=Z_D^{-1}E_b[1_{A_{ij}} 2^{n_{D+i}}]
 =\frac{Z_{D+i}}{Z_D}P_{D+i}(A_{ij})\le1 .\tag{IR1}
 $$
-的确，弧上强制为下，余弧强制为上。其余每条无钉圈仍有两种着色。把所标圈全涂上就得到加钉 $D+i$ 的计数。特别地，插入时按“避开 $D$ 且不是所标圈”定义的障碍并，恰好等于 $B_{D+i}$。式 (IR1) 对任何附加的障碍事件都成立。
+Indeed, the arc is forced to be down and the complementary arc is forced to be up. Each other pin-free cycle still has two colorings. Colouring the marked cycle entirely up gives the count with the added pin $D+i$. In particular, the union of obstacles at the insertion, defined by "avoiding $D$ and not being the marked cycle", is exactly $B_{D+i}$. Formula (IR1) also holds with any additional obstacle event.
 
-设 $h(u)=f_x/l$，$x$ 为槽 $u$ 所在格。先证明固定 $D$ 下
+Let $h(u)=f_x/l$, where $x$ is the site of slot $u$. We first prove that for fixed $D$
 $$
 X_D=\frac1\beta\int_0^\beta\!\int_0^\beta
 \sum_{u,v}h(u)h(v)W_D((u,s),(v,t))\,ds\,dt
 \le(1+C\lambda^3)F+C\beta\lambda^{18}\|f\|_1^2 .\tag{IR2}
 $$
-此时不要求固定钉集具有时间平移不变性。
+At this point the fixed pin set is not required to be invariant under time translation.
 
-定义有限、未归一化的露出测度 $dM_D(a)$。在缝后选任意槽子集 $A$，在基础法则下观察其标签一周的轨道及缝映射，得边缘法则 $d\mu_A$。只保留回到集合 $A$ 且全程避钉的轨道族 $a$，权重乘 $2^{c(a)}$，其中 $c(a)$ 是所露圈数，对全部 $A$ 求和。在此步骤没有要求其余圈触钉。固定 $a$ 后，其余轨道的基础条件法则为 $Q_a$。在每个无露出跳跃的开区间，洞间交换仍为独立原速率 Poisson，遇障碍与洞交换时该洞反向强制搬运，缝处在剩余槽间作各格独立均匀双射。这个分解可直接从基础图的有序跳时密度读出。给定露出标签的初值及其所有跳时、边，每段禁掉的额外跳恰为接触这些标签的跳，禁跳的指数因子仅依赖露出；剩余密度即洞边的 Poisson 密度。露出标签两两交换也计入已知跳。给定部分缝置换的均匀补全同理。
+Define a finite, unnormalized exposure measure $dM_D(a)$. Just after the seam, choose an arbitrary subset $A$ of slots, observe under the base law the trajectories of its labels over one turn and the seam map, and obtain the marginal law $d\mu_A$. Keep only trajectory families $a$ that return to the set $A$ and avoid the pins throughout, multiply the weight by $2^{c(a)}$, where $c(a)$ is the number of exposed cycles, and sum over all $A$. In this step the remaining cycles are not required to touch pins. For fixed $a$, let $Q_a$ be the conditional base law of the remaining trajectories. In each open interval without exposed jumps, exchanges between holes are still independent Poisson processes at the original rate. When an obstacle is exchanged with a hole, that hole is forced to be transported in the opposite direction, and at the seam an independent uniform bijection is made among the remaining slots at each site. This decomposition can be read off directly from the density of the ordered jump times in the base graph. Given the initial values of the exposed labels and all their jump times and edges, the additional jumps forbidden in each interval are exactly those touching these labels, and the exponential factor for forbidden jumps depends only on the exposure; the remaining density is the Poisson density of the hole edges. Mutual exchanges of exposed labels are also included among the known jumps. The same holds for the uniform completion of the given partial seam permutation.
 
-令 $G_D$ 表示剩余所有圈均触钉，$G_D^{ij}$ 表示在剩余圈中有 $A_{ij}$ 且除所标圈外均触钉，若任一点被露出则该事件为空。对任意非负可测函数 $\Phi$ 有
+Let $G_D$ denote the event that all remaining cycles touch a pin, and $G_D^{ij}$ the event that $A_{ij}$ holds in the remaining cycles and all of them except the marked cycle touch a pin; if either point is exposed, this event is empty. For any nonnegative measurable function $\Phi$,
 $$
 \begin{aligned}
 \int \Phi(a)Q_a(G_D)\,dM_D(a)&=Z_D E_D\Phi(B_D),\\
 \int \Phi(a)Q_a(G_D^{ij})\,dM_D(a)&=Z_{D+i} E_{D+i}[1_{A_{ij}}\Phi(B_{D+i})].
 \end{aligned}\tag{IR3}
 $$
-此处 $\Phi$ 可依赖全部露出轨道。逐图核对，第一行只有露出所有自由圈这一个选择，第二行只有露出所有未标自由圈这一个选择。这也解释了为什么第二行不必对第一行绝对连续。
+Here $\Phi$ may depend on all exposed trajectories. Checking graph by graph, the first line has only one choice, namely exposing all free cycles, and the second line has only one choice, namely exposing all unmarked free cycles. This also explains why the second line need not be absolutely continuous with respect to the first.
 
-### 2.3  分块矩阵、余子式和奇异露出
+### 2.3  Block matrices, cofactors and singular exposures
 
-在 $i,j$、缝、有限钉、露出跳时切开一个周期，瞬时操作可拆成前后两侧。对每一段取洞间传递的随机部分置换矩阵，杀死所有遇钉的轨道，包括持续的边界杀死，列为起点。令 $\mathsf P$ 为从每一片到下一片的分块循环矩阵，$U=E_{Q_a}\mathsf P$。两点若有一个不是洞，以下相应余子式规定为零。则
+Cut one period open at $i,j$, the seam, the finitely many pins, and the exposed jump times; instantaneous operations can be split into a front and a back side. For each segment take the random partial permutation matrix of transfers between holes, killing all trajectories that meet a pin, including continuous killing at the boundary, with columns as starting points. Let $\mathsf P$ be the block cyclic matrix from each slice to the next, and $U=E_{Q_a}\mathsf P$. If one of the two points is not a hole, the corresponding cofactor below is defined to be zero. Then
 $$
 Q_a(G_D)=\det(I-U),\qquad Q_a(G_D^{ij})=\operatorname{adj}(I-U)_{ji}.\tag{IR4}
 $$
-证明先取确定的部分置换。其有向图分解成链与圈，完整圈恰为幸存无钉圈。无此圈时矩阵幂零，逆的 $(j,i)$ 元就是从 $i$ 能到 $j$ 的指示。恰有一圈时，链块行列式为一，圈块 $I-P_{\rm cycle}$ 的伴随矩阵为全一，整矩阵的伴随只保留此块。多于一圈时全体余子式为零。这逐点证明了 (IR4) 的随机矩阵版本。
+For the proof, first take a deterministic partial permutation. Its directed graph decomposes into chains and cycles, and the complete cycles are exactly the surviving pin-free cycles. When there is no such cycle, the matrix is nilpotent, and the $(j,i)$ entry of the inverse is the indicator that $j$ can be reached from $i$. When there is exactly one cycle, the determinant of the chain blocks is one, the adjugate of the cycle block $I-P_{\rm cycle}$ is the all-ones matrix, and the adjugate of the whole matrix keeps only this block. When there is more than one cycle, all cofactors are zero. This proves the random-matrix version of (IR4) pointwise.
 
-在任一无瞬时操作的时间段，先忽略杀死。单次交换矩阵 $P$ 的 $P-I$ 秩一，故
+On any time interval without instantaneous operations, first ignore killing. For the matrix $P$ of a single exchange, $P-I$ has rank one, so
 $$
 \wedge^k P-I=d\Gamma_k(P-I),
 $$
-其中右端是对各因子的单次作用之和。Poisson 交换乘积的外幂期望于是由 $d\Gamma_k(\sum_e(P_e-I)/2)$ 生成，解为一体平均核的外幂。缝处单格均匀双射在 $k\ge2$ 的外幂上平均为零，因交换两指定出发槽会反号，等于秩一平均矩阵的外幂。多格按各格槽数分解即可。强制搬运及杀死投影为确定矩阵。独立乘积保留全部阶的外幂恒等式。边界连续杀死可用递增稠密切点的投影极限，边界访问几乎必有正时长，因露出跳不能跨到边界，缝亦不改格。有限矩阵逐项有界收敛给出同一结论。每个分块循环矩阵的任意子式按源、靶切片分组，要么为零，要么是各独立步的子式之积乘固定符号。因此 $\mathsf P$ 的每个子式的均值即 $U$ 相应子式。再展开 $I-\mathsf P$ 的子式得到 (IR4)。
+where the right-hand side is the sum of single actions on the factors. The expectation of the exterior power of the product of Poisson exchanges is therefore generated by $d\Gamma_k(\sum_e(P_e-I)/2)$, and the solution is the exterior power of the one-body averaged kernel. At the seam, a uniform bijection at a single site has zero average on the exterior power for $k\ge2$, because exchanging two specified starting slots reverses the sign; this equals the exterior power of the rank-one averaged matrix. Several sites are handled by decomposing according to the number of slots at each site. Forced transports and killing projections are deterministic matrices. Independent products preserve the exterior-power identities of all orders. Continuous killing at the boundary can be obtained as the limit of projections at increasing dense cut points; visits to the boundary almost surely have positive duration, because exposed jumps cannot cross onto the boundary and the seam does not change the site. Bounded entrywise convergence of finite matrices gives the same conclusion. Any minor of the block cyclic matrix, grouped by source and target slices, is either zero or a product of minors of the independent steps times a fixed sign. Hence the mean of each minor of $\mathsf P$ is the corresponding minor of $U$. Expanding the minors of $I-\mathsf P$ then gives (IR4).
 
-无源汇的切片可借 $\det(I-AB)=\det(I-BA)$ 或块消元删去，故 $\Delta(a)=\det(I-U)$ 不依赖源汇位置。在 $\Delta>0$ 时，由 (IR3)–(IR4)，双插入核在通常露出法则 $\Delta\,dM_D/Z_D$ 下等于 $(I-U)^{-1}_{ji}$。$U$ 非负且所有行、列和不超过一，非奇异时谱半径严格小于一，逆即沿所有正向周数的传递之和。
+Slices without a source or sink can be removed using $\det(I-AB)=\det(I-BA)$ or block elimination, so $\Delta(a)=\det(I-U)$ does not depend on the positions of the source and sink. When $\Delta>0$, by (IR3)–(IR4) the double-insertion kernel under the usual exposure law $\Delta\,dM_D/Z_D$ equals $(I-U)^{-1}_{ji}$. The matrix $U$ is nonnegative with all row and column sums at most one, so in the nonsingular case its spectral radius is strictly less than one, and the inverse is the sum of transfers over all positive numbers of turns.
 
-在 $\Delta=0$ 时，若 $\operatorname{adj}(I-U)_{ji}\ne0$，则有非负不变列向量 $v$ 满足 $v_j>0$。事实上直接取伴随矩阵的第 $i$ 列，其非负性已由上面的逐图证明给出。由 $\mathbf1^Tv=\mathbf1^TUv$，所有 $v_b>0$ 的列都无质量损失。特别是从汇点 $j$ 出发的下一开时间段不能有任何边界漏失。若该时刻洞图上有一条通往内边界的路径，正时长内按次序走完该路径并被杀死的概率严格为正，矛盾。源汇切片均取在开段内部。因此奇异露出有非零权重时，汇点只可能落在扩展洞图的有限连通分支，以下称这些洞为坏洞。这里无需构造奇异情形的周期逆。
+When $\Delta=0$, if $\operatorname{adj}(I-U)_{ji}\ne0$, then there is a nonnegative invariant column vector $v$ with $v_j>0$. In fact, one takes directly the $i$-th column of the adjugate, whose nonnegativity has already been given by the graph-by-graph proof above. From $\mathbf1^Tv=\mathbf1^TUv$, all columns with $v_b>0$ have no loss of mass. In particular, in the next open time interval starting from the sink $j$ there can be no leakage at the boundary. If at that time the hole graph contained a path to the inner boundary, then within a positive duration the probability of traversing this path in order and being killed would be strictly positive, a contradiction. The source and sink slices are both taken in the interior of open intervals. Therefore, when a singular exposure has nonzero weight, the sink can lie only in a finite connected component of the extended hole graph; below we call these holes bad holes. There is no need here to construct a periodic inverse in the singular case.
 
-### 2.4  确定性的格点改道
+### 2.4  Deterministic lattice rerouting
 
-固定任一常规切片，全部操作都在扩展至 $\mathbb Z^3$ 的槽图中进行，内边界及外部所有槽可用于改道，测试函数在其上恒为零。下面构造从所有槽到无限洞分支的映射 $\phi$，在该无限分支上为恒等。对每条原槽边 $b$ 选一条连接两端像的简单洞路径 $\pi_b$，允许空路径。两端都在无限洞分支就选原边，此时称正常，否则称异常。所有选择可按坐标及槽号的字典序破除并列。
+Fix any ordinary slice. All operations are carried out in the slot graph extended to $\mathbb Z^3$; all slots of the inner boundary and of the exterior may be used for rerouting, and the test function is identically zero on them. We construct below a map $\phi$ from all slots to the infinite hole component, which is the identity on that infinite component. For each original slot edge $b$ choose a simple hole path $\pi_b$ connecting the images of its two endpoints, where an empty path is allowed. If both endpoints lie in the infinite hole component, choose the original edge and call the edge normal; otherwise call it abnormal. Ties in all choices can be broken by the lexicographic order of coordinates and slot numbers.
 
-对每个阻塞簇 $C$，把各格的闭 $\ell^\infty$ 半径 4 邻域取并得到 $A_C$，再填入其补集的所有有限最近邻分支得到 $H_C$。$A_C$ 最近邻连通，因为同簇相继两立方体至少相交。各 $A_C$ 两两不交。$H_C$ 及其补均最近邻连通，其外接长方体就是 $A_C$ 的外接长方体，故 $|H_C|\le C_0(1+\operatorname{diam} C)^3$。不同的填充集相离或嵌套。的确，如果 $A_{C'}$ 落在 $A_C$ 的某有界补分支内，则 $H_C^c$ 连通、无穷且避开 $A_{C'}$，所以 $H_{C'}\subset H_C$。若各在对方的无界补分支内，则 $H_C$ 本身避开 $A_{C'}$ 且接通 $A_C$，故也落在 $H_{C'}^c$。只保留极大的 $H_C$，它们两两不交且覆盖全部阻塞格。
+For each blocked cluster $C$, take the union of the closed $\ell^\infty$ neighborhoods of radius 4 of its sites to obtain $A_C$, and then fill in all finite nearest-neighbor components of its complement to obtain $H_C$. The set $A_C$ is nearest-neighbor connected, because the cubes of successive sites in the same cluster at least intersect. The sets $A_C$ are pairwise disjoint. Both $H_C$ and its complement are nearest-neighbor connected, and its circumscribed box is that of $A_C$, so $|H_C|\le C_0(1+\operatorname{diam} C)^3$. Different filled sets are either disjoint or nested. Indeed, if $A_{C'}$ lies in some bounded complementary component of $A_C$, then $H_C^c$ is connected, infinite and avoids $A_{C'}$, so $H_{C'}\subset H_C$. If each lies in the unbounded complementary component of the other, then $H_C$ itself avoids $A_{C'}$ and is connected to $A_C$, so it also lies in $H_{C'}^c$. Keep only the maximal $H_C$; they are pairwise disjoint and cover all blocked sites.
 
-对这样的 $H=H_C$，记 $S_H$ 为外侧最近邻格壳，$I_H$ 为内侧最近邻格壳，即横跨 $H$ 与 $H^c$ 的边的外、内端点。$I_H\subset A_C$，每个 $I_H$ 格距 $C$ 恰为 4，每个 $S_H$ 格距 $C$ 恰为 5。到其他簇的距离分别至少为 5 和 4。这里及下文的距离均为最大范数。因此两侧都是可用格。即使 $S_H$ 落入另一簇的半径四邻域，壳点到该簇的距离也至少为四，壳点一步内仍无阻塞格。
+For such an $H=H_C$, let $S_H$ be the outer nearest-neighbor shell of sites and $I_H$ the inner nearest-neighbor shell of sites, that is, the outer and inner endpoints of the edges crossing between $H$ and $H^c$. We have $I_H\subset A_C$, each site of $I_H$ is at distance exactly 4 from $C$, and each site of $S_H$ is at distance exactly 5 from $C$. Their distances to other clusters are at least 5 and 4 respectively. Here and below, distances are in the maximum norm. Hence both sides consist of usable sites. Even if $S_H$ falls into the radius-four neighborhood of another cluster, the distance from a shell point to that cluster is still at least four, and there is still no blocked site within one step of a shell point.
 
-为证明外壳 $S_H$ 在最大范数一步下连通，把所有跨界边按“同属一个单位方格”作邻接。它们只有一个邻接分支。否则任选一个分支，其示性函数在每个单位方格上的边和模二为零，因为方格上的全部跨界边属于同一分支且有偶数条。任意闭格路也有此性质，可通过交换相邻的不同坐标步并消去回步把格路化空。故从原点到各点的路径和模二定义了一个函数，其差分正是该分支的示性函数。此函数分别在连通的 $H,H^c$ 上常数，因分支非空，常数必须不同，于是分支包含所有跨界边。相邻跨界边的外端点最大范数距离至多一，故 $S_H$ 在最大范数一步下连通。每步用至多三条最近邻格边实现，经过的格距出发壳点至多一，均可用。格路提升为洞路时可任取中间槽，同格换槽可经一个可用邻格。因此全部壳槽能在 $H$ 的外接长方体加宽常数范围内彼此接通，长度至多 $C_l(1+\operatorname{diam} C)^3$。内壳槽也由一步接到外壳。
+To prove that the outer shell $S_H$ is connected under one step in the maximum norm, declare crossing edges adjacent if they "belong to the same unit square". They form only one adjacency component. Otherwise choose any one component; the sum of its indicator function over the edges of each unit square is zero modulo two, because all crossing edges on a square belong to the same component and their number is even. Any closed lattice path also has this property, since the lattice path can be reduced to the empty path by exchanging adjacent steps in different coordinates and cancelling backtracking steps. Hence the path sum modulo two from the origin to each point defines a function whose difference is exactly the indicator function of this component. This function is constant on each of the connected sets $H,H^c$; since the component is nonempty, the constants must differ, so the component contains all crossing edges. The outer endpoints of adjacent crossing edges are at maximum-norm distance at most one, so $S_H$ is connected under one step in the maximum norm. Each step is realized by at most three nearest-neighbor lattice edges, and the sites passed through are at distance at most one from the starting shell point, so they are all usable. When a lattice path is lifted to a hole path, the intermediate slots may be chosen arbitrarily, and a change of slot at the same site can pass through a usable neighboring site. Therefore all shell slots can be connected to one another within the circumscribed box of $H$ enlarged by a constant, with length at most $C_l(1+\operatorname{diam} C)^3$. The inner shell slots are also joined to the outer shell by one step.
 
-这些壳和全部填充集外的槽均属于无限洞分支。证明可先取格路走到远离所有填充集的外部。当路经过某个 $H$ 时，把一段连续的 $H$ 内路从首个内壳格到末个内壳格换成以上可用路径，保留所有跨界边。即使两个填充集相邻，共用的跨界边也可保留，因为两端均为可用内壳格。路起自壳格时同理。新插入的路径已全程可用，无需再次改道。无限分支唯一，因为阻塞和障碍均有限。另一个推论是每个 $H$ 内属于无限分支的洞都有一条从它到 $S_H$ 的洞路，取其首次出 $H$ 的前段并去环，长度至多 $l|H|+1$。
+These shells and the slots outside all filled sets belong to the infinite hole component. For the proof, first take a lattice path going to the exterior far from all filled sets. When the path passes through some $H$, replace the consecutive piece of path inside $H$ from the first inner shell site to the last inner shell site by the above usable path, keeping all crossing edges. Even if two filled sets are adjacent, the shared crossing edge can be kept, because both its endpoints are usable inner shell sites. The same applies when the path starts at a shell site. The newly inserted paths are already usable throughout and need no further rerouting. The infinite component is unique, because the blocked sites and obstacles are finite in number. Another consequence is that each hole in $H$ belonging to the infinite component has a hole path from it to $S_H$; taking the initial piece up to the first exit from $H$ and removing loops, its length is at most $l|H|+1$.
 
-在每个 $H$ 内把坏洞与障碍槽统一映到某个固定外壳槽。在所有 $H$ 外把障碍槽映到同格的一个洞。其余槽不动。若原边完全在某 $H$ 内，用两条到外壳的路径和壳上连接接通其像。若原边跨界，界上的格均可用，内壳不含坏洞，但可能有个别障碍槽。此类槽若已映到外壳，则先在壳附近接回原格的一个洞，再沿原格边过界。完全在各 $H$ 外的边直接用原格间的槽边。正常边始终优先保留原边。统一去环后，记
+Inside each $H$, map the bad holes and the obstacle slots all to one fixed outer shell slot. Outside all $H$, map an obstacle slot to a hole at the same site. The other slots are left unchanged. If the original edge lies entirely inside some $H$, connect the images by two paths to the outer shell and a connection on the shell. If the original edge crosses the boundary, the sites on the boundary are all usable; the inner shell contains no bad holes but may contain individual obstacle slots. If such a slot has already been mapped to the outer shell, first connect near the shell back to a hole at the original site, and then cross the boundary along the original lattice edge. For an edge entirely outside all $H$, use directly a slot edge between the original sites. For normal edges the original edge is always kept with priority. After removing loops in all cases, set
 $$
 L_b=1+\max\big(\{0\}\cup
-\{\operatorname{diam} C:\ H_C\text{ 为保留集且含 }b\text{ 的某端格}\}\big).
+\{\operatorname{diam} C:\ H_C\text{ is a retained set and }b\text{ has an endpoint site in it}\}\big).
 $$
-则 $|\pi_b|\le C_l L_b^3$，路上各格到 $b$ 的首端格距离 $\le C_l L_b$。这两个界同时涵盖相邻填充集和外壳交叠情形。
+Then $|\pi_b|\le C_l L_b^3$, and every site on the path is at distance $\le C_l L_b$ from the site of the initial endpoint of $b$. These two bounds also cover the cases of adjacent filled sets and overlapping outer shells.
 
-### 2.4a  从正则条件推出局域 Nash 和单位流界
+### 2.4a  Local Nash and unit-flow bounds from the regularity conditions
 
-这里独立给出 §1.2 的两项确定性输入。固定关于 $x$ 和大半径 $R$ 正则的切片。与 $B_{10R}(x)$ 相交的簇至多有五格，否则从交点作六格连通探索，六格均落在半径 40 内。每个这样的近簇填充集直径一致有界，其中不可能有坏洞。若有坏洞，则从坏洞沿六条射线在出填充集前都遇阻，六个阻塞格均在同一固定半径球内，违背局域正则条件。可取 §1.2 的 $M_*$ 为充分大常数。对其余簇令 $b$ 为离 $x$ 最近簇点的距离。其填充集直径至多 $2(1+b)^{1/300}+8$，故其全部点距 $x$ 至少 $9R$。这里 $R$ 的下限可只依赖固定常数。
+Here we give an independent derivation of the two deterministic inputs of §1.2. Fix a slice that is regular with respect to $x$ and a large radius $R$. A cluster intersecting $B_{10R}(x)$ has at most five sites; otherwise explore six connected sites from an intersection point, and all six fall within radius 40. The filled set of each such near cluster has uniformly bounded diameter, and it cannot contain a bad hole. If there were a bad hole, then along each of the six rays from it one would be blocked before leaving the filled set, and the six blocked sites would all lie in one ball of fixed radius, violating the local regularity condition. The $M_*$ of §1.2 can be taken to be a sufficiently large constant. For the other clusters let $b$ be the distance from $x$ to the nearest point of the cluster. The diameter of the filled set is at most $2(1+b)^{1/300}+8$, so all its points are at distance at least $9R$ from $x$. Here the lower bound on $R$ can be chosen to depend only on fixed constants.
 
-用 §2.4 的映射 $\phi$，取 $v$ 为支撑于 $B_R(x)$ 上方洞的函数，令 $\widetilde v=v\circ\phi$。对支撑内每个洞，$\phi$ 都是恒等，且有像落在支撑中的点均在 $B_{R+C}(x)$ 内，其原像个数一致有界。于是 $\|\widetilde v\|_2\ge\|v\|_2$，$\|\widetilde v\|_1\le C\|v\|_1$。在任一提升函数的非零差分上，改道路长和位移有界，每条洞边也仅被有界条这样的路径使用。故沿路径作 Cauchy 有 $\mathcal E_{\rm full}(\widetilde v)\le C\mathcal E(v)$。全槽图 Nash 不等式可直接由一体热核推出。对 $u>0$，
+Using the map $\phi$ of §2.4, let $v$ be a function on holes supported above $B_R(x)$, and let $\widetilde v=v\circ\phi$. For each hole in the support, $\phi$ is the identity, and all points whose image falls in the support lie in $B_{R+C}(x)$, with a uniformly bounded number of preimages. Hence $\|\widetilde v\|_2\ge\|v\|_2$, $\|\widetilde v\|_1\le C\|v\|_1$. On any nonzero difference of the lifted function, the length and displacement of the rerouted path are bounded, and each hole edge is used by only a bounded number of such paths. Applying Cauchy along the paths therefore gives $\mathcal E_{\rm full}(\widetilde v)\le C\mathcal E(v)$. The Nash inequality on the full slot graph can be derived directly from the one-body heat kernel. For $u>0$,
 $$
 \|w\|_2^2\le C u^{-3/2}\|w\|_1^2+u\mathcal E_{\rm full}(w)
 $$
-由热半群的上确界估计和 $1-e^{-uL}\le uL$，其中上确界只用 §3.1 第一段的一体 Fourier 公式。优化 $u$ 并代入 $\widetilde v$ 给出所需 $\|v\|_2^{10/3}\le C\mathcal E(v)\|v\|_1^{4/3}$。
+follows from the supremum estimate for the heat semigroup and $1-e^{-uL}\le uL$, where the supremum bound uses only the one-body Fourier formula in the first paragraph of §3.1. Optimizing over $u$ and substituting $\widetilde v$ gives the required $\|v\|_2^{10/3}\le C\mathcal E(v)\|v\|_1^{4/3}$.
 
-再取 $B_R(x)$ 上方任一洞 $a$。全槽图上从 $a$ 到无穷远的单位流可取一体热核梯度在正时间的积分乘边导通率。散度由热方程为 $\delta_a$。距 $a$ 为 $d$ 的边上，§3.1 的梯度核界
-$C_N(1+t)^{-2}(1+d/\sqrt{1+t})^{-N}$ 积分为 $O((1+d)^{-2})$。沿 §2.4 的路径改道后散度不变，因为 $\phi(a)=a$。距 $a$ 为 $d$ 的原边的改道位移至多 $C(1+d)^{1/300}$，由上面的近远簇直径界和 §2.4 的路径范围可见。若一条原边改道经过距 $a$ 为 $d'$ 的洞边，则 $1+d$ 与 $1+d'$ 可比，该原边落在以此洞边为中心、半径 $C(1+d')^{1/300}$ 的球中。最多有 $C(1+d')^{3/300}$ 条原边，路径已去环。新流遂有包络 $C(1+d')^{-199/100}$。对 $d'\le R$，远簇的改道不可能触及该边，因改道位移相对远簇距离一致为小量，计数改为常数，衰减为 $C(1+d')^{-2}$。
+Next take any hole $a$ above $B_R(x)$. On the full slot graph, a unit flow from $a$ to infinity can be taken to be the integral over positive times of the gradient of the one-body heat kernel, multiplied by the edge conductance. By the heat equation its divergence is $\delta_a$. On an edge at distance $d$ from $a$, the gradient kernel bound of §3.1,
+$C_N(1+t)^{-2}(1+d/\sqrt{1+t})^{-N}$, integrates to $O((1+d)^{-2})$. Rerouting along the paths of §2.4 leaves the divergence unchanged, because $\phi(a)=a$. The rerouting displacement of an original edge at distance $d$ from $a$ is at most $C(1+d)^{1/300}$, as seen from the above diameter bounds for near and far clusters and the range of the paths in §2.4. If the rerouting of an original edge passes through a hole edge at distance $d'$ from $a$, then $1+d$ and $1+d'$ are comparable, and the original edge falls in the ball of radius $C(1+d')^{1/300}$ centerd at this hole edge. There are at most $C(1+d')^{3/300}$ original edges, and the paths have had their loops removed. The new flow thus has the envelope $C(1+d')^{-199/100}$. For $d'\le R$, reroutings of far clusters cannot touch this edge, because the rerouting displacement is uniformly small relative to the distance of the far cluster; the count then becomes a constant and the decay is $C(1+d')^{-2}$.
 
-### 2.5  概率尾与能量的配对求和
+### 2.5  Probability tails and pairwise summation of the energy
 
-仍固定时刻，下列概率均对 $P_D$ 或 $P_{D+i}$ 一致。对任一指定格 $x$，考虑存在一个填充集含 $x$ 且簇直径在 $[R,2R)$ 的事件。此时有阻塞格 $z$ 距 $x$ 至多 $2R+4$，其簇关于 $z$ 的半径至少 $R/2$。在 §2.1 第一条远簇界中（或直接用附录 A.3–A.4），把锚点选在 $x+30Re_1$，尺度用 $R$，可得此事件概率 $\le C\exp(-cR^\xi)$，对足够大的整数 $R$ 成立。另一方面，$R$ 大于固定阈值时，可从 $z$ 出发取该簇 12 个连通阻塞格，因每步不超过 8，指定 $z$ 后选择数为常数。每格取第一槽，用同刻 12 点估计及并集界得 $CR^3\lambda^{36}$。两界取几何平均并吸收多项式，对任意充分大的 $R$ 得
+We still fix the time, and the probabilities below are uniform for $P_D$ or $P_{D+i}$. For any specified site $x$, consider the event that there exists a filled set containing $x$ whose cluster diameter lies in $[R,2R)$. Then there is a blocked site $z$ at distance at most $2R+4$ from $x$ whose cluster has radius at least $R/2$ about $z$. In the far-cluster bound of the first item of §2.1 (or directly by Appendix A.3–A.4), choose the anchor at $x+30Re_1$ and use the scale $R$. The probability of this event is then $\le C\exp(-cR^\xi)$, for sufficiently large integers $R$. On the other hand, when $R$ exceeds a fixed threshold, one can choose 12 connected blocked sites of the cluster starting from $z$; since each step does not exceed 8, the number of choices for given $z$ is a constant. Taking the first slot at each site and using the same-time 12-point estimate and a union bound gives $CR^3\lambda^{36}$. Taking the geometric mean of the two bounds and absorbing polynomials, we obtain for every sufficiently large $R$
 $$
 P_D\{\exists H_C\ni x,\ R\le\operatorname{diam}C<2R\}
 \le C\lambda^{18}\exp(-c'R^\xi).\tag{IR5}
 $$
-无须 12 点推广时，用六点即把 (IR5) 的 $\lambda^{18}$ 换成 $\lambda^9$，以下能量结论不变。
+When the 12-point extension is to be avoided, using six points replaces $\lambda^{18}$ in (IR5) by $\lambda^9$, and the energy conclusions below are unchanged.
 
-若 $x$ 上某槽为坏洞，则 $x$ 在一个保留集内。对于直径大于固定阈值的保留集，(IR5) 二进求和已足。否则沿六条坐标射线在走出该保留集之前各必先遇到一个阻塞格，否则可以走到外壳。六格互异且位置都在固定半径内，六点估计和并集界给出
+If some slot at $x$ is a bad hole, then $x$ lies in a retained set. For retained sets of diameter greater than a fixed threshold, dyadic summation of (IR5) is already sufficient. Otherwise, along each of the six coordinate rays one must meet a blocked site before leaving the retained set, since otherwise one could walk to the outer shell. The six sites are distinct and all located within a fixed radius, and the six-point estimate and a union bound give
 $$
-P_D\{v\text{ 为坏洞}\}\le C\lambda^{18}.\tag{IR6}
+P_D\{v\text{ is a bad hole}\}\le C\lambda^{18}.\tag{IR6}
 $$
-再由异常边至少一端为障碍或坏洞、单槽估计和 (IR5)，对每个 $N$ 有
+Since at least one endpoint of an abnormal edge is an obstacle or a bad hole, the one-slot estimate and (IR5) give, for each $N$,
 $$
-E_D[1_{\{b\text{ 异常}\}}L_b^N]\le C_{l,N}\lambda^3.\tag{IR7}
+E_D[1_{\{b\text{ abnormal}\}}L_b^N]\le C_{l,N}\lambda^3.\tag{IR7}
 $$
 
-令 $J$ 为全槽图上散度 $h$ 的有限能量流，给每条无向边任选一个正方向，导通率 $c=1/2$。沿 $\pi_b$ 搬运 $J_b$ 得到 $J'$，其散度是 $\phi_*h$。固定图上只有有限条异常边，故逐点求和无收敛问题。令 $m_{bd}$ 为两路径共有的无向边数乘以“至少一个异常”的指示量。若首端格距离为 $q$ 且 $m_{bd}>0$，则某条异常路径对应的 $L$ 至少为 $c_l(1+q)$，且 $m_{bd}$ 至多该异常路径的长度。故由 (IR7)
+Let $J$ be a finite-energy flow on the full slot graph with divergence $h$; choose an arbitrary positive direction for each undirected edge, with conductance $c=1/2$. Transporting $J_b$ along $\pi_b$ gives $J'$, whose divergence is $\phi_*h$. On a fixed graph there are only finitely many abnormal edges, so there is no convergence problem in the pointwise summation. Let $m_{bd}$ be the number of undirected edges shared by the two paths times the indicator of "at least one is abnormal". If the sites of the initial endpoints are at distance $q$ and $m_{bd}>0$, then the $L$ corresponding to some abnormal path is at least $c_l(1+q)$, and $m_{bd}$ is at most the length of that abnormal path. Hence by (IR7)
 $$
 E_D m_{bd}\le C_{l,N}\lambda^3(1+q)^{-N},\qquad
 \sup_b\sum_d E_Dm_{bd}\le C_l\lambda^3
 $$
-（取 $N>3$）。这一步对两边没有独立性要求。正常路径两两不重合，展开平方并用 $2|J_bJ_d|\le J_b^2+J_d^2$ 即得
+(take $N>3$). This step requires no independence between the two edges. Normal paths do not overlap pairwise. Expanding the square and using $2|J_bJ_d|\le J_b^2+J_d^2$ gives
 $$
-E_D\sum_{e\ {\text{洞边}}}\frac{|J'_e|^2}c
+E_D\sum_{e\ {\text{hole edge}}}\frac{|J'_e|^2}c
 \le \sum_b\frac{|J_b|^2}c+\frac1c\sum_{b,d}|J_bJ_d|E_Dm_{bd}
 \le(1+C\lambda^3)\sum_b\frac{|J_b|^2}c .\tag{IR8}
 $$
-取格点势 $w$ 的傅里叶变换为 $\widehat f/(l\epsilon_p)$，令各格所有槽同势并取 $J_b=c\nabla_b w$，梯度方向为首端减末端。槽图拉普拉斯在同格常数子空间的符号是 $\epsilon_p$，故散度恰为 $h$，总能量由 Parseval 得 $F$。势的傅里叶变换在三维可积，差分平方可积，所以此构造不需假设势本身平方可积。
+Take the site potential $w$ with Fourier transform $\widehat f/(l\epsilon_p)$, let all slots of a site have the same potential, and take $J_b=c\nabla_b w$, where the gradient is directed as initial endpoint minus terminal endpoint. The symbol of the slot-graph Laplacian on the subspace of functions constant at each site is $\epsilon_p$, so the divergence is exactly $h$, and by Parseval the total energy is $F$. The Fourier transform of the potential is integrable in three dimensions and its differences are square integrable, so this construction does not need to assume that the potential itself is square integrable.
 
-### 2.6  能量闭合及混合
+### 2.6  Closing the energy estimate and mixing
 
-把 (IR2) 左侧按汇点是否为坏洞分成 $X_{\rm bad}+X_{\rm good}$。对第一项直接用 (IR3) 第二行，即使 $\Delta=0$ 也适用。每对源汇的归一化坏汇权重至多
+Split the left-hand side of (IR2) into $X_{\rm bad}+X_{\rm good}$ according to whether the sink is a bad hole. For the first term, use the second line of (IR3) directly; this applies even when $\Delta=0$. The normalized bad-sink weight of each source-sink pair is at most
 $$
-\frac{Z_{D+i}}{Z_D} P_{D+i}\{v\text{ 在 }t\text{ 为坏洞}\}\le C\lambda^{18}.
+\frac{Z_{D+i}}{Z_D} P_{D+i}\{v\text{ at time }t\text{ is a bad hole}\}\le C\lambda^{18}.
 $$
-因为 $\sum h=\|f\|_1$，积分后 $X_{\rm bad}\le C\beta\lambda^{18}\|f\|_1^2$。该估计没有把共同露出测度 $M_D$ 当作概率。
+Since $\sum h=\|f\|_1$, integration gives $X_{\rm bad}\le C\beta\lambda^{18}\|f\|_1^2$. This estimate does not treat the common exposure measure $M_D$ as a probability.
 
-在通常的 $P_D$ 露出法则下几乎必有 $\Delta>0$。令 $g_t$ 为周期的正向方程解，即在各平滑段上
+Under the usual exposure law of $P_D$, almost surely $\Delta>0$. Let $g_t$ be the periodic solution of the forward equation, that is, on each smooth interval
 $$
-\dot g_t=-L^{\rm hole}_t g_t+h|_{\text{洞}},\qquad
+\dot g_t=-L^{\rm hole}_t g_t+h|_{\text{holes}},\qquad
 \langle g_t,L^{\rm hole}_tg_t\rangle
-=\mathcal E_t(g_t)=c\sum_{e\ {\text{洞边}}}|\nabla_e g_t|^2,
+=\mathcal E_t(g_t)=c\sum_{e\ {\text{hole edge}}}|\nabla_e g_t|^2,
 $$
-内边界及格外延零，瞬时操作按强制搬运、缝平均及钉投影实行。存在唯一性来自一周齐次传递矩阵的谱半径小于一。对过去所有周期的源作 Duhamel 积分得到非负解。具体说，固定 $s\ne t$ 的源到汇传播核，先从 $s$ 走到首次时刻 $t$，再加上任意多个完整周期，正是 (IR4) 非奇异时逆的 $(j,i)$ 元。故由 (IR3)–(IR4) 和非负积分换序，
+extended by zero to the inner boundary and outside the lattice region, with instantaneous operations carried out by forced transport, seam averaging and pin projection. Existence and uniqueness follow from the spectral radius of the homogeneous transfer matrix over one turn being less than one. Duhamel integration over the sources of all past periods gives a nonnegative solution. Specifically, for fixed $s\ne t$ the propagation kernel from source to sink, which first goes from $s$ to the first time $t$ and then adds any number of full periods, is exactly the $(j,i)$ entry of the inverse in the nonsingular case of (IR4). Hence by (IR3)–(IR4) and interchange of nonnegative integrals,
 $$
 \begin{aligned}
 X_{\rm good}&=E_D\,\frac1\beta\int_0^\beta
-\sum_{v\ {\text{好洞}}} h(v) g_t(v)\,dt,\\
+\sum_{v\ {\text{good hole}}} h(v) g_t(v)\,dt,\\
 E_D\,\frac1\beta\int_0^\beta \langle h,g_t\rangle\,dt
 &\le X_D .
 \end{aligned}
 $$
-上一行等号用到了奇异露出对好汇贡献为零。下一行只舍去全部奇异权重。瞬时操作都是计数 $\ell^2$ 收缩，积分 $\tfrac12\partial_t\|g_t\|_2^2$ 并用周期性，得
+The equality in the first line uses that singular exposures contribute zero to good sinks. The second line only discards all singular weights. Instantaneous operations are all contractions in counting $\ell^2$; integrating $\tfrac12\partial_t\|g_t\|_2^2$ and using periodicity, we get
 $$
 E_D\,\frac1\beta\int_0^\beta\mathcal E_t(g_t)\,dt\le X_D .
 $$
-逐时刻把 §2.5 的同一个确定流按该切片改道。由于 $h,g_t\ge0$ 且 $\phi$ 固定好洞，有
+At each time, reroute the same deterministic flow of §2.5 according to that slice. Since $h,g_t\ge0$ and $\phi$ fixes good holes, we have
 $$
-\sum_{v\ {\text{好洞}}}h(v)g_t(v)
+\sum_{v\ {\text{good hole}}}h(v)g_t(v)
 \le\langle\phi_*h,g_t\rangle=\sum_e J'_e\nabla_e g_t .
 $$
-对时间、露出和边的联合测度做 Cauchy–Schwarz，用 (IR8) 得
+Applying Cauchy–Schwarz to the joint measure over time, exposure and edges, and using (IR8), we obtain
 $$
 X_D\le\sqrt{(1+C\lambda^3)F X_D}+C\beta\lambda^{18}\|f\|_1^2.
 $$
-由 $2\sqrt{ab}\le a+b$ 即得 (IR2)，改变末项常数即可。
+From $2\sqrt{ab}\le a+b$ we get (IR2), after changing the constant in the last term.
 
-槽模型中相邻格哈密顿量为 $\sum_{u,v}(I-P_{uv})/2$，其中 $P_{uv}$ 是槽交换。边界压缩至全上态由稠密时间钉极限实现。正场项去常数后为 $H_{\rm field}=\mathfrak h\sum_x n_x$，可独立在每槽以速率 $\mathfrak h$ 加 Poisson 上钉。逐条下色时段无附加钉的概率就是其场权重，含开弧时亦同。缝的均匀平均是每格对称投影，求和后的 $a(f)$ 与 $a(f)^\dagger$ 均保持对称子空间，因此将 (IR2) 按 $Z_D\,dP_{\rm Poisson}(D)/E_{\rm Poisson}Z_D$ 混合，得到有限体积 (2)。时间平移不变性只在混合后的物理迹中使用，将双积分除一次 $\beta$ 化为单积分。取平移平均时丢失的边界平移比例趋零，固定 $\beta$ 时两点函数由算符范数乘积控制。沿§1 的平移平均热力学极限和可微正场下降极限，(2) 保持不变。
+In the slot model the Hamiltonian of neighboring sites is $\sum_{u,v}(I-P_{uv})/2$, where $P_{uv}$ is the slot exchange. Compression of the boundary to the all-up state is realized by the limit of pins dense in time. After removing a constant, the positive-field term is $H_{\rm field}=\mathfrak h\sum_x n_x$, and one can add Poisson up pins independently at each slot with rate $\mathfrak h$. The probability that each down-colored time segment carries no additional pin is its field weight, and the same holds when an open arc is present. Uniform averaging at the seam is the symmetric projection at each site, and after summation $a(f)$ and $a(f)^\dagger$ both preserve the symmetric subspace. Therefore, mixing (IR2) according to $Z_D\,dP_{\rm Poisson}(D)/E_{\rm Poisson}Z_D$ gives the finite-volume (2). Time-translation invariance is used only in the physical trace after mixing, to turn the double integral divided once by $\beta$ into a single integral. In taking translation averages, the proportion of boundary translations lost tends to zero, and for fixed $\beta$ the two-point functions are controlled by products of operator norms. Along the translation-averaged thermodynamic limit of §1 and the limit of decreasing differentiable positive fields, (2) is preserved.
 
 
 
-## 3  运动方程与混合时刻
+## 3  Equations of motion and mixed times
 
-### 3.1  排斥核和代数
+### 3.1  Repulsive kernels and algebra
 
-令 $L_k$ 为速率 $1/2$ 的槽边交换作用于 $k$ 槽子集所得的正生成元，$P_t^k=e^{-tL_k}$。设 $b_i$ 为槽升自旋，$\operatorname{Sym}$ 表示压缩到各格对称空间。因 $\operatorname{Sym}\prod_{i\in X} b_i=A_X$，在未投影空间逐边对易后压缩给出
+Let $L_k$ be the positive generator obtained when rate-$1/2$ slot-edge exchanges act on $k$-slot subsets, and $P_t^k=e^{-tL_k}$. Let $b_i$ be the raising operator of a slot, and let $\operatorname{Sym}$ denote compression to the symmetric space at each site. Since $\operatorname{Sym}\prod_{i\in X} b_i=A_X$, commuting edge by edge in the unprojected space and then compressing gives
 $$
 \tau A_X=L_k A_X-D_X,\quad
 D_X=\sum_{i\in X,j\sim i,\, j\notin X} D_{X,ij},\quad
 D_{X,ij}=\operatorname{Sym}\big[(b_j^\dagger-b_i^\dagger)b_{X\cup\{j\}}\big]. \tag{3}
 $$
-两端均在 $X$ 内的边与乘积对易。交换 $X$ 和 $X-i+j$ 后相应项反号。因此求和 $\sum_Y P_u^k(X,Y)D_Y$ 可写成每条配置边只取一次的终点核差分乘对应 $D_{Y,ij}$，伴随式同理。
+Edges with both endpoints in $X$ commute with the product. On exchanging $X$ and $X-i+j$ the corresponding term changes sign. Therefore the sum $\sum_Y P_u^k(X,Y)D_Y$ can be written as endpoint differences of the kernel, with each configuration edge taken only once, multiplied by the corresponding $D_{Y,ij}$; the adjoint formula is analogous.
 
-每个 $D_{X,ij}$ 是有界系数的有限和 $A_U^\dagger A_V$，$|U|\ge1,\ |V|=k+|U|$，$V$ 的格重数覆盖 $X+j$，$U$ 仅在两端格。确实，远离该边的湮灭子先提出，两个端点的起始占据必须至少包含 $X+j$ 的重数。对两个可能的占据变化分别处理，按初始总占据递增，起点重数为 $v$、终点为 $u$ 的矩阵元用 $A_u^\dagger A_v$ 消去。其在该起点上非零，在更低或相同总数的其他起点为零，故递推合法。特别
+Each $D_{X,ij}$ is a finite sum of terms $A_U^\dagger A_V$ with bounded coefficients, $|U|\ge1,\ |V|=k+|U|$, where the site multiplicities of $V$ cover $X+j$ and $U$ lies only at the two endpoint sites. Indeed, first factor out the annihilation operators away from the edge; the initial occupations of the two endpoints must contain at least the multiplicities of $X+j$. Treat the two possible occupation changes separately, and by induction on increasing initial total occupation use $A_u^\dagger A_v$ to eliminate the matrix element with initial multiplicities $v$ and final multiplicities $u$. It is nonzero at this starting point and zero at other starting points of lower or equal total number, so the recursion is legitimate. In particular,
 $$
 D_x=\sum_{y\sim x}(n_y a_x-n_x a_y),\qquad
 n=l a^\dagger a+(l-1)A_{xx}^\dagger A_{xx}+\cdots .
 $$
-第二式在下数 $0,1,2$ 上直接确定，省略项含至少三对。
+The second formula is determined directly on down numbers $0,1,2$, and the omitted terms contain at least three pairs.
 
-比较核 $Q_t^k$ 为独立槽行走后对称化，允许终点重槽；$I$ 为限制到合法配置。固定 $k$，下列是对起点一致的行绝对和界，$\langle t\rangle=1+t$：
+The comparison kernel $Q_t^k$ is that of independent slot walks, symmetrized, with repeated slots allowed at the endpoint; $I$ is the restriction to legal configurations. For fixed $k$, the following is a bound on absolute row sums uniform in the starting point, with $\langle t\rangle=1+t$:
 $$
 \|P_t^k I-I Q_t^k\|_{\infty\to\infty}\le C\langle t\rangle^{-1}.
 $$
-单槽核的格位边缘 Fourier 乘子为 $e^{-t\epsilon}$，同一格内去均值分量因子为 $e^{-3lt}$。因此单槽核上确界为 $C\langle t\rangle^{-3/2}$，任意固定 $d$ 阶空间差分和 $b$ 阶时间导数的行绝对和至多 $C_{d,b}\langle t\rangle^{-d/2-b}$。例如对 $t\ge1$ 在 $p\sqrt t$ 变量下，乘子去掉相应幂后各固定阶导数具有可积高斯上界，分部积分给出 $C_N\langle t\rangle^{-3/2}(1+|x|\langle t\rangle^{-1/2})^{-N}$ 的核包络，$t\le1$ 由生成元有界性。位移尾可另用指数矩得到 $C\exp[-c\min(a,a^2/\langle t\rangle)]$ 的球外概率上界，$a$ 为球半径。
+The Fourier multiplier of the site marginal of the one-slot kernel is $e^{-t\epsilon}$, and the factor for the mean-zero component within a site is $e^{-3lt}$. Hence the supremum of the one-slot kernel is $C\langle t\rangle^{-3/2}$, and the absolute row sums of any fixed number $d$ of spatial differences and $b$ time derivatives are at most $C_{d,b}\langle t\rangle^{-d/2-b}$. For example, for $t\ge1$, in the variable $p\sqrt t$ the fixed-order derivatives of the multiplier, after removing the corresponding powers, have integrable Gaussian upper bounds, and integration by parts gives the kernel envelope $C_N\langle t\rangle^{-3/2}(1+|x|\langle t\rangle^{-1/2})^{-N}$; for $t\le1$ it follows from boundedness of the generator. For the displacement tail one can alternatively use exponential moments to obtain the upper bound $C\exp[-c\min(a,a^2/\langle t\rangle)]$ for the probability of being outside a ball, where $a$ is the radius of the ball.
 
-交换过程给每个初始标签附上标号后，每个标签单独服从上述行走。占据概率 $p_t(i)=\sum_{a\in X}P_t^1(a,i)$，任意 $d$ 个指定互异槽的联合占据概率至多 $\prod_i p_t(i)$。因真实联合概率服从 $d$ 槽排斥热方程，而该乘积为上解，逐边计算其源项是同占边上 $\tfrac12(p_t(i)-p_t(j))^2$ 乘其余因子。于是任一对同格或邻格的概率至多 $C_k\langle t\rangle^{-3/2}$，指定 $d$ 槽同时占据至多 $C_k\langle t\rangle^{-3d/2}$。
+After attaching a label to each initial particle of the exchange process, each label individually performs the above walk. The occupation probability is $p_t(i)=\sum_{a\in X}P_t^1(a,i)$, and the joint occupation probability of any $d$ specified distinct slots is at most $\prod_i p_t(i)$. This is because the actual joint probability obeys the repulsive heat equation for $d$ slots, while the product is a supersolution: computing its source term edge by edge, on an edge with both ends occupied it is $\tfrac12(p_t(i)-p_t(j))^2$ times the remaining factors. Hence the probability that any pair is at the same or neighboring sites is at most $C_k\langle t\rangle^{-3/2}$, and the probability that $d$ specified slots are simultaneously occupied is at most $C_k\langle t\rangle^{-3d/2}$.
 
-写 $V=I L_{\rm ind}-L_k I$。在对称函数上只有相邻的两槽 $i,j$ 贡献，每对给出 $[2F(i,j)-F(i,i)-F(j,j)]/2$，其余变量固定，即两腿的混合差分。故
+Write $V=I L_{\rm ind}-L_k I$. On symmetric functions only two neighboring slots $i,j$ contribute, and each pair gives $[2F(i,j)-F(i,i)-F(j,j)]/2$ with the other variables fixed, that is, a mixed difference in the two legs. Hence the row sum of
 $$
 P_t^k I-IQ_t^k=\int_0^t P_u^k VQ_{t-u}^k\,du
 $$
-的行和至多 $C\int_0^t\langle u\rangle^{-3/2}\langle t-u\rangle^{-1}du\le C\langle t\rangle^{-1}$。下文行和若包括终点边差，约定对所有合法无向配置边求绝对值和。起点一步差、终点边差分别有 $C\langle t\rangle^{-1/2}$ 行和，同时两差为 $C\langle t\rangle^{-1}$，均由独立核加上述误差给出，因配置图度数有界。起点所有格位共同平移一步的差 $\partial_c$ 也适用。此外
+is at most $C\int_0^t\langle u\rangle^{-3/2}\langle t-u\rangle^{-1}du\le C\langle t\rangle^{-1}$. Below, when a row sum includes endpoint edge differences, the convention is to sum absolute values over all legal undirected configuration edges. A one-step difference at the starting point and an edge difference at the endpoint each have row sums $C\langle t\rangle^{-1/2}$, and both differences together have $C\langle t\rangle^{-1}$; all follow from the independent kernel plus the above error, because the configuration graph has bounded degree. The same applies to the difference $\partial_c$ under which all sites of the starting point are translated together by one step. Moreover,
 $$
 \|\partial_c(P_t^k I-I Q_t^k)\|_{\infty\to\infty}\le C\langle t\rangle^{-3/2}.
 $$
-令 $E_t=P_t^k I-IQ_t^k$。恒等式 $E_{2t}=P_t^k E_t+E_t Q_t^k$ 中第一项差分作用在 $P_t^k$，第二项因平移等变移至 $Q_t^k$，即得。全程将 $I$ 保留成两个空间之间的映射，无须对非法起点使用排斥估计。
+Let $E_t=P_t^k I-IQ_t^k$. In the identity $E_{2t}=P_t^k E_t+E_t Q_t^k$, in the first term the difference acts on $P_t^k$, and in the second term it is moved to $Q_t^k$ by translation equivariance, which gives the claim. Throughout, $I$ is kept as a map between the two spaces, and no repulsive estimate is needed at illegal starting points.
 
 
-### 3.2  短时高谱截尾与局域矩
+### 3.2  Short-time high-spectrum truncation and local moments
 
-固定小 $\delta>0$，置 $t_*=\lambda^{-2+\delta}$。符号 $\lesssim_*$ 允许额外因子 $C_\delta\lambda^{-C\delta}$ 及固定次对数，幂中的 $C$ 与 $\delta$ 无关。无星估计允许常数依赖固定的 $\delta$。称一个向量在本节可用，若它由 §1.1 的有限次算符及虚时间操作叠加而得，总时长至多 $C t_*$，各项算符范数乘积按系数绝对值求和至多 $\lambda^{-C'}$。可以有绝对收敛积分。此类向量及增加固定次多项式代价操作后所得向量满足
+Fix a small $\delta>0$ and put $t_*=\lambda^{-2+\delta}$. The symbol $\lesssim_*$ allows an extra factor $C_\delta\lambda^{-C\delta}$ and a fixed power of the logarithm, where the $C$ in the power is independent of $\delta$. In unstarred estimates the constants may depend on the fixed $\delta$. A vector is called admissible in this section if it is obtained by superposing the finitely many operator and imaginary-time operations of §1.1, with total duration at most $C t_*$, and if the sum of the products of the operator norms of the terms, weighted by the absolute values of the coefficients, is at most $\lambda^{-C'}$. Absolutely convergent integrals are allowed. Such vectors, and the vectors obtained from them by a further fixed number of operations of polynomial cost, satisfy
 $$
 \|1_{\tau>\eta}(1+\tau)e^{u\tau}v\|\le C_M\lambda^M,\qquad
 \|e^{u\tau}v\|\le2\|v\|+O(\lambda^M),\quad
 \eta=C_M'\lambda^2|\log\lambda|,\quad 0\le u\le C t_* .
 $$
-这是因为 §1.1 给出 $\|e^{\beta\tau/4}v\|\le\lambda^{-C'}$，且 $\eta t_*=o(1)$。$M$ 可按需任取，固定有限组估计共用足够大的 $C'_M$。下文求导可先在时段内部进行，因正谱有条带余量、负谱受正时长平滑。局域乘法满足 $[\tau,C]=[C,H]$，由实时间乘积规则在生成元定义域上成立，端点用强连续性。积分及无穷和可逐项取极限。
+This is because §1.1 gives $\|e^{\beta\tau/4}v\|\le\lambda^{-C'}$, and $\eta t_*=o(1)$. $M$ can be taken as large as needed, and a fixed finite family of estimates shares a sufficiently large $C'_M$. Differentiations below can first be carried out in the interior of the time interval, because the positive spectrum has a strip margin and the negative spectrum is smoothed by the positive duration. Local multiplication satisfies $[\tau,C]=[C,H]$, which holds on the domain of the generator by the real-time product rule, and at endpoints we use strong continuity. Integrals and infinite sums can be passed to the limit term by term.
 
-设 $v(t)=e^{t\tau}v(0)$，$u_Z(t)=\|A_Z v(t)\|^2$，$|Z|=k$。则
+Let $v(t)=e^{t\tau}v(0)$, $u_Z(t)=\|A_Z v(t)\|^2$, $|Z|=k$. Then
 $$
-u_Z'\le (-L_k+2\eta)u_Z+C_k\sum_{j:\,j\ \text{与 }Z\text{ 同格或邻格},\, j\notin Z}u_{Z+j}+O(\lambda^M). \tag{4}
+u_Z'\le (-L_k+2\eta)u_Z+C_k\sum_{j:\,j\ \text{and }Z\text{ at the same site or neighboring sites},\, j\notin Z}u_{Z+j}+O(\lambda^M). \tag{4}
 $$
-确实 $A_Z\tau v=\tau A_Zv-(L_k A)_Zv+D_Zv$。第一项用高谱截尾，第二项用 $2\operatorname{Re}\langle w,w'-w\rangle\le\|w'\|^2-\|w\|^2$。对第三项的一项 $\langle A_U A_Zv,A_Vv\rangle$，若非零，两边湮灭重数都覆盖 $Z$ 加一个近邻或同格槽。用平方和界，再用 §1.3 的对角可比性删去其余点即得。
+Indeed, $A_Z\tau v=\tau A_Zv-(L_k A)_Zv+D_Zv$. For the first term use the high-spectrum truncation, and for the second use $2\operatorname{Re}\langle w,w'-w\rangle\le\|w'\|^2-\|w\|^2$. For one term $\langle A_U A_Zv,A_Vv\rangle$ of the third, if it is nonzero, the annihilation multiplicities on both sides cover $Z$ plus one slot at a neighboring or the same site. Use the sum-of-squares bound and then the diagonal comparability of §1.3 to remove the remaining points.
 
-另取有限个锚点 $\xi$ 和 $R\ge1$，令 $w_i=\sum_{x\in\xi}\exp(-|x_i-x|_\infty/R)$，其中 $x_i$ 是槽 $i$ 的格位。取
+Next take finitely many anchors $\xi$ and $R\ge1$, and let $w_i=\sum_{x\in\xi}\exp(-|x_i-x|_\infty/R)$, where $x_i$ is the site of slot $i$. Take
 $$
 W_k=\sum_{|Z|=k}\prod_{i\in Z}(w_i n_i^{\rm slot})
 $$
-在对称空间的限制，$n_i^{\rm slot}$ 是槽下色投影。求和后与各格排列可交换。其期望与 $\sum_{|Z|=k}(\prod_{i\in Z}w_i)u_Z$ 双向可比。$R$ 及锚点数至多多项式增长时有
+restricted to the symmetric space, where $n_i^{\rm slot}$ is the projection onto the down color of the slot. After summation it commutes with the permutations at each site. Its expectation is comparable in both directions with $\sum_{|Z|=k}(\prod_{i\in Z}w_i)u_Z$. When $R$ and the number of anchors grow at most polynomially,
 $$
 \frac d{dt}\langle v,W_k v\rangle\le(2\eta+C_k/R^2)\langle v,W_k v\rangle+O(\lambda^M). \tag{5}
 $$
-证明如下。取 $B=(W_k+\varepsilon)^{1/2}$，$W_k$ 为准局域对角算符，局域交换导数级数按范数绝对收敛，因每个单项仅涉及 $O_l(k)$ 条边。$B$ 对固定 $\varepsilon>0$ 同样可求导，例如用解析函数演算。用 $B^2\tau+\tau B^2=2B\tau B+[B,[B,\tau]]$。第一项以高谱界处理，算符范数代价对 $0<\varepsilon\le1$ 一致。对后项可回到槽基，因 $B$ 及全哈密顿量均与对称投影可交换。配置 $\sigma$ 经换位 $e$ 变成 $\sigma^e$，对应绝对系数为 $(B(\sigma)-B(\sigma^e))^2/2$。把 $W_k$ 写为所有下槽 $k$ 子集的权之和，以换位匹配子集并用 Euclidean 范数的反三角不等式，常数项 $\varepsilon$ 配自身。每个受影响子集的平方根权之差平方不超过 $C R^{-2}$ 乘原权。每个子集至多受 $6lk$ 条边影响。故绝对行和至多 $C_k R^{-2}W_k(\sigma)$，按换位对称，用二次型估计即得。此估计也可用逐边算符不等式后求和，故适用于无限槽代数。积分后令 $\varepsilon\downarrow0$。
+The proof is as follows. Take $B=(W_k+\varepsilon)^{1/2}$. The operator $W_k$ is quasilocal and diagonal, and the series of local commutator derivatives converges absolutely in norm, because each single term involves only $O_l(k)$ edges. For fixed $\varepsilon>0$, $B$ can also be differentiated, for example by the analytic functional calculus. Use $B^2\tau+\tau B^2=2B\tau B+[B,[B,\tau]]$. The first term is handled by the high-spectrum bound, and the operator-norm cost is uniform for $0<\varepsilon\le1$. For the second term we may return to the slot basis, because $B$ and the full Hamiltonian both commute with the symmetric projection. If the configuration $\sigma$ becomes $\sigma^e$ under the transposition $e$, the corresponding absolute coefficient is $(B(\sigma)-B(\sigma^e))^2/2$. Write $W_k$ as the sum of the weights of all $k$-subsets of down slots, match the subsets by the transposition, and use the reverse triangle inequality for the Euclidean norm, with the constant term $\varepsilon$ matched to itself. For each affected subset, the square of the difference of the square roots of the weights does not exceed $C R^{-2}$ times the original weight. Each subset is affected by at most $6lk$ edges. Hence the absolute row sum is at most $C_k R^{-2}W_k(\sigma)$, and by the symmetry of the transposition the quadratic-form estimate gives the claim. This estimate can also be made as an operator inequality edge by edge and then summed, so it applies to the infinite slot algebra. After integration let $\varepsilon\downarrow0$.
 
 
-### 3.3  层级传播及其适用范围
+### 3.3  Propagation of the hierarchy and its range of validity
 
-设 $\lambda^{D_1}\le B\le\lambda^{-D_2}$，$D_1,D_2$ 是固定的非负常数，$v(0)$ 可用。以下两种结论都用于 $0\le t\le Ct_*$。
+Let $\lambda^{D_1}\le B\le\lambda^{-D_2}$, where $D_1,D_2$ are fixed nonnegative constants, and let $v(0)$ be admissible. Both of the following conclusions are for $0\le t\le Ct_*$.
 
-1. 若初始 $\|A_Zv(0)\|\le C_k B\lambda^{3k/2}$ 对每个固定 $k=|Z|\ge0$ 及所有合法 $Z$ 成立，则同一估计在时间 $t$ 仍成立。
-2. 若 $\|v(0)\|\le C_0B$，$k>0$ 初值只对每个槽到给定源集的距离都大于 $c\lambda^{-1-\delta}$ 的 $Z$ 成立，则结论只对距离都大于 $c'\lambda^{-1-\delta}$ 的 $Z$ 保证，任意固定 $c'>c$ 均可。称此为远处控制 $B$。源集可由若干相隔任意距离的点组成。
+1. If initially $\|A_Zv(0)\|\le C_k B\lambda^{3k/2}$ holds for each fixed $k=|Z|\ge0$ and all legal $Z$, then the same estimate still holds at time $t$.
+2. If $\|v(0)\|\le C_0B$ and the initial bounds for $k>0$ hold only for those $Z$ all of whose slots are at distance greater than $c\lambda^{-1-\delta}$ from a given source set, then the conclusion is guaranteed only for those $Z$ all of whose distances are greater than $c'\lambda^{-1-\delta}$, where any fixed $c'>c$ is allowed. We call this far control $B$. The source set may consist of several points at arbitrary mutual distances.
 
-证明。$k=0$ 是高谱估计。其余固定 $k$，从 (4) 用保持正性的核逐层积分到 $N>k$。每个新槽为某旧槽同格或邻格点，可选数至多 $C_N$。$e^{2\eta t}\le2$。含 $q<N-k$ 次新增的初值项至多
+Proof. $k=0$ is the high-spectrum estimate. For other fixed $k$, starting from (4), integrate level by level with positivity-preserving kernels up to $N>k$. Each new slot is at the same site as, or a site neighboring, some old slot, so the number of choices is at most $C_N$. Also $e^{2\eta t}\le2$. The initial-value terms containing $q<N-k$ additions are at most
 $$
 C_N B^2\lambda^{3k}(t\lambda^3)^q .
 $$
-远处版本先把任一中间标签偏离其先祖初始位置超过 $R=\lambda^{-1+\delta/4}$ 的部分舍去。事实上固定 $N$，必有某一段位移超过 $(R-N)/(N+1)$。交换标签的单体尾及 $R^2/t_*\ge\lambda^{-\delta/2}$ 给任意幂小的误差，可吸收时间积分及全部多项式代价。该截断也用于终端项。
+In the far version, first discard the part where some intermediate label deviates from the initial position of its ancestor by more than $R=\lambda^{-1+\delta/4}$. In fact, for fixed $N$, some segment must have displacement greater than $(R-N)/(N+1)$. The one-body tail of the exchange labels and $R^2/t_*\ge\lambda^{-\delta/2}$ give an error smaller than any power, which absorbs the time integrals and all polynomial costs. This cutoff is also used for the terminal term.
 
-为核实终端代价，记 $C_j$ 为从层 $j$ 添一近槽的正核，终端链为
+To verify the terminal cost, let $C_j$ be the positive kernel adding a nearby slot from level $j$. The terminal chain is
 $$
 P_{u_k}^k C_k P_{u_{k+1}}^{k+1}\cdots P_{u_{N-1}}^{N-1} C_{N-1}u_{\cdot}(a),
 \quad a=t-\sum_{j=k}^{N-1} u_j\ge0 .
 $$
-这里积分变量有 $N-k$ 个，可取 $a,u_{k+1},\ldots,u_{N-1}$，以总时长确定 $u_k$。固定 $a$ 和终点配置倒行，每次 $C_j^*$ 的行和至多 $C_N$ 乘存在近邻对的指示量。故第一次删除有界，其余每次在行走 $u_j$ 后再删除，代价至多 $C_N\langle u_j\rangle^{-3/2}$，由 §3.1 及可逆性。最后的 $P^k_{u_k}$ 单项用一作界。所有 $u_{k+1},\ldots,u_{N-1}$ 的积分均有界，仅 $a$ 积分损失 $t$。
+There are $N-k$ integration variables here; we can take $a,u_{k+1},\ldots,u_{N-1}$ and determine $u_k$ from the total duration. Fix $a$ and the endpoint configuration and go backwards. Each time, the row sum of $C_j^*$ is at most $C_N$ times the indicator that a neighboring pair exists. Hence the first deletion is bounded, and each other deletion takes place after a walk of duration $u_j$, with cost at most $C_N\langle u_j\rangle^{-3/2}$ by §3.1 and reversibility. For the last single term $P^k_{u_k}$ use the bound one. The integrals over all of $u_{k+1},\ldots,u_{N-1}$ are bounded, and only the integral over $a$ loses $t$.
 
-在未舍去的终点上取最初 $k$ 个格位为锚，权重逐点有正常数下界。由 (5) 和 $t_* R^{-2}=o(1)$，
+On the endpoints not discarded, take the initial $k$ sites as anchors; the weight has a positive constant lower bound pointwise. By (5) and $t_* R^{-2}=o(1)$,
 $$
-\sum_{\text{保留终点}}u_Z(a)\le C_N\langle v(a),W_N v(a)\rangle
+\sum_{\text{retained endpoints}}u_Z(a)\le C_N\langle v(a),W_N v(a)\rangle
 \le C_N B^2(\lambda^3 R^3)^N+O(\lambda^M).
 $$
-初始估计中只要有坐标不满足远处条件，其权之和就有 $\exp(-c''\lambda^{-5\delta/4})$ 衰减，吸收所有固定幂。终端成本至多 $C_N t_* B^2\lambda^{3N\delta/4}$，选固定 $N$ 使 $3N\delta/4>3k+2$ 即可。各积分误差在此后取 $M$ 足够大。这里 $N$ 只影响常数，故全域结论没有损失 $\lambda$ 的幂。若共同的星号损失已并入 $B$，证明仍成立。特别 $v(0)=A_X$ 由 (1) 具有全域控制 $B=\lambda^{3|X|/2}$。
+In the initial estimate, whenever some coordinate does not satisfy the far condition, the sum of its weights has the decay $\exp(-c''\lambda^{-5\delta/4})$, which absorbs all fixed powers. The terminal cost is at most $C_N t_* B^2\lambda^{3N\delta/4}$, and it suffices to choose a fixed $N$ with $3N\delta/4>3k+2$. After this, take $M$ sufficiently large for the integration errors. Here $N$ affects only the constants, so the global conclusion loses no power of $\lambda$. If a common starred loss has already been absorbed into $B$, the proof still holds. In particular, by (1), $v(0)=A_X$ has the global control $B=\lambda^{3|X|/2}$.
 
-**近处粒数矩。** 对任意可用 $v$，若 $\|v\|\le B$，则半径 $R'\ge\lambda^{-1}$、至多多项式大的球 $\mathcal B$ 上有
+**Particle-number moments nearby.** For any admissible $v$, if $\|v\|\le B$, then on a ball $\mathcal B$ of radius $R'\ge\lambda^{-1}$ that is at most polynomially large,
 $$
 \|(1+N_{\mathcal B})^{j/2}v\|
 \le C_{j,\delta}\lambda^{-\delta}B(1+\lambda^3(R')^3)^{j/2},
 \quad N_{\mathcal B}=\sum_{x\in\mathcal B} n_x .
 $$
-这里还要求构成 $v$ 的有界乘子各项只改变固定个槽的占据，或已展开为此类且系数绝对和代价多项式，正是后面的应用情形。为证此式用 $R=R'$、球心为锚，置 $N_w=\sum_i w_i n_i^{\rm slot}$。$(1+N_w)^d$ 与 $\sum_{i=0}^d W_i$ 双向可比，逐幂展开后合并重复槽即可。单次局域乘子作用时 $(1+N_w)$ 的值至多改固定常数，故加权向量范数代价至多 $C_d$ 乘该项算符范数。也可在该项支撑外直接使用同一个权。由 (1)、(5) 及三角不等式，
+Here we also require that each term of the bounded multipliers forming $v$ changes the occupation of only a fixed number of slots, or that they have been expanded into such terms with the sum of absolute coefficients of polynomial cost, which is precisely the situation in the later applications. To prove this formula, use $R=R'$ with the center of the ball as anchor, and put $N_w=\sum_i w_i n_i^{\rm slot}$. $(1+N_w)^d$ is comparable in both directions with $\sum_{i=0}^d W_i$, as seen by expanding power by power and merging repeated slots. When a single local multiplier acts, the value of $(1+N_w)$ changes by at most a fixed constant, so the cost in the weighted vector norm is at most $C_d$ times the operator norm of that term. One can also use the same weight directly outside the support of the term. By (1), (5) and the triangle inequality,
 $$
 \|(1+N_{\mathcal B})^{d/2}v\|\le C_d\lambda^{-A}(1+\lambda^3(R')^3)^{d/2}
 $$
-其中 $A$ 与 $d$ 无关。与 $\|v\|\le B$ 作谱 Hölder 插值，选足够大的 $d$ 即得。特别 $R'=C\lambda^{-1-\delta}$ 时固定阶仅有星号损失。额外远处湮灭子可先并入 $v$，用该向量自身的更小 $B$ 插值，阶数可随所带湮灭子个数增大，插值损失仍固定为 $\lambda^{-\delta}$。
+where $A$ is independent of $d$. Spectral Hölder interpolation with $\|v\|\le B$ and a sufficiently large choice of $d$ give the claim. In particular, when $R'=C\lambda^{-1-\delta}$, a fixed order has only a starred loss. Additional far annihilation operators can first be merged into $v$, and one interpolates with the smaller $B$ of that vector itself; the order may increase with the number of annihilation operators carried, while the interpolation loss is still fixed at $\lambda^{-\delta}$.
 
 
-### 3.4  梯度及短时差
+### 3.4  Gradients and short-time differences
 
-对 $e^{u\tau}(P_u^k A)_X$ 求导得
+Differentiating $e^{u\tau}(P_u^k A)_X$ gives
 $$
 A_X=e^{t\tau}(P_t^k A)_X+\int_0^t e^{u\tau}(P_u^kD)_X\,du. \tag{6}
 $$
-取 $t=t_*$，起点一步差为 $O_*(\lambda^{3k/2+1})$。第一项用起点差的行和及 (1)，第二项先以 (3) 的反对称性转移一次终点差，得
-$C\lambda^{3(k+1)/2}\int_0^{t_*}\langle u\rangle^{-1}du$。这对任意合法起点边成立。同样估计可加远处湮灭子，源集取初始各格。这是因为各项在作 $e^{u\tau}$ 前，湮灭单项满足全域界，带局部产生子的正规单项在远离这些产生子处可直接交换，核尾截掉后用 §3.3 的远处版本。下文 $O_{\rm far,*}$ 同时表示向量及这种远处控制。默认源集为所列各起点，短时核位移截在固定倍 $\lambda^{-1-\delta}$ 内，误差任意幂小。
+Taking $t=t_*$, the one-step difference at the starting point is $O_*(\lambda^{3k/2+1})$. For the first term use the row sum of the starting-point difference and (1). For the second, first transfer one endpoint difference using the antisymmetry of (3), which gives
+$C\lambda^{3(k+1)/2}\int_0^{t_*}\langle u\rangle^{-1}du$. This holds for any legal starting edge. The same estimate allows additional far annihilation operators, with the source set taken to be the initial sites. This is because, before applying $e^{u\tau}$, the terms consisting only of annihilation operators satisfy the global bound, and normally ordered terms with local creation operators can be commuted directly at places far from these creation operators; after cutting off the tail of the kernel, use the far version of §3.3. Below, $O_{\rm far,*}$ denotes simultaneously the vector bound and this far control. The default source set consists of the starting points listed, and short-time kernel displacements are truncated within a fixed multiple of $\lambda^{-1-\delta}$, with an error smaller than any power.
 
-对边 $x,x+e$，$\nabla a_x=a_{x+e}-a_x$。$Z$ 不碰该边的格时，$A_Z\nabla a_x$ 正是 $|Z|+1$ 体的一步差。对所有 $Z$ 和 $0\le s\le Ct_*$ 均有
+For an edge $x,x+e$, $\nabla a_x=a_{x+e}-a_x$. When $Z$ does not touch the sites of this edge, $A_Z\nabla a_x$ is precisely a one-step difference of $|Z|+1$ bodies. For all $Z$ and $0\le s\le Ct_*$ we have
 $$
 \|A_Z e^{s\tau}\nabla a_x\|\lesssim_*
 \lambda^{3(|Z|+1)/2}\big(\lambda+\langle s\rangle^{-3/4}\big).
 \tag{7}
 $$
-$Z$ 为空时用 (6) 及高谱界。其余用 (4) 迭代，初值平方至多 $C_*\lambda^{3(|Z|+1)}$ 乘 $\lambda^2$ 加碰边指示。含 $q$ 次新增的初值项中，固定各新增时刻、母标签及相对位移，对最终每个标签追溯其祖先。可用加标交换实现核，每段仅跟踪一个标签时边缘为一体核。一次分叉的位移若定义为把指定母槽映至指定邻槽或同格槽，空间重数有界。舍去新增不合法的路径限制后，终端碰边质量至多 $C_q\langle s\rangle^{-3/2}$，因为共有 $q+1$ 段，最长段长至少 $s/(q+1)$，该段的边缘上确界经过其余核及固定有限重数映射后仍同阶。更形式地，可逐段倒推终端指标函数，碰到已被占用的新增位置时赋零，以只依赖所追踪母槽的非负函数作上界，既不需独立标签，也不需条件边缘估计。求和并积分的其余成本为 $C_q(s\lambda^3)^q$。截尾用 §3.3 的全域粗初值，$N$ 取到额外吸收 $\lambda^2$ 即得。若只在远处加湮灭子，则可直接由 (6) 的初值差及远处传播保留 $\lambda$ 因子。
+When $Z$ is empty, use (6) and the high-spectrum bound. Otherwise iterate (4), where the square of the initial value is at most $C_*\lambda^{3(|Z|+1)}$ times $\lambda^2$ plus the indicator of touching the edge. In the initial-value terms with $q$ additions, fix the times of the additions, the parent labels and the relative displacements, and for each final label trace back its ancestors. The kernels can be realized by the labelled exchange process, and when only one label is tracked in each segment the marginal is the one-body kernel. If the displacement at a branching is defined as mapping the specified parent slot to a specified neighboring slot or slot at the same site, the spatial multiplicity is bounded. After dropping the restriction that excludes paths with illegal additions, the terminal mass touching the edge is at most $C_q\langle s\rangle^{-3/2}$: there are $q+1$ segments in total, the longest has length at least $s/(q+1)$, and the supremum of the marginal of that segment remains of the same order after passing through the other kernels and maps of fixed bounded multiplicity. More formally, one can pull back the terminal indicator function segment by segment, assigning zero when the added position is already occupied, and use as an upper bound a nonnegative function depending only on the tracked parent slot; neither independent labels nor conditional marginal estimates are needed. The remaining cost of summation and integration is $C_q(s\lambda^3)^q$. For the truncation use the rough global initial bound of §3.3, with $N$ taken large enough to absorb an additional $\lambda^2$. If annihilation operators are added only far away, the factor $\lambda$ can be kept directly from the initial difference in (6) and far propagation.
 
-另有
+Moreover,
 $$
 e^{u\tau}A_X-A_X=
 O_{\rm far,*}\!\left(\lambda^{3k/2}
 [\lambda^2(1+u)+\lambda^{3/2}\sqrt{1+u}]\right),\qquad u\le C t_* .
 \tag{8}
 $$
-由 (6) 先分成 $e^{u\tau}(I-P_u^k)A$ 与负的积分项，后者以终点差行和积分。对前者的 $A$ 再用 (6)，时间取 $t_*$。为估计首项，利用配置图的对称边权写
+By (6), first split into $e^{u\tau}(I-P_u^k)A$ and the negative of the integral term, and integrate the latter using the row sum of the endpoint difference. For the $A$ in the former use (6) again, with time $t_*$. To estimate the first term, use the symmetric edge weights of the configuration graph and write
 $$
  \partial_t P_t^k=-P_{t/2}^k L_k P_{t/2}^k,\qquad
  \|\partial_t P_t^k\|_{\infty\to\infty}\le C\langle t\rangle^{-1}.
 $$
-将中间的 $L_k$ 写成边差分的二次型，左核的终点差行和与右核的起点差行和各由 §3.1 给出 $C\langle t\rangle^{-1/2}$。积分即得 $P_{t_*}^k-P_{t_*+u}^k$ 的行绝对和至多 $Cu/\langle t_*\rangle$。积分项的 $P_v-P_{v+u}$ 终点差行和至多
+Write the $L_k$ in the middle as a quadratic form in edge differences; the row sum of the endpoint difference of the left kernel and the row sum of the starting-point difference of the right kernel are each given by §3.1 as $C\langle t\rangle^{-1/2}$. Integration shows that the absolute row sum of $P_{t_*}^k-P_{t_*+u}^k$ is at most $Cu/\langle t_*\rangle$. In the integral term, the row sum of the endpoint difference of $P_v-P_{v+u}$ is at most
 $$
 C\left[\min(1,u/\langle v\rangle)\langle v\rangle^{-1/2}+\langle v\rangle^{-1}\right].
 $$
-此处对独立核的终点差使用 §3.1 的时间导数界，两个时刻的比较误差分别按 $C\langle v\rangle^{-1}$ 估计，无须求误差核的导数。积分代价至多 $C(\sqrt{1+u}+\log(2+t_*))$。各核和里逐项先用 §3.3 再取绝对和即可保留远处控制。
+Here, for the endpoint difference of the independent kernel, we use the time-derivative bound of §3.1, and the comparison errors at the two times are each estimated by $C\langle v\rangle^{-1}$, so no derivative of the error kernel is needed. The cost of the integration is at most $C(\sqrt{1+u}+\log(2+t_*))$. In each kernel sum, applying §3.3 term by term before taking the absolute sum preserves the far control.
 
+## 4  Packets and short-time propagation
 
-## 4  包与短时传播
+### 4.1  Normal ordering and summation over positions
 
-### 4.1  正规序与按位置求和
+A packet of scale $r$ is a kernel satisfying $|\nabla^d f_r(x)|\le C_{d,N} r^{3+d}(1+r|x|)^{-N}$, where translations and frequency modulations of modulus at most $Cr$ are allowed. The values of $r$ used lie between some fixed power of $\lambda$ and a constant. Inverse transforms of smoothly scaled frequency cutoffs satisfy this bound, directly by integration by parts. The basic estimate below only requires $\|f_r\|_1\lesssim1,\ \|f_r\|_\infty\lesssim r^3$.
 
-尺度 $r$ 的包是满足 $|\nabla^d f_r(x)|\le C_{d,N} r^{3+d}(1+r|x|)^{-N}$ 的核，允许平移以及模不超过 $Cr$ 的频率调制。所用 $r$ 在 $\lambda$ 的某固定幂与常数之间。光滑缩放的频率截断逆变换满足此界，直接由分部积分得到。下述基本估计只要求 $\|f_r\|_1\lesssim1,\ \|f_r\|_\infty\lesssim r^3$。
-
-设 $X$ 为 $m\ge1$ 槽，$K_y(X)=K(X-y)$ 是平移核，支撑距 $y$ 不超过 $C\lambda^{-1-\delta}$。允许额外有限或可数参数，其绝对质量并入 $|K|$。记
+Let $X$ have $m\ge1$ slots, and let $K_y(X)=K(X-y)$ be a translation kernel whose support is at distance at most $C\lambda^{-1-\delta}$ from $y$. Finitely or countably many additional parameters are allowed, and their absolute mass is included in $|K|$. Write
 $$
 L=\sup_y\sum_X|K_y(X)|,\qquad H=\sup_X\sum_y|K_y(X)|.
 $$
-后一个量由固定所有相对位置后的绝对质量上界控制。取 §3.3 所述多项式范围内的 $B$。设对所有 $y,X$ 一致有 $\|v_{y,X}\|\le B$，并具有 §3.3 中相对于 $B$ 的近处矩和以 $y$ 为源的远处控制，远处阈值记为 $c^\prime\lambda^{-1-\delta}$。则
+The latter quantity is controlled by an upper bound for the absolute mass after all relative positions are fixed. Take $B$ in the polynomial range described in §3.3. Suppose that, uniformly in all $y,X$, one has $\|v_{y,X}\|\le B$, together with the near moments relative to $B$ and the far control with source $y$ of §3.3, the far threshold being denoted by $c^\prime\lambda^{-1-\delta}$. Then
 $$
 \left\|\sum_{y,X}f_r(y) K_y(X) A_X^\dagger v_{y,X}\right\|
 \lesssim_* B\big(L\lambda^{3m/2}+r^{3/2}\sqrt{LH}\big). \tag{9}
 $$
-若 $L\le1$，对 $1\le d\le m$ 令 $h_d$ 为下列总质量在所有 $d$ 槽集 $U$ 上的上确界：固定中心 $y=0$，仅对含有 $U$ 的某个共同平移的 $X$ 求和 $\sum_X |K_y(X)|$。因有限非空槽集无非平凡平移周期，$H=h_m$，由 (9) 即得
+If $L\le1$, for $1\le d\le m$ let $h_d$ be the supremum over all $d$-slot sets $U$ of the following total mass: fix the center $y=0$ and sum $\sum_X |K_y(X)|$ only over those $X$ that contain some common translate of $U$. Since a finite nonempty slot set has no nontrivial translation period, $H=h_m$, and (9) immediately gives
 $$
 C_* B\left(\lambda^{3m/2}+r^{3/2}\sum_{d=1}^m\sqrt{h_d}\right).
 \tag{9a}
 $$
-若 $L\le1$ 且 $H\lesssim_*\langle s\rangle^{-3(m-1)/2}$，则上界为
+If $L\le1$ and $H\lesssim_*\langle s\rangle^{-3(m-1)/2}$, then the upper bound is
 $$
 C_* B\big(\lambda^{3m/2}+r^{3/2}\langle s\rangle^{-3(m-1)/4}\big).
 \tag{9b}
 $$
 
-证明 (9)。平方展开，写两份指标为 $y,X$ 与 $y',X'$。若两中心相隔超过 $(2C+c^\prime)\lambda^{-1-\delta}$（$C$ 为核支撑常数），则 $A_X A_{X'}^\dagger=A_{X'}^\dagger A_X$，把 $A_{X'}$ 作用于 $v_{y,X}$、$A_X$ 作用于 $v_{y',X'}$，远处控制给 $C_*B^2\lambda^{3m}$，再求两个行和。
+Proof of (9). Expand the square and write the two sets of indices as $y,X$ and $y',X'$. If the two centers are more than $(2C+c^\prime)\lambda^{-1-\delta}$ apart ($C$ being the kernel support constant), then $A_X A_{X'}^\dagger=A_{X'}^\dagger A_X$. Let $A_{X'}$ act on $v_{y,X}$ and $A_X$ act on $v_{y',X'}$. The far control gives $C_*B^2\lambda^{3m}$, and then the two row sums are taken.
 
-近处在各格把 $A_X A_{X'}^\dagger$ 正规化。具体在某格有 $i$ 个湮灭子和 $j$ 个产生子时，局部算符可写为
+In the near part, $A_X A_{X'}^\dagger$ is normal ordered site by site. Specifically, when some site carries $i$ annihilation operators and $j$ creation operators, the local operator can be written as
 $$
 \sum_{h=0}^{\min(i,j)} (a^\dagger)^{j-h}F_{ijh}(n)\, a^{i-h}
 $$
-乘归一化常数，所有 $F$ 有界。此式可由逐次使用 $[a,a^\dagger]=1/l-2n/l^2$ 并移动对角因子得到。次数 $h$ 在同格各删去 $h$ 个槽。各格合并后，每项内积的绝对值至多
+times a normalization constant, with all $F$ bounded. This formula is obtained by using $[a,a^\dagger]=1/l-2n/l^2$ repeatedly and moving the diagonal factors. The order $h$ deletes $h$ slots from each side at the same site. After combining all sites, the absolute value of the inner product of each term is at most
 $$
 C_m\left(\|A_{X'\setminus J'}v_{y,X}\|^2+
           \|A_{X\setminus J}v_{y',X'}\|^2\right),
 $$
-其中 $J,J'$ 的格位重数相同；归一化只改常数。以下处理第一半项。固定 $y,X$ 和在 $X$ 中被删的槽，$X'$ 中被删部分的位置就已固定，槽号选择有界。再固定剩余 $W=X'\setminus J'$，则 $X'$ 也只有有界可能，求 $y'$ 后的系数绝对值总和至多 $C r^3 H$。若无收缩则 $W=X'$，仍是同一界。此时
+where $J,J'$ have the same site multiplicities; the normalization only changes constants. We treat the first of the two terms. Once $y,X$ and the slots deleted in $X$ are fixed, the positions of the deleted part of $X'$ are fixed, and there are boundedly many choices of slot labels. If in addition the remainder $W=X'\setminus J'$ is fixed, then $X'$ also has only boundedly many possibilities, and the total of the absolute values of the coefficients after summing over $y'$ is at most $C r^3 H$. If there is no contraction, then $W=X'$ and the same bound holds. Here
 $$
 \sum_{W\subset\mathcal B,\, |W|=m-|J|}\|A_Wv_{y,X}\|^2
 \le C_m\langle v_{y,X},(1+N_{\mathcal B})^{m-|J|}v_{y,X}\rangle
 \lesssim_* B^2 ,
 $$
-$\mathcal B$ 取以 $y$ 为心的固定倍 $\lambda^{-1-\delta}$ 球。最后求 $y,X$ 损失 $C L$。另一半项交换两份标签，故 (9) 成立。关键是平方所保留的向量固定，而湮灭位置来自另一份指标。若要加远处湮灭子，只要求它们远离所有有效的产生子及源点，先交换到 $v_{y,X}$ 一侧并应用 §3.3 的插值即可。对不具这种位置条件的长波全空间叠加，本式只断言显示的范数界。
+where $\mathcal B$ is taken to be the ball centered at $y$ of radius a fixed multiple of $\lambda^{-1-\delta}$. The final sum over $y,X$ costs $C L$. For the other term the two sets of labels are exchanged, so (9) holds. The key point is that the vector retained by the square is fixed, while the annihilation positions come from the other set of indices. If far annihilation operators are to be added, it is only required that they be far from all effective creation operators and source points. They are first commuted to the side of $v_{y,X}$, and then the interpolation of §3.3 is applied. For long-wave superpositions over the whole space that do not satisfy this positional condition, this formula asserts only the displayed norm bound.
 
-对于从固定 $m$ 槽形状平移起步的 $P_s^m$，$L=1$，$H\lesssim_*\langle s\rangle^{-3(m-1)/2}$。排斥核对计数测度对称，因为每条配置边的双向速率相同。指定所有终点的概率至多 $C_m\langle s\rangle^{-3m/2}$，固定相对位置后的有效共同平移数至多 $C_m\langle s\rangle^{3/2}\log^6(1/\lambda)$，由 §3.1 单体尾截断。对全体平移的尾求和等同在固定起点对不同终点求和，故可用概率尾。终点边差核的 $L\lesssim\langle s\rangle^{-1/2}$，$H$ 仍可用无差界。若在已有的 $m$ 槽上再添固定数目的槽，保留原槽，附加条件核的行和有界，给定最终槽集时原槽的辨认只有有界多种，则 $H$ 仍按原来的 $m$ 计。这允许附加条件核随原形状变化。
+For $P_s^m$ started from the translates of a fixed $m$-slot shape, $L=1$ and $H\lesssim_*\langle s\rangle^{-3(m-1)/2}$. The repulsive kernel is symmetric with respect to counting measure, because the rates in the two directions of each configuration edge are equal. The probability of prescribing all endpoints is at most $C_m\langle s\rangle^{-3m/2}$, and after the relative positions are fixed the effective number of common translations is at most $C_m\langle s\rangle^{3/2}\log^6(1/\lambda)$, by truncation with the one-body tails of §3.1. The tail sum over all translations is equivalent to summing over different endpoints with the starting point fixed, so the probability tail can be used. The endpoint edge difference kernel has $L\lesssim\langle s\rangle^{-1/2}$, and for $H$ the bound without differences can still be used. Suppose a fixed number of slots is added to the existing $m$ slots, the original slots are retained, the additional conditional kernel has bounded row sums, and, given the final slot set, the original slots can be identified in only boundedly many ways. Then $H$ is still counted with the original $m$. This allows the additional conditional kernel to vary with the original shape.
 
 
-### 4.2  产生子传播
+### 4.2  Propagation of creation operators
 
-由 (3) 取伴随得 $\tau A_X^\dagger=-(L_mA^\dagger)_X+D_X^\dagger$。对可用向量 $F$，将 $e^{(s-u)\tau}(P_u^m A^\dagger)_X e^{u\tau}F$ 求导，得到
+Taking the adjoint of (3) gives $\tau A_X^\dagger=-(L_mA^\dagger)_X+D_X^\dagger$. For an admissible vector $F$, differentiating $e^{(s-u)\tau}(P_u^m A^\dagger)_X e^{u\tau}F$ gives
 $$
 e^{s\tau} A_X^\dagger F=(P_s^m A^\dagger)_X e^{s\tau}F+
 \int_0^s e^{(s-u)\tau}\sum_Y P_u^m(X,Y)D_Y^\dagger e^{u\tau}F\,du .
 \tag{10}
 $$
-另一个常用的恒等式为
+Another frequently used identity is
 $$
 A_X e^{s\tau}F=e^{s\tau}(P_s^m A)_X F+
 \int_0^s e^{(s-u)\tau}\sum_Y P_{s-u}^m(X,Y)D_Y e^{u\tau}F\,du .
 $$
-这是对 $e^{(s-u)\tau}(P_{s-u}^m A)_X e^{u\tau}F$ 求导所得。两式在 $s\le Ct_*$ 内均成立。
+This is obtained by differentiating $e^{(s-u)\tau}(P_{s-u}^m A)_X e^{u\tau}F$. Both formulas hold for $s\le Ct_*$.
 
-若 $F=A_Z\Omega,\ |Z|=k$，则
+If $F=A_Z\Omega,\ |Z|=k$, then
 $$
 e^{s\tau}a_x^\dagger F=(P_s^1 a^\dagger)_x F+
 O_{\rm far,*}(\lambda^{3(k+1)/2}).\tag{11}
 $$
-此处远处控制的源集为 $x$ 及 $Z$ 的所有格位。先处理 (10) 首项中 $G=(e^{s\tau}-1)F$。令 $p$ 为一体格核的该行。由单次交换子
+Here the source set of the far control is $x$ together with all sites of $Z$. We first treat $G=(e^{s\tau}-1)F$ in the first term of (10). Let $p$ be the corresponding row of the one-body site kernel. By a single commutator,
 $$
 \|a^\dagger(p)G\|\le C\|p\|_2\|G\|+\|a(\bar p)G\|
 $$
-（按线性求和约定取共轭）。前项用 $\|p\|_2\le C\langle s\rangle^{-3/4}$ 和 (8)，因 $\lambda^2\langle s\rangle^{1/4}+\lambda^{3/2}\langle s\rangle^{-1/4}\le C\lambda^{3/2}$。后项用 §3.3 对 $F$ 的全域传播，允许任何位置的额外一槽。
+(with conjugates taken according to the linear summation convention). For the first term we use $\|p\|_2\le C\langle s\rangle^{-3/4}$ and (8), since $\lambda^2\langle s\rangle^{1/4}+\lambda^{3/2}\langle s\rangle^{-1/4}\le C\lambda^{3/2}$. For the second term we use the global propagation of §3.3 for $F$, which allows one additional slot at any position.
 
-对积分先用散度，写成系数 $c_i$ 乘以各 $i$ 附近的 $A_V^\dagger A_U e^{u\tau}F$，$|V|=1+|U|\ge2$。有 $\|c\|_1\le C\langle u\rangle^{-1/2}$，$\|c\|_2\le C\langle u\rangle^{-5/4}$。先不作用最外的 $e^{(s-u)\tau}$。平方展开中若两中心距离有界，两边各用 $\lambda^{3(k+1)/2}$ 的全域界，求系数至多 $C\|c\|_2^2$。其余项无收缩，跨侧每边再加至少两个湮灭子。故范数至多
+For the integral, first use the divergence and write it as coefficients $c_i$ times $A_V^\dagger A_U e^{u\tau}F$ near each $i$, with $|V|=1+|U|\ge2$. One has $\|c\|_1\le C\langle u\rangle^{-1/2}$ and $\|c\|_2\le C\langle u\rangle^{-5/4}$. The outermost $e^{(s-u)\tau}$ is not applied at first. In the expansion of the square, if the distance between the two centers is bounded, the global bound $\lambda^{3(k+1)/2}$ is used on both sides, and the sum of the coefficients is at most $C\|c\|_2^2$. The remaining terms have no contraction, and crossing to the other side adds at least two more annihilation operators on each side. Hence the norm is at most
 $$
 C\left[\langle u\rangle^{-5/4}\lambda^{3(k+1)/2}
 +\langle u\rangle^{-1/2}\lambda^{3(k+3)/2}\right].
 $$
-这在 $[0,Ct_*]$ 上积分足够。若先加位于 $x,Z$ 远处的任意固定槽集，则截尾后可交换过各产生子。对 $G$ 的第一项用 (8) 的远处界，第二项仍由全域传播。积分中的同一计算也对远处槽集成立，每槽多 $\lambda^{3/2}$。最后 §3.3 的远处传播保留该界，从而可以加入最外的指数。
+Its integral over $[0,Ct_*]$ suffices. If an arbitrary fixed set of slots located far from $x,Z$ is added first, then after truncating the tails it can be commuted past all the creation operators. For the first term of $G$ we use the far bound of (8), and the second term is again handled by global propagation. The same computation in the integral also holds for far slot sets, with an extra $\lambda^{3/2}$ per slot. Finally, the far propagation of §3.3 preserves this bound, so the outermost exponential can be added.
 
-### 4.3  短时湮灭子展开
+### 4.3  Short-time expansion of annihilation operators
 
-设 $K_0=\lambda^{1-\delta}$，$s_0=\lambda^{-2+3\delta}$，$\chi_0$ 为 $|p|\le K_0$ 时一、$|p|\ge2K_0$ 时零的光滑实偶截断，$a^0=\chi_0 a$。令
+Let $K_0=\lambda^{1-\delta}$ and $s_0=\lambda^{-2+3\delta}$, let $\chi_0$ be a smooth real even cutoff equal to one for $|p|\le K_0$ and zero for $|p|\ge2K_0$, and let $a^0=\chi_0 a$. Let
 $$
 B_{s,X}=\prod_{i\in X}(e^{sL_1}a^0)_{x_i}
 $$
-为普通乘积，即使不同槽同格亦如此。对 $k=|X|=1,2$ 和 $0\le s\le s_0$ 有
+be the ordinary product, even when different slots are at the same site. For $k=|X|=1,2$ and $0\le s\le s_0$ one has
 $$
 e^{s\tau} A_X=B_{s,X}+
 \int_0^{t_*}\sum_{Y,ij,z}
@@ -535,33 +534,33 @@ e^{s\tau} A_X=B_{s,X}+
 \partial_c^q E_{s,X}=O_{\rm far,*}(\lambda^{3k/2+2+q}),\quad q=0,1 .
 \tag{12}
 $$
-$\partial_{ij}$ 为终点配置边差，每条无向边取一次，$i\in Y,\ j\sim i,\ j\notin Y$。$z$ 为两端格之一，$c_{Yijz}$ 是 (3) 在 §3.1 三角展开中保留 $|U|=1$ 时的实际系数，符号随取向而定。取向可按空间正向选择以保持平移等变。$\partial_c$ 为所有起点同时平移一步之差。
+Here $\partial_{ij}$ is the endpoint configuration edge difference, each undirected edge is taken once, and $i\in Y,\ j\sim i,\ j\notin Y$. The site $z$ is one of the two end sites, $c_{Yijz}$ is the actual coefficient of (3) when $|U|=1$ is retained in the triangular expansion of §3.1, and its sign depends on the orientation. The orientation can be chosen along the positive spatial direction so as to preserve translation equivariance. $\partial_c$ is the difference under a simultaneous translation of all starting points by one step.
 
-证明。对 (6) 取 $t=t_*$，再施 $e^{s\tau}$。积分中 $|U|\ge2$ 的项直接由 (1)、远处传播控制。$|U|=1$ 项有 $V=Y+j$ 的重数，用 (11) 作一次替换。两者的误差合计至多
+Proof. Take $t=t_*$ in (6) and then apply $e^{s\tau}$. In the integral, the terms with $|U|\ge2$ are controlled directly by (1) and far propagation. The terms with $|U|=1$ have the multiplicities $V=Y+j$, and (11) is used for one replacement. The errors of the two together are at most
 $$
 C_*\lambda^{3(k+2)/2}\int_0^{t_*}\langle u\rangle^{-(1+q)/2}du
 \lesssim_*\lambda^{3k/2+2+q}.
 $$
-这里用起点全体平移差与终点差的联合行和界。
+Here we use the joint row sum bound for the difference under translation of all starting points and the endpoint difference.
 
-对于 (6) 的首项，先把合法终点的 $A_Y$ 换成普通乘积。该差仅在同格时出现，§3.1 给 $O(\langle t_*\rangle^{-3/2})$ 的行质量，即使 $q=1$ 也已足够。再由 §3.1 的 $E_t$ 核界及其平移差把排斥核换成独立核，成本 $C\lambda^{3k/2}\langle t_*\rangle^{-1-q/2}$。一体核高于 $K_0$ 的部分任意幂小，因为 $t_*K_0^2=\lambda^{-\delta}$，且任意固定阶乘子导数仅增加多项式代价。至此首项成了
+For the first term of (6), first replace $A_Y$ at legal endpoints by the ordinary product. The difference occurs only when two slots are at the same site, and §3.1 gives row mass $O(\langle t_*\rangle^{-3/2})$, which is enough even for $q=1$. Next, by the kernel bound for $E_t$ in §3.1 and its translation difference, the repulsive kernel is replaced by the independent kernel at cost $C\lambda^{3k/2}\langle t_*\rangle^{-1-q/2}$. The part of the one-body kernel above $K_0$ is smaller than any power, because $t_*K_0^2=\lambda^{-\delta}$ and multiplier derivatives of any fixed order add only a polynomial cost. The first term has now become
 $$
 F(t_*+s),\qquad
 F(v)=e^{v\tau}\prod_{i\in X}(e^{(s-v)L_1}a^0)_{x_i}.
 $$
-$F(0)=B_{s,X}$。对 $0\le v\le t_*+s$ 求导，各腿的 $L_1$ 项由 (3) 相消，余下依次以 $-D$ 替换一腿，仍由该腿的光滑核求和。每条核行绝对和有界，上确界 $O(K_0^3)$，$\ell^2$ 范数 $O(K_0^{3/2})$，各次差分多相应的 $K_0$ 幂。这由 $s_0K_0^2\le1$、乘子分部积分和正热时段的卷积收缩得到。$D$ 的散度在本腿提供 $K_0$，全体平移差用乘积差分法则落到任一腿核时另得 $K_0^q$。
+$F(0)=B_{s,X}$. Differentiate for $0\le v\le t_*+s$. The $L_1$ terms of the legs cancel by (3), and what remains replaces one leg at a time by $-D$, still summed against the smooth kernel of that leg. Each kernel row has bounded absolute sum, supremum $O(K_0^3)$ and $\ell^2$ norm $O(K_0^{3/2})$, and each difference gives the corresponding additional power of $K_0$. This follows from $s_0K_0^2\le1$, integration by parts on the multiplier, and the convolution contraction in the positive heat time range. The divergence in $D$ provides $K_0$ on its own leg, and when the difference under translation of all points falls on any leg kernel by the product difference rule, it gives a further $K_0^q$.
 
-具体估计导数中 $e^{v\tau}$ 内的向量。将产生子置左。若 $D$ 含 $m\ge2$ 个产生子，未收缩部分有 $k+m$ 个湮灭子，故以 (1) 得 $C K_0^{1+q}\lambda^{3(k+2)/2}$。若 $m=1$ 且未收缩，固定其他腿的求和位置。按 $D$ 所在格展开平方，距离有界部分用本腿核的 $\ell^2$，远部分多一个跨侧湮灭子。于是界为
+We now estimate the vector inside $e^{v\tau}$ in the derivative. Put the creation operators on the left. If $D$ contains $m\ge2$ creation operators, the uncontracted part has $k+m$ annihilation operators, so (1) gives $C K_0^{1+q}\lambda^{3(k+2)/2}$. If $m=1$ and there is no contraction, fix the summation positions of the other legs. Expand the square according to the site of $D$: the part at bounded distance uses the $\ell^2$ norm of the kernel of its own leg, and the far part has one more annihilation operator from crossing sides. The bound is therefore
 $$
 C K_0^{1+q}\lambda^{3(k+1)/2}(K_0^{3/2}+\lambda^{3/2}).
 $$
-若发生收缩，仅可能是 $k=2$ 时的另一腿碰到 $D$ 的某个产生子，另一腿核的上确界提供 $K_0^3$。收缩消去一对，剩 $m-1$ 个产生子、$k+m-1\ge k$ 个湮灭子。此处夹在产生子与湮灭子之间的对角因子仅用算符范数控制。故代价至多 $C K_0^{1+q+3}\lambda^{3k/2}$。三种界均为 $O_*(\lambda^{3k/2+4+q})$。所有核均可截至源点固定倍 $\lambda^{-1-\delta}$ 邻域，因 $v\le Ct_*$ 且频率截断光滑。对任意额外远处湮灭子同作估计，应用 §3.3 的远处传播放回 $e^{v\tau}$。时间积分损失至多 $C\lambda^{-2}$，即证 (12)。
+If a contraction occurs, the only possibility is that $k=2$ and the other leg meets one of the creation operators of $D$, in which case the supremum of the kernel of the other leg provides $K_0^3$. The contraction removes one pair, leaving $m-1$ creation operators and $k+m-1\ge k$ annihilation operators. Here the diagonal factors sandwiched between the creation and annihilation operators are controlled only by their operator norms. Hence the cost is at most $C K_0^{1+q+3}\lambda^{3k/2}$. All three bounds are $O_*(\lambda^{3k/2+4+q})$. All kernels can be truncated to a neighborhood of the source points of radius a fixed multiple of $\lambda^{-1-\delta}$, since $v\le Ct_*$ and the frequency cutoff is smooth. The same estimate is made with arbitrary additional far annihilation operators, and the far propagation of §3.3 is applied to restore $e^{v\tau}$. The time integral costs at most $C\lambda^{-2}$, which proves (12).
 
-同一求导法适用于任意更小截断尺度 $K\le C K_0$，前提是逆热时长乘 $K^2$ 有界，正热时长至多 $Ct_*$。若需要远处结论，还应保证核在所指定的远处尺度内可截断。例如 $K=\lambda^{1-0.6\delta}$ 满足此条件。额外落在各腿的差分，在上述界中每次再得一个 $K$。
+The same differentiation method applies to any smaller cutoff scale $K\le C K_0$, provided that the inverse heat time multiplied by $K^2$ is bounded and the positive heat time is at most $Ct_*$. If the far conclusion is needed, one must also ensure that the kernels can be truncated within the prescribed far scale. For example, $K=\lambda^{1-0.6\delta}$ satisfies this condition. Each additional difference falling on a leg gives one more factor $K$ in the above bounds.
 
-## 5  电流包与 KMS 分部积分
+## 5  Current packets and KMS integration by parts
 
-令 $e$ 是正坐标向量，$\nabla a_x=a_{x+e}-a_x$，$j_x=n_{x+e}a_x-n_xa_{x+e}$，$j(f)=\sum_x f(x)j_x$。取尺度 $r\le C K_0$ 的包 $f=f_r$，频率支撑在 $|p|\le Cr$。以下允许有限个方向各用不同包相加，平方范数和真空项对总和取。所有估计对包中心一致。令
+Let $e$ be a positive coordinate vector, $\nabla a_x=a_{x+e}-a_x$, $j_x=n_{x+e}a_x-n_xa_{x+e}$, and $j(f)=\sum_x f(x)j_x$. Take a packet $f=f_r$ of scale $r\le C K_0$ with frequency support in $|p|\le Cr$. Below, sums over finitely many directions with a different packet in each are allowed, and the squared norm and the vacuum term are taken for the total sum. All estimates are uniform in the packet centers. Let
 $$
  B_0(y,z)=a^0_y a^0_z,\quad b_{s,x}=\nabla(e^{sL_1}a^0)_x,
  \quad C_{s,x}=(P_s^2 A)_{x,x+e},
@@ -570,14 +569,14 @@ $$
  J_s(f)=l\sum_x f(x)b_{s,x}^\dagger(P_s^2 B_0)_{x,x+e},
  \qquad V_s(f)=l\sum_x \overline{f(x)}C_{s,x}^\dagger b_{s,x}.
 $$
-$b_{s,x}$ 是场，与 Bose 函数 $b_p$ 分开。用实偶截断。令 $C_f$ 满足 $\operatorname{supp}\widehat f\subset\{|p|\le C_f K_0\}$。$J_0$ 在逼近 $j$ 时，单独将第一腿的实偶截断扩大到在 $|p|\le(C_f+5)K_0$ 恒等，覆盖外包与两条湮灭腿的频率和。$V_s$ 一律不扩大。定义
+Here $b_{s,x}$ is a field, to be distinguished from the Bose function $b_p$. Real even cutoffs are used. Let $C_f$ satisfy $\operatorname{supp}\widehat f\subset\{|p|\le C_f K_0\}$. When $J_0$ is used to approximate $j$, the real even cutoff of the first leg alone is enlarged so as to be identically one on $|p|\le(C_f+5)K_0$, which covers the sum of the frequencies of the outer packet and the two annihilation legs. In $V_s$ the cutoff is never enlarged. Define
 $$
  Q_s=l^2\sum_{x,x'} \overline{f(x)}f(x')
  \omega_{\rm vac}(C_{s,x'} C_{s,x}^\dagger)
  \omega(b_{s,x'}^\dagger b_{s,x}),
  \qquad E_s=r^{3/2}\lambda^3(\langle s\rangle^{-1/2}+\lambda).
 $$
-其中 $\omega_{\rm vac}$ 是全上自旋态。对 $0\le s\le s_0$ 要证
+Here $\omega_{\rm vac}$ is the all-up spin state. For $0\le s\le s_0$ we have to prove
 $$
  \|j(f)\|+\|J_s(f)\|\lesssim_* A(r),
  \quad A(r)=\lambda^{15/2}+\lambda^{9/2}r+\lambda^4r^{3/2}, \tag{13}
@@ -587,229 +586,229 @@ $$
  \lesssim_* A(r)^2+r^3\lambda^8+E_s^2+
  (\lambda^{15/2}+E_s)\sqrt{Q_s}. \tag{14}
 $$
-先用粗版 (13) 和 (14) 推出一次 KMS 估计，再回代提升。
+We first derive one KMS estimate from rough versions of (13) and (14), and then substitute it back to improve these bounds.
 
-### 5.1  平滑场的乘法代价
+### 5.1  Multiplication cost of smooth fields
 
-设 $v=F\Omega$，$F$ 为因子数一致有界的局域单项之和，各因子格位的间距不限，绝对系数和 $\le\lambda^{-D}$，每个单项含有界个 $a_z,a_z^\dagger,n_z$。设 $\|v\|\lesssim_* B$，$B\ge\lambda^{D'}$，$D,D'$ 固定。若 $h$ 以任意中心 $z_0$ 满足
+Let $v=F\Omega$, where $F$ is a sum of local monomials with a uniformly bounded number of factors, with no restriction on the distances between the sites of the factors, with absolute coefficient sum $\le\lambda^{-D}$, each monomial containing a bounded number of $a_z,a_z^\dagger,n_z$. Suppose $\|v\|\lesssim_* B$ and $B\ge\lambda^{D'}$, with $D,D'$ fixed. If $h$ satisfies, with an arbitrary center $z_0$,
 $$
  |h(z)|\lesssim_{N,*} k^3(1+k|z-z_0|)^{-N},\qquad 0<k\le C K_0,
 $$
-则 $a^\#(h)$ 取湮灭或创造均有
+then, whether $a^\#(h)$ is taken to be annihilation or creation,
 $$
  \|a^\#(h)v\|\lesssim_* \lambda^{3/2} B .
 $$
-只需固定充分大的 $N$。对半径 $R\ge1$ 的格球 $D_R$ 记 $N_R=\sum_{z\in D_R}n_z$。以 (1) 展开普通矩为降阶乘矩，得 $\|(1+N_R)^j\Omega\|\le C_j(1+\lambda^3R^3)^j$。每一单项通过 $N_R$ 只平移有界整数，故对 $v$ 同一界多 $\lambda^{-D}$ 因子。以谱 Hölder 在零次与 $j$ 次之间插值，取 $j>(D+D'+1)/\delta$，得
+Only a sufficiently large fixed $N$ is needed. For the lattice ball $D_R$ of radius $R\ge1$ write $N_R=\sum_{z\in D_R}n_z$. Expanding ordinary moments into falling factorial moments by (1) gives $\|(1+N_R)^j\Omega\|\le C_j(1+\lambda^3R^3)^j$. Moving each monomial past $N_R$ only produces a shift by a bounded integer, so the same bound holds for $v$ with an additional factor $\lambda^{-D}$. Interpolating by spectral Hölder between orders zero and $j$ and taking $j>(D+D'+1)/\delta$, we get
 $$
  \|(1+N_R)^{1/2}v\|\lesssim_* (1+\lambda^3R^3)^{1/2}B .
 $$
-球内截断的 $h$ 满足 $\|a(h)v\|^2\le C\|h\|_2^2\langle v,N_Rv\rangle$，由 $a_z^\dagger a_z\le C n_z$。创造子多出至多 $C\|h\|_2^2\|v\|^2$，用 $[a_z,a_w^\dagger]=\delta_{zw}(1/l-2n_z/l^2)$。分 $R=2^j/k$ 倍增球环求和，得代价 $C_*(k^{3/2}+\lambda^{3/2})$。此法适用于固定次连续作用及中间插入任意定点有界自旋单项。只需携带一个明确的多项式下界作为估计尺度，向量本身不必有范数下界。
+For $h$ truncated to the ball, $\|a(h)v\|^2\le C\|h\|_2^2\langle v,N_Rv\rangle$, by $a_z^\dagger a_z\le C n_z$. A creation operator adds at most $C\|h\|_2^2\|v\|^2$, using $[a_z,a_w^\dagger]=\delta_{zw}(1/l-2n_z/l^2)$. Summing over the dyadic shells $R=2^j/k$ gives the cost $C_*(k^{3/2}+\lambda^{3/2})$. This method applies to a fixed number of successive actions, also with arbitrary bounded spin monomials at fixed sites inserted in between. It is only necessary to carry along an explicit polynomial lower bound as the scale of the estimate; the vector itself need not have a lower bound on its norm.
 
 
-### 5.2  两侧归约
+### 5.2  Reductions on the two sides
 
-**湮灭侧。** 正规展开得 $j_x=l(\nabla a_x)^\dagger A_{x,x+e}$ 加上 $m\ge2$ 个产生子和 $m+1$ 个湮灭子的局域项。后者以 (9) 估为 $O_*(\lambda^{15/2}+\lambda^{9/2}r^{3/2})$。对主项在 (12) 中取 $k=2,s=0$。在积分和误差项把创造子差移到 $f$ 与整对起点，分别得到 $r$ 和 $\partial_c$。因此积分核的总行和至多
+**Annihilation side.** Normal ordering gives $j_x=l(\nabla a_x)^\dagger A_{x,x+e}$ plus local terms with $m\ge2$ creation operators and $m+1$ annihilation operators. The latter are estimated by (9) as $O_*(\lambda^{15/2}+\lambda^{9/2}r^{3/2})$. For the main term take $k=2,s=0$ in (12). In the integral and in the error term, move the creation operator difference onto $f$ and onto the starting points of the whole pair, which gives $r$ and $\partial_c$ respectively. The total row sum of the integral kernel is therefore at most
 $$
  C\int_0^{t_*}(r\langle u\rangle^{-1/2}+\langle u\rangle^{-1})du\lesssim_*1 .
 $$
-新项有两产生子、三湮灭子，用 (9) 同界。两个产生子在同格时可并为 $A^\dagger$ 乘有界常数，超容量时为零。$E_{0,X}$ 部分经差分后远处界 $\lesssim_*\lambda^6$，再以 (9) 乘一产生子也足够。保留的低频项因 $f$ 和两湮灭腿的支撑，可在创造腿插入扩大截断，得到
+The new terms have two creation operators and three annihilation operators, and (9) gives the same bound. When the two creation operators are at the same site they can be merged into $A^\dagger$ times a bounded constant, which is zero if the capacity is exceeded. After differencing, the $E_{0,X}$ part has far bound $\lesssim_*\lambda^6$, and multiplying by one creation operator by means of (9) is also sufficient. In the retained low-frequency term, because of the supports of $f$ and of the two annihilation legs, the enlarged cutoff can be inserted on the creation leg, and we obtain
 $$
  \|j(f)-J_0(f)\|\lesssim_*\lambda^{15/2}+\lambda^{9/2}r^{3/2}.
 $$
-插入截断的等式可逐个固定两个湮灭格，对 $x$ 求和，剩余关于创造格的系数是三个带限函数的乘积。
+The identity for inserting the cutoff can be checked for each fixed choice of the two annihilation sites by summing over $x$; the remaining coefficient as a function of the creation site is a product of three band-limited functions.
 
-**创造侧。** 我们证明
+**Creation side.** We prove
 $$
  \|e^{s\tau}j(f)^\dagger-V_s(f)\|\lesssim_*\lambda^{15/2}+E_s .\tag{15}
 $$
-先估 $m\ge3$ 个产生子的平移簇 $A_{X+x}^\dagger F_x$，其中 $F_x$ 满足全域界 $\|A_Z F_x\|\lesssim_* B\lambda^{3|Z|/2}$，包括 $Z=\varnothing$，并可短时传播。所有出现的位移截至固定倍 $\lambda^{-1-\delta}$，余尾可任意幂忽略。对其包叠加传播时间 $v$ 用 (10)。首项由 (9) 控为
+We first estimate translated clusters $A_{X+x}^\dagger F_x$ with $m\ge3$ creation operators, where $F_x$ satisfies the global bound $\|A_Z F_x\|\lesssim_* B\lambda^{3|Z|/2}$, including $Z=\varnothing$, and can be propagated for short times. All displacements that occur are truncated to a fixed multiple of $\lambda^{-1-\delta}$, and the remaining tails are negligible to any power. Propagate the packet superposition for time $v$ using (10). The first term is controlled by (9) as
 $$
  C_*B\big[\lambda^{3m/2}+r^{3/2}\langle v\rangle^{-3(m-1)/4}\big].
 $$
-积分中在 $w$ 处作一次散度分部求和。新项包含原 $m$ 个槽，且至少新增一产生子和一湮灭子。按 §4.1，核参数可取 $L\lesssim\langle w\rangle^{-1/2}$，$H\lesssim_*\langle w\rangle^{-3(m-1)/2}$。对最外传播先用短时谱界，对内部用 (9)，积分部分至多
+In the integral, perform one summation by parts of the divergence at $w$. The new terms contain the original $m$ slots, and at least one creation operator and one annihilation operator are added. By §4.1, the kernel parameters can be taken as $L\lesssim\langle w\rangle^{-1/2}$ and $H\lesssim_*\langle w\rangle^{-3(m-1)/2}$. Using first the short-time spectral bound for the outermost propagation and (9) for the inside, the integral part is at most
 $$
  C_* B\lambda^{3/2}\int_0^v
  \big[\lambda^{3(m+1)/2}\langle w\rangle^{-1/2}
  +r^{3/2}\langle w\rangle^{-1/4-3(m-1)/4}\big]\,dw.
 $$
-故总计至多 $C_* B[\lambda^{9/2}+r^{3/2}(\langle v\rangle^{-3/2}+\lambda^{3/2})]$。这里 $m\ge3$ 使第二个积分一致有界。$j^\dagger$ 中较高正规项可取 $B=\lambda^{3(m-1)/2}$，$v=s$，在 (15) 内。
+Hence the total is at most $C_* B[\lambda^{9/2}+r^{3/2}(\langle v\rangle^{-3/2}+\lambda^{3/2})]$. Here $m\ge3$ makes the second integral uniformly bounded. For the higher normal-ordered terms in $j^\dagger$ we can take $B=\lambda^{3(m-1)/2}$ and $v=s$, which is within (15).
 
-对主项 $l A_{x,x+e}^\dagger\nabla a_x$ 用 (10)，保留首项的叠加
+For the main term $l A_{x,x+e}^\dagger\nabla a_x$ use (10), and retain the superposition of the first terms
 $$
  U_s=l\sum_x\overline{f(x)}C_{s,x}^\dagger e^{s\tau}\nabla a_x .
 $$
-积分在 $u$ 处经散度后核行和 $\lesssim\langle u\rangle^{-1/2}$。固定此步相对位移，新项有 $m\ge3$ 个产生子，入向量是 $A_W e^{u\tau}\nabla a_x$，$|W|=m-2$。依 (7) 可在上一段取
+In the integral at $u$, after using the divergence, the kernel row sum is $\lesssim\langle u\rangle^{-1/2}$. Fix the relative displacement of this step. The new terms have $m\ge3$ creation operators, and the incoming vector is $A_W e^{u\tau}\nabla a_x$ with $|W|=m-2$. By (7), in the previous paragraph we can take
 $$
  v=s-u,\qquad B=\lambda^{3(m-1)/2}(\lambda+\langle u\rangle^{-3/4}).
 $$
-$w(u)=\langle u\rangle^{-1/2}(\lambda+\langle u\rangle^{-3/4})$ 在 $[0,s_0]$ 的积分有界，与 $\langle s-u\rangle^{-3/2}$ 卷积至多 $C\langle s\rangle^{-1/2}$，分 $u\le s/2$ 和余段即见。于是这部分也在 (15) 内。
+The integral of $w(u)=\langle u\rangle^{-1/2}(\lambda+\langle u\rangle^{-3/4})$ over $[0,s_0]$ is bounded, and its convolution with $\langle s-u\rangle^{-3/2}$ is at most $C\langle s\rangle^{-1/2}$, as is seen by separating $u\le s/2$ from the rest. Thus this part is also within (15).
 
-在 $U_s$ 对最后一腿取 (12) 的一体起点差。$E_{s,X}$ 差分项的远处界为 $\lambda^{9/2}$，乘 $P_s^2$ 的两产生子由 (9) 代价至多 $C_*\lambda^{9/2}(\lambda^3+r^{3/2}\langle s\rangle^{-3/4})$。积分项的核因双差分有行和 $C\langle u\rangle^{-1}$，三个产生子的前两个仍保留 $P_s^2$，故 $H\lesssim_*\langle u\rangle^{-1}\langle s\rangle^{-3/2}$。以 (9) 估为
+In $U_s$ apply to the last leg the one-body starting point difference of (12). The far bound of the difference term of $E_{s,X}$ is $\lambda^{9/2}$, and multiplying by the two creation operators of $P_s^2$ costs, by (9), at most $C_*\lambda^{9/2}(\lambda^3+r^{3/2}\langle s\rangle^{-3/4})$. The kernel of the integral term has row sum $C\langle u\rangle^{-1}$ because of the double difference, and the first two of the three creation operators still retain $P_s^2$, so $H\lesssim_*\langle u\rangle^{-1}\langle s\rangle^{-3/2}$. By (9) this is estimated as
 $$
  C_*\lambda^3(\lambda^{9/2}+r^{3/2}\langle s\rangle^{-3/4})
  \int_0^{t_*}\langle u\rangle^{-1}du .
 $$
-剩余正是 $V_s$，证得 (15)。
+What remains is exactly $V_s$, which proves (15).
 
-反向对 $V_s^\dagger$ 用 (12) 的双体式，得到
+In the reverse direction, apply the two-body form of (12) to $V_s^\dagger$ to obtain
 $$
  \|V_s^\dagger-J_s\|\lesssim_*\lambda^{15/2}+\lambda^{9/2} r^{3/2}
 $$
-（此处 $s=0$ 也用未扩大版 $J_0$）。确实 $b_{s,x}^\dagger$ 的系数行和 $\lesssim_* \lambda$，因为 $s K_0^2\le1$。它弥补积分的 $\int_0^{t_*}\langle u\rangle^{-1/2}du\le C\lambda^{-1}$，再按 (9) 用两创造、三湮灭。误差 $E_{0,Y}$ 的远处界 $\lambda^5$ 同样乘该导数后按一创造估计。
+(here the non-enlarged version of $J_0$ is used also at $s=0$). Indeed, the coefficient row sum of $b_{s,x}^\dagger$ is $\lesssim_* \lambda$, because $s K_0^2\le1$. It compensates $\int_0^{t_*}\langle u\rangle^{-1/2}du\le C\lambda^{-1}$ from the integral, and then (9) is used with two creation and three annihilation operators. The far bound $\lambda^5$ of the error $E_{0,Y}$ is likewise multiplied by this derivative and then estimated with one creation operator.
 
-### 5.3  双收缩与粗界
+### 5.3  Double contraction and rough bounds
 
-有
+One has
 $$
  \|V_s\|^2-\|V_s^\dagger\|^2=Q_s+O_*(r^3\lambda^8),
  \qquad 0\le Q_s\lesssim_* r^3\lambda^5\langle s\rangle^{-3/2}. \tag{16}
 $$
-逐项用
+Term by term we use
 $$
  [b'^\dagger C',C^\dagger b]
  =b'^\dagger[C',C^\dagger]b-C^\dagger[b,b'^\dagger]C'.
 $$
-固定 $P_s^2$ 两份终点的相对起点位移和两梯度腿的位移。第一项中对 $A_{Y'} A_Y^\dagger$ 按 (9) 证明的单格公式整理。$[A_{Y'},A_Y^\dagger]$ 在两组格不相交时为零。减去真空期望后，余项是有界系数乘至少一对正规产生、湮灭子且中夹有界对角因子。理由是无剩余腿的对角项若在全上态消失，可按格上降阶乘多项式展开，每个非零单项至少含一个 $n_z$，再用 §3 的正规展开。乘 $b'^\dagger,b$ 后每侧至少两腿，固定格的期望由 (1) 界为 $C\lambda^6$。第二项中 $[b,b'^\dagger]$ 的定点对角因子有界，两侧 $C$ 也给 $C\lambda^6$。在前述位移固定后，每个同格条件都唯一确定 $x-x^\prime$，该差值无须有界。先对两起点求和，再按位移核的绝对行和求和，故两份 $f$ 的代价至多 $\|f\|_1\|f\|_\infty\lesssim r^3$，两梯度系数行和乘积 $\lesssim_*\lambda^2$。这给第一式的误差。
+Fix the displacements of the two copies of the endpoints of $P_s^2$ relative to their starting points, and the displacements of the two gradient legs. In the first term, arrange $A_{Y'} A_Y^\dagger$ by the single-site formula in the proof of (9). $[A_{Y'},A_Y^\dagger]$ is zero when the two groups of sites are disjoint. After the vacuum expectation is subtracted, the remainder consists of bounded coefficients times at least one normal-ordered pair of creation and annihilation operators with bounded diagonal factors in between. The reason is that a diagonal term with no remaining legs, if it vanishes in the all-up state, can be expanded in falling factorial polynomials site by site, each nonzero monomial contains at least one $n_z$, and the normal-ordered expansion of §3 is then used. After multiplication by $b'^\dagger,b$ there are at least two legs on each side, and the expectation at fixed sites is bounded by $C\lambda^6$ by (1). In the second term the diagonal factor of $[b,b'^\dagger]$ at a fixed site is bounded, and the $C$ on the two sides also give $C\lambda^6$. After the above displacements are fixed, each same-site condition uniquely determines $x-x^\prime$, and this difference need not be bounded. Summing first over the two starting points and then over the absolute row sums of the displacement kernels, the cost of the two copies of $f$ is at most $\|f\|_1\|f\|_\infty\lesssim r^3$, and the product of the row sums of the two gradient coefficients is $\lesssim_*\lambda^2$. This gives the error in the first formula.
 
-真空期望需两个终点格多重集完全相同。在固定一份的终点后，另一份对平移求和依 §4.1 多得 $\langle s\rangle^{-3/2}$，两梯度场配对由 (1) 至多 $C_*\lambda^5$。非负性由 $Q_s$ 是真空双创造向量与实际梯度向量的张量积叠加的模平方。若含多个方向，正性用于总和，各交叉项的绝对值仍有相同上界。由 (15) 各方向的向量误差之和及这里对总和的交换子展开，就得到 (14) 的混合方向版本。
+The vacuum expectation requires the two multisets of endpoint sites to coincide completely. Once the endpoints of one copy are fixed, summing the other copy over translations gives, by §4.1, an additional $\langle s\rangle^{-3/2}$, and by (1) the pairing of the two gradient fields is at most $C_*\lambda^5$. Nonnegativity holds because $Q_s$ is the squared modulus of a superposition of tensor products of the vacuum two-creation vector and the actual gradient vector. If several directions are present, positivity is used for the total sum, and the absolute values of the cross terms still have the same upper bound. The sum of the vector errors of (15) over the directions, together with the present commutator expansion for the total sum, gives the mixed-direction version of (14).
 
-由 §5.1 三条平滑腿及单梯度，$\|J_s\|\lesssim_*\lambda^{11/2}$，含扩大截断版。由两侧归约和 (16)，若 $A_*$ 同时上界各版 $\|J_s\|$ 和 $\lambda^{15/2}+\lambda^{9/2}r^{3/2}$，则 (13)、(14) 对 $A_*$ 成立，允许星号损失。事实上
+By the three smooth legs of §5.1 and the single gradient, $\|J_s\|\lesssim_*\lambda^{11/2}$, including the version with enlarged cutoff. By the reductions on the two sides and (16), if $A_*$ is simultaneously an upper bound for all versions of $\|J_s\|$ and for $\lambda^{15/2}+\lambda^{9/2}r^{3/2}$, then (13) and (14) hold for $A_*$, starred losses being allowed. Indeed
 $$
  \|V_s\|\le\sqrt{Q_s}+C_*(A_*+\lambda^4 r^{3/2})
 $$
-且 (15) 乘此界后，对不含 $\sqrt{Q_s}$ 的交叉项用平方和。以下先取 $A_*=\lambda^{11/2}$。
+and after (15) is multiplied by this bound, the cross terms not containing $\sqrt{Q_s}$ are handled by a sum of squares. For now we take $A_*=\lambda^{11/2}$.
 
-### 5.4  一次 KMS 分部积分
+### 5.4  One KMS integration by parts
 
-若 $g$ 是尺度 $K\le C K_0$ 的平滑包，频率支撑为 $|p|\asymp K$，则
+If $g$ is a smooth packet of scale $K\le C K_0$ with frequency support in $|p|\asymp K$, then
 $$
  \omega(Xa(g))=\omega([a(bg),X])
  +O_*\left((\|X\|+\|X^\dagger\|)\lambda^{11/2}/K\right). \tag{17}
 $$
-$bg$ 表示傅里叶乘以 $b_p$。取复共轭给出最左端创造子的版本。证明用能量 $t$ 与平移动量 $p$ 的联合谱。两端 KMS 关系把 $\omega(a(bg)X)$ 写成 $X^\dagger$ 与 $a(bg)$ 的交叉谱对 $e^{\beta t}$ 的积分。故余项等于 $X^\dagger$ 与 $D(g)$ 的交叉谱对下列乘子的积分，由 (3) 有 $D=(\epsilon_p-t)a$，
+Here $bg$ denotes Fourier multiplication by $b_p$. Taking complex conjugates gives the version for a leftmost creation operator. The proof uses the joint spectrum of the energy $t$ and the translation momentum $p$. The KMS relation between the two ends writes $\omega(a(bg)X)$ as the integral of $e^{\beta t}$ against the cross spectrum of $X^\dagger$ and $a(bg)$. Hence the remainder equals the integral of the following multiplier against the cross spectrum of $X^\dagger$ and $D(g)$, where $D=(\epsilon_p-t)a$ by (3),
 $$
  F(p,t)=\frac{e^{\beta\epsilon_p}-e^{\beta t}}{(e^{\beta\epsilon_p}-1)(\epsilon_p-t)} .
 $$
-在 $t=\epsilon_p$ 上，原交叉谱的权 $1+b_p-b_p e^{\beta t}$ 为零。因此换为 $D(g)$ 不丢失该集合上的贡献，差商按连续延拓取值。上述指数均可按二次型理解，先截谱再去截断，$e^{\beta\tau/2}$ 的范数由伴随向量控制。
+On $t=\epsilon_p$ the weight $1+b_p-b_p e^{\beta t}$ of the original cross spectrum is zero. Therefore no contribution on this set is lost in passing to $D(g)$, and the difference quotient takes its value by continuous extension. All the exponentials above can be understood in the sense of quadratic forms, first cutting off the spectrum and then removing the cutoff, with the norm of $e^{\beta\tau/2}$ controlled by the adjoint vector.
 
-记 $x=\beta\epsilon_p,y=\beta t$。$y\le0$ 时指数差商随 $y$ 增大，故 $0\le F\le1/\epsilon_p$。$y\ge0$ 时 $e^{-y}F$ 随 $y$ 减小（即对 $y$ 单调不增），也至多 $1/\epsilon_p$。在 $y>2(x+1)$ 时有 $e^{-y}F\le 2\beta/[(e^x-1)y]\le2/(\epsilon_p y)$。结合 $x\lesssim\lambda^{-2\delta}$，得 $e^{-y}F\lesssim_* K^{-2}/(1+y)$。对正段在两向量各放 $e^{\beta\tau/2}$，用伴随反演及 Cauchy。由于 $s_0/\beta=\lambda^{3\delta}\le1$，有
+Write $x=\beta\epsilon_p,y=\beta t$. For $y\le0$ the difference quotient of the exponential increases with $y$, so $0\le F\le1/\epsilon_p$. For $y\ge0$, $e^{-y}F$ decreases with $y$ (that is, it is monotone nonincreasing in $y$), and it is also at most $1/\epsilon_p$. For $y>2(x+1)$ one has $e^{-y}F\le 2\beta/[(e^x-1)y]\le2/(\epsilon_p y)$. Combined with $x\lesssim\lambda^{-2\delta}$, this gives $e^{-y}F\lesssim_* K^{-2}/(1+y)$. For the positive part put $e^{\beta\tau/2}$ on each of the two vectors, and use adjoint reflection and Cauchy. Since $s_0/\beta=\lambda^{3\delta}\le1$, one has
 $$
  (1+\beta t)^{-1}\le C s_0^{-1}\int_0^{s_0}e^{-ut}du\qquad (t\ge0),
 $$
-完整余项的绝对值至多
+and the absolute value of the complete remainder is at most
 $$
  C_* K^{-2}\left[
  \|X^\dagger\|\ \|D(g)\|
  +\|X\|s_0^{-1}\int_0^{s_0}\|e^{u\tau}D(g)^\dagger\|du\right].
 $$
-这里先在 $D(g)$ 侧作正谱投影。由 KMS 谱反演，
+Here the positive spectral projection is first applied on the $D(g)$ side. By KMS spectral reflection,
 $$
  \|1_{\tau\ge0}e^{(\beta/2-u)\tau}D(g)\|
  =\|1_{\tau\le0}e^{u\tau}D(g)^\dagger\|
  \le \|e^{u\tau}D(g)^\dagger\|.
 $$
-对时间积分用三角不等式即得上述范数平均。整个估计直接用联合谱，无需对交叉谱逐动量取点值。
+Applying the triangle inequality to the time integral gives the norm average above. The whole estimate uses the joint spectrum directly, and there is no need to take pointwise values of the cross spectrum momentum by momentum.
 
-$D(g)$ 是有限个 $j(f_K)$ 之和乘 $K$，由散度抽出 $K$ 后包的半范数仍有界。以粗版 (13)–(16) 及
+$D(g)$ is a finite sum of $j(f_K)$ multiplied by $K$, and after $K$ is extracted from the divergence the seminorms of the packets are still bounded. The rough versions of (13)–(16) and
 $$
  s_0^{-1}\int_0^{s_0}\sqrt{Q_u}\,du
  \lesssim_* K^{3/2}\lambda^{5/2}s_0^{-3/4}
  \lesssim_* K^{3/2}\lambda^4
 $$
-得到 (17)。特别地，待 (13) 证明后，同一论证可将 (17) 的 $\lambda^{11/2}$ 换成 $A(K)+\lambda^4K^{3/2}$，这也蕴含后文所需的 (22)。
+give (17). In particular, once (13) is proved, the same argument allows $\lambda^{11/2}$ in (17) to be replaced by $A(K)+\lambda^4K^{3/2}$, which also implies (22), needed later.
 
-### 5.5  三次包的提升
+### 5.5  Improvement for the cubic packet
 
-以下固定 $s$ 与 $J=J_s(f)$ 的截断选择，写
+Below we fix $s$ and the choice of cutoff in $J=J_s(f)$, and write
 $$
  B=\|J\|+\lambda^{15/2}+\lambda^4r^{3/2}.
 $$
-先说明同格条件所需的一个求和事实。对两份独立平移的平滑腿，固定相对各自起点的热传播位移，设归一化腿核为 $h(z-x),h'(z-x')$，各自绝对和有界。若第一腿尺度 $K$，则
+We first explain a summation fact needed for same-site conditions. For two independently translated smooth legs, fix the heat propagation displacements relative to their respective starting points, and let the normalized leg kernels be $h(z-x),h'(z-x')$, each with bounded absolute sum. If the first leg has scale $K$, then
 $$
  \sum_{x,x',z}|f(x) f(x') h(z-x) h'(z-x')|
  \lesssim_*\min(K,r)^3 .
 $$
-一方面用 $\|h\|_\infty$，另一方面先按 $x$ 求和用 $\|f\|_\infty\|h\|_1$。位移改变不了上界。对没有 $f(x)$ 求和的外加一腿，也仍可使用另一个包的 $r^3$。一次交换子给出的同格因子是有界的 $1/l-2n_z/l^2$。在此位置固定后，剩余任意次序的平滑腿可逐一按 §5.1 作用，不必继续交换，故每条仍给 $\lambda^{3/2}$。在这个论证中各梯度的行和因子均先提出。
+On the one hand one uses $\|h\|_\infty$, and on the other hand one sums first over $x$ using $\|f\|_\infty\|h\|_1$. The displacements do not change the upper bound. For an additional outer leg without a summation over $f(x)$, the $r^3$ of the other packet can still be used. The same-site factor given by one commutator is the bounded $1/l-2n_z/l^2$. After this position is fixed, the remaining smooth legs, in any order, can be applied one by one as in §5.1 without further commutation, so each still gives $\lambda^{3/2}$. In this argument the row sum factors of all gradients are extracted first.
 
-在 $\omega([J,J^\dagger])$ 用乘积交换法则，每项一个同格条件，余四腿，另有两个梯度各给 $K_0$，所以 $|\|J^\dagger\|^2-\|J\|^2|\lesssim_* r^3\lambda^8$。这里 $J_s$ 的两条湮灭腿均限带于 $2K_0$，双收缩时第二个同格条件还可用平滑核的上确界 $O(K_0^3)$。而 (16) 中 $V_s$ 的双产生部分来自未经频率截断的 $P_s^2 A^\dagger$，故须单独保留 $Q_s$。若 $F,G$ 为任意归一化平滑腿，尺度均至多 $C K_0$，则
+In $\omega([J,J^\dagger])$ use the product rule for commutators. Each term has one same-site condition and four remaining legs, and the two gradients each give $K_0$, so $|\|J^\dagger\|^2-\|J\|^2|\lesssim_* r^3\lambda^8$. Here both annihilation legs of $J_s$ are band-limited to $2K_0$, and in a double contraction the second same-site condition can also use the supremum $O(K_0^3)$ of a smooth kernel. In (16), by contrast, the two-creation part of $V_s$ comes from $P_s^2 A^\dagger$ without frequency cutoff, so $Q_s$ must be retained separately. If $F,G$ are arbitrary normalized smooth legs, both of scale at most $C K_0$, then
 $$
  \|J^\dagger FG\|+\|(J^\dagger FG)^\dagger\|\lesssim_*\lambda^3 B .
 $$
-事实上 $FGJ^\dagger$ 和 $G^\dagger F^\dagger J$ 直接用 §5.1。交换子 $[J^\dagger,F]G+F[J^\dagger,G]$ 每项一个同格条件，余三平滑腿和一个梯度，故范数 $\lesssim_* r^3\lambda^{11/2}\lesssim_*\lambda^3 B$，末步用 $r\lesssim_*\lambda$。
+Indeed, for $FGJ^\dagger$ and $G^\dagger F^\dagger J$ use §5.1 directly. Each term of the commutator $[J^\dagger,F]G+F[J^\dagger,G]$ has one same-site condition, three remaining smooth legs and one gradient, so its norm is $\lesssim_* r^3\lambda^{11/2}\lesssim_*\lambda^3 B$, where the last step uses $r\lesssim_*\lambda$.
 
-在 $\omega(J^\dagger J)$ 仅分解右侧 $J$。按三腿最大频率作光滑二进分片，每片尺度 $K\le C K_0$。具体取实偶低通乘子三份之积，在 $K$ 与 $K/2$ 相减，对三因子逐腿望远镜展开，每项指定其差分腿在环带，其余腿在 $|p|\le C K$。初始最大低通覆盖所有支撑，$K<\lambda^{10}$ 的末块按 §5.1 和梯度行和 $O(\lambda^{10})$ 得范数 $O_*(\lambda^{29/2})$。热核末态两腿在分片前取均匀随机排序，因而保留关于边中点的反演对称性。固定两腿的终点位移后，各腿均独立光滑，梯度提出 $K$，其余的归一化包在尺度 $K$ 一致有界。这用到 $s_0 K_0^2\le1$ 和乘子分部积分。指定环带腿乘 $b_p$ 时另提出 $C_*\lambda^2/K^2$，因为 $x/(e^x-1)$ 在 $x\ge0$ 上任意固定次 $x\partial_x$ 导数有界。后面越过 $J^\dagger$ 时还会出现无权项，因 $K\le CK_0$，其系数 $1\lesssim_*\lambda^2/K^2$。
+In $\omega(J^\dagger J)$ decompose only the $J$ on the right. Make a smooth dyadic decomposition according to the largest frequency of the three legs, each piece having scale $K\le C K_0$. Specifically, take the product of three copies of a real even low-pass multiplier, subtract its value at $K/2$ from that at $K$, and telescope over the three factors leg by leg. Each term designates a difference leg lying in the annulus, and the remaining legs lie in $|p|\le C K$. The initial largest low-pass covers all supports, and the last block with $K<\lambda^{10}$ has norm $O_*(\lambda^{29/2})$ by §5.1 and the gradient row sum $O(\lambda^{10})$. Before the decomposition, the two legs in the final state of the heat kernel are put in uniformly random order, so that the inversion symmetry about the midpoint of the edge is retained. After the displacements of the endpoints of the two legs are fixed, the legs are each independently smooth, the gradient yields $K$, and the remaining normalized packets are uniformly bounded at scale $K$. This uses $s_0 K_0^2\le1$ and integration by parts on the multiplier. When the designated annulus leg is multiplied by $b_p$, a further $C_*\lambda^2/K^2$ is extracted, because the $x\partial_x$ derivatives of $x/(e^x-1)$ of any fixed order are bounded on $x\ge0$. Later, in moving past $J^\dagger$, unweighted terms also occur, and since $K\le CK_0$ their coefficient satisfies $1\lesssim_*\lambda^2/K^2$.
 
-若指定腿为湮灭子，将它在右侧两湮灭子间移到最右。若为创造子，则先越过 $J^\dagger$ 到最左并保留交换子。对极端腿使用 (17) 或其共轭，余下因子均为 $X=J^\dagger FG$。对固定的中心和热传播位移逐项使用这一公式。误差可按 $\|f\|_1$ 和位移的总质量取绝对和，内收缩的常数主项则须保留符号，先对位移和中心求和。因而每片的 KMS 误差至多
+If the designated leg is an annihilation operator, move it to the far right among the two annihilation operators on the right-hand side. If it is a creation operator, first move it past $J^\dagger$ to the far left, retaining the commutators. For the extreme leg use (17) or its conjugate, the remaining factors being in each case $X=J^\dagger FG$. This formula is used term by term for fixed centers and heat propagation displacements. For the errors, absolute sums can be taken according to $\|f\|_1$ and the total mass of the displacements, whereas the constant main term of an inner contraction must keep its sign and is first summed over displacements and centers. The KMS error of each piece is therefore at most
 $$
  C_* K\cdot \lambda^{11/2} K^{-1}\lambda^3 B=C_*\lambda^{17/2}B .
 $$
-主交换子按下列三类估计，其中越过 $J^\dagger$ 产生的无权交换子并入第一类。
+The main commutators are estimated in the following three classes, where the unweighted commutators produced by moving past $J^\dagger$ are included in the first class.
 
-**跨到左侧三次式。** 指定腿与左侧一腿同格。由本节开头的求和事实，剩余四腿代价 $\lambda^6$，两梯度分别只有 $K$ 与 $K_0$，故每片至多
+**Crossing to the cubic expression on the left.** The designated leg is at the same site as a leg on the left. By the summation fact at the beginning of this subsection, the remaining four legs cost $\lambda^6$, and the two gradients give only $K$ and $K_0$ respectively, so each piece is at most
 $$
  C_*\min(K,r)^3\,\lambda^6\,K K_0\,\frac{\lambda^2}{K^2}
  \lesssim_* \lambda^9\frac{\min(K,r)^3}{K}
  \le \lambda^9 r^2\, C_* .
 $$
-这包括对角因子中的 $n_z$。当 $K<r$ 使用 $K^3$ 而当 $K\ge r$ 使用 $r^3$，全程无需把左侧梯度改善至 $K$。
+This includes the $n_z$ in the diagonal factor. For $K<r$ we use $K^3$ and for $K\ge r$ we use $r^3$, and nowhere is it necessary to improve the gradient on the left to $K$.
 
-**右侧内收缩的自旋部分。** 发生在指定腿与同一右侧的异类腿之间，剩下一条湮灭腿。提出 $K$ 和权因子后，被收缩的两腿在同格 $z$ 的系数乘积绝对和 $\lesssim_*K^3$，上确界 $\lesssim_*K^6$。再提出 $K^3$，记余系数为 $H(z)$。对任意固定剩余格 $y$，
+**Spin part of the inner contraction on the right.** This occurs between the designated leg and a leg of the opposite type on the same right-hand side, leaving one annihilation leg. After $K$ and the weight factor are extracted, the product of the coefficients of the two contracted legs at the same site $z$ has absolute sum $\lesssim_*K^3$ and supremum $\lesssim_*K^6$. Extract a further $K^3$ and denote the remaining coefficient by $H(z)$. For any fixed remaining site $y$,
 $$
  \left\|\sum_z H(z)n_z a_y\right\|^2
  \lesssim \sum_{z,z'} |H(z)H(z')|
     \big(\lambda^9+{\bf1}_{z=z'}\lambda^6\big)
  \lesssim_*\lambda^9 .
 $$
-确实 $\omega(a_y^\dagger n_z n_{z'}a_y)$ 在 $z\ne z'$ 时由 (1) 用三槽，在重合时用二槽和三槽。若 $y=z$，$n_z$ 作用在湮灭之后，自动取 $n_y-1$，故同样成立。反序 $a_y n_z$ 的额外交换子花 $|H(y)|\|a_y\|\lesssim_*K^3\lambda^{3/2}$，也足够。对剩余腿按行和求和，再对 $J^\dagger$ 用 Cauchy，每片代价
+Indeed, for $\omega(a_y^\dagger n_z n_{z'}a_y)$ with $z\ne z'$, (1) is used with three slots, and in the coincident case with two slots and three slots. If $y=z$, then $n_z$ acts after the annihilation and automatically takes the value $n_y-1$, so the same holds. In the reverse order $a_y n_z$ the additional commutator costs $|H(y)|\|a_y\|\lesssim_*K^3\lambda^{3/2}$, which also suffices. Summing the remaining leg by its row sum and then using Cauchy for $J^\dagger$, the cost of each piece is
 $$
  C_* B\,\lambda^{9/2}\,K^3 K\,\lambda^2/K^2
  \lesssim_* \lambda^{17/2}B .
 $$
 
-**右侧内收缩的常数部分。** 此处须先对热传播位移平均。固定起点 $x=0$，将剩余腿的全部系数记作 $L(y)$，包括梯度和权，不含 $f$。在反演 $y\mapsto e-y$ 下，两粒子热核从无序边出发的分布不变，两个终点采用均匀排序，所有分片及权重的乘子均偶。梯度是关于此边中点的奇核，同格条件在反演下保持，故 $L(e-y)=-L(y)$。特别 $\sum_y L(y)=0$。被收缩两腿中恰有梯度腿，故
+**Constant part of the inner contraction on the right.** Here one must first average over the heat propagation displacements. Fix the starting point $x=0$ and denote by $L(y)$ the total coefficient of the remaining leg, including the gradient and the weight but not $f$. Under the inversion $y\mapsto e-y$, the distribution of the two-particle heat kernel started from the unordered edge is invariant, the two endpoints are put in uniformly random order, and the multipliers of all pieces and weights are even. The gradient is an odd kernel about the midpoint of this edge, and the same-site condition is preserved under the inversion, so $L(e-y)=-L(y)$. In particular $\sum_y L(y)=0$. Exactly one of the two contracted legs is the gradient leg, so
 $$
  \sum_y |L(y)|\lesssim_* K^3 K\,\lambda^2/K^2,\qquad
  \sum_y |y|\,|L(y)|\lesssim_* K^3\,\lambda^2/K^2 .
 $$
-第二式用剩余腿核相对其终点的一阶矩 $O_*(K^{-1})$，热传播终点到原点的一阶矩 $O(1+\sqrt{s})$（由单标签二阶矩），以及 $K\sqrt{s}\lesssim1$。对每个热位移被收缩两腿的绝对和界一致，故此处不需条件矩。以零和消去 $f$ 的常数项并用 $\|\nabla f\|_1\lesssim r$，
+The second formula uses the first moment $O_*(K^{-1})$ of the kernel of the remaining leg relative to its endpoint, the first moment $O(1+\sqrt{s})$ of the distance from the heat propagation endpoint to the origin (by the single-label second moment), and $K\sqrt{s}\lesssim1$. The bound for the absolute sum of the two contracted legs is uniform in each heat displacement, so no conditional moments are needed here. Using the zero sum to cancel the constant term of $f$, together with $\|\nabla f\|_1\lesssim r$,
 $$
  \|f*L\|_1\le C r \sum_y |y|\,|L(y)|\lesssim_*\lambda^3 r .
 $$
-最后一腿用定点范数 $O(\lambda^{3/2})$，故每片代价 $\lesssim_* \lambda^{9/2}r B$。
+For the last leg we use the fixed-site norm $O(\lambda^{3/2})$, so the cost of each piece is $\lesssim_* \lambda^{9/2}r B$.
 
-各方向可独立证明 (13) 后相加。对于 (14)，应对总和使用 (15) 的向量余量和 (16) 的交换子计算，保留方向间的交叉配对。二进片数为 $O(1+|\log\lambda|)$，吸收后得到
+The directions can be treated independently in proving (13) and then added. For (14), the vector remainders of (15) and the commutator computation of (16) should be applied to the total sum, and the cross pairings between directions retained. The number of dyadic pieces is $O(1+|\log\lambda|)$, and after absorbing it we get
 $$
  B^2\lesssim_* A(r)^2+A(r)B .
 $$
-由二次不等式 $B\lesssim_* A(r)$，回代 §§5.2–5.4 得 (13)–(17) 和所述改进。整个过程的星号幂损失只经固定次相乘和开方，分片求和没有按尺度反复迭代。
+The quadratic inequality gives $B\lesssim_* A(r)$, and substituting back into §§5.2–5.4 yields (13)–(17) and the improvement stated there. Throughout, the starred power losses pass only through a fixed number of multiplications and square roots, and the summation over pieces involves no repeated iteration by scale.
 
-## 6  一体谱的低动量部分
+## 6  The low-momentum part of the one-body spectrum
 
-### 6.1  记号和输入
+### 6.1  Notation and inputs
 
-记 $l=2S,\ T=\lambda^2,\ \beta=1/T$，$dp$ 是三维环面的归一化 Haar 测度，
+Write $l=2S,\ T=\lambda^2,\ \beta=1/T$, let $dp$ be the normalized Haar measure of the three-dimensional torus, and set
 $$
  \epsilon_p=l\sum_i(1-\cos p_i),\quad b_p=(e^{\beta\epsilon_p}-1)^{-1},
  \quad d_p=\beta b_p(1+b_p),\quad
  \rho=\int b_p\,dp,\quad I=\int (1-\cos p_1)b_p\,dp .
 $$
-用 $\|\,\cdot\,\|$ 表示平移不变、立方群不变的零场 KMS 态 $\omega$ 下的向量范数，$\tau=[\,\cdot\,,H]$。令 $a_x=S_x^+/l,\ n_x=S-S_x^z$，$A_X=\prod_x (S_x^+)^{m_x}/(l)_{m_x}$ 对合法槽集定义，$m_x$ 是格点 $x$ 的槽数。对 $\delta>0$ 足够小设
+We use $\|\,\cdot\,\|$ for the vector norm under the zero-field KMS state $\omega$, which is invariant under translations and the cubic group, and $\tau=[\,\cdot\,,H]$. Let $a_x=S_x^+/l,\ n_x=S-S_x^z$, and define $A_X=\prod_x (S_x^+)^{m_x}/(l)_{m_x}$ for legal slot sets, where $m_x$ is the number of slots at the lattice site $x$. For $\delta>0$ sufficiently small let
 $$
  K_0=\lambda^{1-\delta},\quad r_0=\lambda^{3.1},\quad
  t_*=\lambda^{-2+\delta},\quad s_1=\lambda^{-2+1.5\delta},\quad
  s_0=\lambda^{-2+3\delta}.
 $$
-$\lesssim_*$ 只容许固定次对数和 $\lambda^{-C\delta}$，所有 $C$ 可独立于小 $\delta$ 选择。无星号的结论不带这些损失。积分中 $|p|$ 取到零的环面距离。
+The symbol $\lesssim_*$ allows only logarithms to a fixed power and $\lambda^{-C\delta}$, where all $C$ can be chosen independently of the small $\delta$. Conclusions without a star do not carry these losses. In integrals, $|p|$ denotes the torus distance to zero.
 
-所需上游输入如下。
+The upstream inputs needed are the following.
 
-1. 任意固定阶的等时阶乘矩 (1)，以及对非负 $\ell^1$ 包的静态界 (2)。后者若仅知有限支撑版本，可截断取极限，由 $\epsilon^{-1}\in L^1$ 控制。
-2. 运动方程 (3)、(6)，短时高正谱截断 $\|e^{v\tau}F\|\le 2\|F\|+O(\lambda^M)$（总时长 $\le C t_*$，任意给定 $M$），以及 (4) 给出的
+1. The equal-time factorial moments (1) of any fixed order, and the static bound (2) for nonnegative $\ell^1$ packets. If only the finite-support version of the latter is known, one can truncate and pass to the limit, with control by $\epsilon^{-1}\in L^1$.
+2. The equations of motion (3) and (6), the short-time truncation of the high positive spectrum $\|e^{v\tau}F\|\le 2\|F\|+O(\lambda^M)$ (total time $\le C t_*$, $M$ arbitrary but given), and the bound given by (4),
 $$
  \|A_W e^{v\tau}A_Z\|\le C\lambda^{1.5(|W|+|Z|)} .
 $$
-这里只需 $|Z|\le 2$，$W$ 为任意所需固定大小，可与 $Z$ 相交。使用 §3 的一体、二体梯度行和与邻碰界，及两体缺陷的混合梯度公式，后者下文重述。
-3. 对 $c r_0\le r\le C K_0$ 的平滑包 $f_r$，按有限个方向取电流 $j_i(x)=n_{x+e_i}a_x-n_xa_{x+e_i}$ 的和 $J=\sum_i j_i(f_{r,i})$。每包是尺度 $r$ 的紧频支撑光滑乘子的逆变换，可平移。需要 (13)–(16) 的下列形式，方向混合时用同一个和的真空二次型。
+Here only $|Z|\le 2$ is needed, and $W$ has any required fixed size and may intersect $Z$. We use the one-body and two-body gradient row sums and the neighbor-collision bound of §3, as well as the mixed gradient formula for the two-body defect, which is restated below.
+3. For smooth packets $f_r$ with $c r_0\le r\le C K_0$, take over finitely many directions the sum $J=\sum_i j_i(f_{r,i})$ of the currents $j_i(x)=n_{x+e_i}a_x-n_xa_{x+e_i}$. Each packet is the inverse transform of a smooth multiplier of scale $r$ with compact frequency support, and may be translated. The following form of (13)–(16) is needed, where for mixed directions the vacuum quadratic form of the same sum is used.
 $$
 \begin{aligned}
  A(r)&=\lambda^{7.5}+\lambda^{4.5}r+\lambda^4r^{1.5},
@@ -822,11 +821,11 @@ $$
  &&0\le s\le s_0 .
 \end{aligned}
 $$
-$Q_s$ 是 $\sum_{x,i} l\overline{f_{r,i}(x)}(P_s^2 A^\dagger)_{x,x+e_i}\nabla_i(e^{sL_1}a^0)_x$ 的平方范数中两创造子完全真空收缩而余两腿取真实协方差的部分。此处 $P_s^k=e^{-sL_k}$，$a^0$ 截断至 $2K_0$ 并在 $K_0$ 内恒等。$Q_s$ 的粗界只用 $\mu(\mathbb T^3)=O(\lambda^3)$、截断给两次梯度及相对位置热核上界，因而不需要后文的总变差估计。
+$Q_s$ is the part of the squared norm of $\sum_{x,i} l\overline{f_{r,i}(x)}(P_s^2 A^\dagger)_{x,x+e_i}\nabla_i(e^{sL_1}a^0)_x$ in which the two creation operators are fully vacuum contracted and the remaining two legs take the actual covariance. Here $P_s^k=e^{-sL_k}$, and $a^0$ is cut off to $2K_0$ and is the identity within $K_0$. The rough bound for $Q_s$ uses only $\mu(\mathbb T^3)=O(\lambda^3)$, the two gradients supplied by the cutoff, and the upper bound for the heat kernel of the relative position, and therefore does not need the total variation estimate below.
 
-### 6.2  余测度与极软区
+### 6.2  The remainder measure and the very soft region
 
-以 $\nu(dp,dt)$ 表示 $a_0$ 的动量和 $\tau$ 的联合谱，其动量边缘是 $\mu$。KMS 给出伴随向量反演两变量后的谱为 $e^{\beta t}\nu$。由 (3)，$D_0=(L_1 a)_0-\tau a_0$ 的谱为 $\nu_D=(\epsilon_p-t)^2\nu$。记 $\bar n=\omega(n_0)$，$M=(1-2\bar n/l)/l$。两个交换子的谱分别为
+Let $\nu(dp,dt)$ denote the joint spectrum of $a_0$ for momentum and $\tau$, whose momentum marginal is $\mu$. By KMS, the spectrum of the adjoint vector after reflection of both variables is $e^{\beta t}\nu$. By (3), the spectrum of $D_0=(L_1 a)_0-\tau a_0$ is $\nu_D=(\epsilon_p-t)^2\nu$. Write $\bar n=\omega(n_0)$ and $M=(1-2\bar n/l)/l$. The spectra of the two commutators are respectively
 $$
  \int_t(e^{\beta t}-1)\nu=M\,dp,\qquad
  \int_t(\epsilon_p-t)(e^{\beta t}-1)\nu=K(p)\,dp,
@@ -835,87 +834,87 @@ $$
  K(p)=\frac{2\epsilon_p}{l}
  \left[\frac{\bar n}l-\omega(a_e^\dagger a_0)-\frac{2}{l^2}\omega(n_e n_0)\right] .
 $$
-事实上 $[a,a^\dagger]=1/l-2n/l^2$，$[n,a^\dagger]=a^\dagger$。每条 $0,e$ 边在 $[D_0,a_0^\dagger]$ 贡献方括号，在 $[D_e,a_0^\dagger]$ 贡献其负值，其他起点无贡献。由 (1) 有 $|K|\le C\lambda^3\epsilon$。
+Indeed, $[a,a^\dagger]=1/l-2n/l^2$ and $[n,a^\dagger]=a^\dagger$. Each edge $0,e$ contributes the bracket in $[D_0,a_0^\dagger]$ and its negative in $[D_e,a_0^\dagger]$, and other starting points do not contribute. By (1), $|K|\le C\lambda^3\epsilon$.
 
-减去两个交换子的贡献后，余测度
+After the contributions of the two commutators are subtracted, the remainder measure
 $$
  \sigma=\mu-(Mb_p+d_p K(p))\,dp
 $$
-非负。它在原点保留 $\mu$ 的原子，其余部分恰为
+is nonnegative. At the origin it retains the atom of $\mu$, and the rest is exactly
 $$
  \sigma(dp)=\int_t R(p,t)\nu_D(dp,dt),\qquad
  R(p,t)=\frac{1-(e^{\beta t}-1)[b_p+d_p(\epsilon_p-t)]}{(\epsilon_p-t)^2} .
  \tag{18}
 $$
-在 $t=\epsilon_p>0$ 取连续值。正半轴用 $b$ 对能量的凸性及切线下界，负半轴由分子直接验证。
+At $t=\epsilon_p>0$ the continuous value is taken. On the positive half-axis one uses the convexity of $b$ in the energy and the tangent lower bound, and on the negative half-axis the numerator is checked directly.
 
-对 $0<r\le\lambda$，取 $\|f\|_1=1,\ f\ge0$，使 $|\widehat f|\ge c$ 于 $|p|\le r$，且支撑于 $|p|\le Cr$。可将半径 $3r$ 的非负光滑频率包逆变换后取模方再归一。Duhamel 量 $T\chi(f)$ 是以 $|\widehat f|^2(e^{\beta t}-1)/(\beta t)$ 积分 $\nu$。由
+For $0<r\le\lambda$, take $\|f\|_1=1,\ f\ge0$, such that $|\widehat f|\ge c$ on $|p|\le r$ and the support lies in $|p|\le Cr$. One can take the squared modulus of the inverse transform of a nonnegative smooth frequency packet of radius $3r$ and then normalize. The Duhamel quantity $T\chi(f)$ is the integral of $|\widehat f|^2(e^{\beta t}-1)/(\beta t)$ against $\nu$. From
 $$
  \left|\tfrac12\coth(x/2)-1/x\right|\le C|x|,\qquad
  \int_t t(e^{\beta t}-1)\nu=(\epsilon_p M-K(p))\,dp
 $$
-及交换子质量，得到
+and the commutator mass we get
 $$
  \mu(|\widehat f|^2)\le T\chi(f)+C(r^3+\beta r^5).
 $$
-此比较在 $t=0$ 由极限成立。由 §2.6 末段及 §1.1 的条带收敛，(2) 在固定 $\beta$ 下先经正场热力学极限、再经 $h\downarrow0$ 传到 $\omega$，对本节的 $\ell^1$ 包再用 §6.1 的截断。于是 (2) 给 $\mu(B_r)\lesssim\lambda^2 r+\lambda^{18}$。又 $|b_p-T/\epsilon_p|\le1$，$d_p\le T/\epsilon_p^2$，故
+At $t=0$ this comparison holds by taking the limit. By the last part of §2.6 and the strip convergence of §1.1, (2) passes to $\omega$ at fixed $\beta$, first through the thermodynamic limit in positive field and then through $h\downarrow0$, and for the $\ell^1$ packets of this section the truncation of §6.1 is used in addition. Hence (2) gives $\mu(B_r)\lesssim\lambda^2 r+\lambda^{18}$. Moreover $|b_p-T/\epsilon_p|\le1$ and $d_p\le T/\epsilon_p^2$, so
 $$
  \sigma(B_r)\lesssim\lambda^5r+r^3+\lambda^{18},\qquad
  \sigma(B_{Cr_0})=o(\lambda^8).
  \tag{19}
 $$
-$\lambda^5r$ 包括 $M$ 和 (2) 首项系数偏差与 $d_p K$ 的积分。
+The term $\lambda^5r$ includes the deviation between $M$ and the coefficient of the first term of (2), and the integral of $d_p K$.
 
-### 6.3  高通粗界
+### 6.3  Rough high-pass bound
 
-取 $w$ 为光滑低通，$|p|\le K_0$ 时为一，$|p|\ge2K_0$ 时为零，$w$ 与 $1-w$ 均可取尺度 $K_0$ 的光滑平方根（过渡区用正弦余弦）。设 $\theta=1-w$。不使用 §7，可以证明
+Take $w$ to be a smooth low-pass, equal to one for $|p|\le K_0$ and zero for $|p|\ge2K_0$, such that both $w$ and $1-w$ admit smooth square roots of scale $K_0$ (sine and cosine in the transition region). Let $\theta=1-w$. Without using §7, one can prove
 $$
  \int\theta\,d\mu=O(\lambda^6).
 $$
-事实上对任意 $f\in\ell^1$，有
+Indeed, for any $f\in\ell^1$,
 $$
  \|j_i(f)\|\le C(\lambda^3\|f\|_2+\lambda^{4.5}\|f\|_1).
 $$
-一条边上 $j_i$ 至少含一创造两湮灭，由 (1) 范数 $\le C\lambda^3$。平方中两边相交项以此估计并用 $\ell^2$ 平移不变。两边不交时正规序后两侧均至少三湮灭，由 (1) 与 Cauchy 得 $C\lambda^9$。
+On one edge $j_i$ contains at least one creation and two annihilation operators, and by (1) its norm is $\le C\lambda^3$. In the square, terms in which the two edges intersect are estimated by this bound and the $\ell^2$ translation invariance. When the two edges are disjoint, there are at least three annihilation operators on each side after normal ordering, and (1) and Cauchy give $C\lambda^9$.
 
-对 (6) 的一体式施加 $\theta^{1/2}$，时间 $t_*$。首项范数为 $O(\lambda^\infty)$，由高正谱截断及 $t_*K_0^2=\lambda^{-\delta}$。积分项中 $D_x=\sum_i(j_i(x)-j_i(x-e_i))$，一体梯度热核乘 $\theta^{1/2}$ 后 $\ell^2$ 范数 $\lesssim(1+u)^{-5/4}$，$\ell^1$ 范数 $\lesssim(1+u)^{-1/2}$，因 $\theta^{1/2}$ 的空间核 $\ell^1$ 一致有界。再用短时截断与上式积分，得
-$\|\theta^{1/2}a_0\|\lesssim \lambda^3+\lambda^{4.5}\sqrt{t_*}\lesssim\lambda^3$。此处及下文对场写动量乘子，均按平移谱作用。
+Apply $\theta^{1/2}$ to the one-body form of (6), with time $t_*$. The first term has norm $O(\lambda^\infty)$, by the truncation of the high positive spectrum and $t_*K_0^2=\lambda^{-\delta}$. In the integral term $D_x=\sum_i(j_i(x)-j_i(x-e_i))$, and the one-body gradient heat kernel multiplied by $\theta^{1/2}$ has $\ell^2$ norm $\lesssim(1+u)^{-5/4}$ and $\ell^1$ norm $\lesssim(1+u)^{-1/2}$, since the spatial kernel of $\theta^{1/2}$ is uniformly bounded in $\ell^1$. Using the short-time truncation once more and integrating the above bound, we get
+$\|\theta^{1/2}a_0\|\lesssim \lambda^3+\lambda^{4.5}\sqrt{t_*}\lesssim\lambda^3$. Here and below, momentum multipliers written on fields always act through the translation spectrum.
 
-### 6.4  环带上只留下真空双收缩
+### 6.4  Only the vacuum double contraction remains on the annuli
 
-在 $w$ 内用光滑平方和分片。除去支撑在 $B_{Cr_0}$ 的一片，各片 $\phi_r^2$ 位于 $|p|\asymp r$，$c r_0\le r\le C K_0$，按二进尺度取，固定阶缩放导数一致有界。对 $t\le0$ 有 $0\le R\le C\epsilon_p^{-2}$。对 $t\ge0$ 有
+Inside $w$ decompose into pieces by a smooth partition into squares. Apart from one piece supported in $B_{Cr_0}$, the pieces $\phi_r^2$ are located at $|p|\asymp r$ with $c r_0\le r\le C K_0$, taken at dyadic scales, with uniformly bounded scaled derivatives of fixed order. For $t\le0$ one has $0\le R\le C\epsilon_p^{-2}$. For $t\ge0$ one has
 $$
  \left|e^{-\beta t}R(p,t)-d_p\int_0^{s_0}e^{-ut}du\right|
  \lesssim_* \epsilon_p^{-2}(1+s_0t)^{-2}.
  \tag{20}
 $$
-验证时置 $x=\beta\epsilon_p,\ y=\beta t,\ a=s_0T,\ h=b_p(1+b_p)$。负半轴的分子至多 $1+\min(1,|y|)[x^{-1}+(x+|y|)x^{-2}]$。正半轴的第一项除以 $\beta^2$ 得
+For the verification put $x=\beta\epsilon_p,\ y=\beta t,\ a=s_0T,\ h=b_p(1+b_p)$. On the negative half-axis the numerator is at most $1+\min(1,|y|)[x^{-1}+(x+|y|)x^{-2}]$. On the positive half-axis the first term divided by $\beta^2$ is
 $$
  \frac{N(y)}{(x-y)^2},\qquad
  N(y)=e^{-y}-(1-e^{-y})[b_p+h(x-y)] .
 $$
-$N(x)=N'(x)=0$，在 $0\le y\le 2(1+x)$ 有 $|N''(y)|\lesssim_* x^{-2}$，因 $x\lesssim\lambda^{-2\delta}$、$b_p\le x^{-1}$、$h\le x^{-2}$。此段 $1+ay$ 有界，待减项为 $h(1-e^{-ay})/y$，同样受控。余段将分式写成
+One has $N(x)=N'(x)=0$, and $|N''(y)|\lesssim_* x^{-2}$ for $0\le y\le 2(1+x)$, because $x\lesssim\lambda^{-2\delta}$, $b_p\le x^{-1}$ and $h\le x^{-2}$. In this range $1+ay$ is bounded, and the term to be subtracted is $h(1-e^{-ay})/y$, which is controlled in the same way. In the remaining range write the fraction as
 $$
  \frac{e^{-y}-(1-e^{-y})b_p}{(x-y)^2}
  +\frac{(1-e^{-y})h}{y-x},
 $$
-减去上述项后用 $|1/(y-x)-1/y|\le 2x/y^2$ 和 $\sup_{y>0} y e^{-ay}\le a^{-1}$ 即可。
+subtract the above term, and use $|1/(y-x)-1/y|\le 2x/y^2$ and $\sup_{y>0} y e^{-ay}\le a^{-1}$.
 
-记 $D(g)$ 表示以频率乘子 $g$ 测试 $D$。对 $\phi_r$，$D(\phi_r)$ 是 $r$ 乘一组允许的电流包。对 $\phi_r\sqrt{d_p}$，相同因子变为 $\lambda/r$。事实上 $d_p^{1/2}=(\sqrt\beta)/(2\sinh(x/2))$，乘上散度符号再除 $\lambda/r$ 后缩放导数有界。将 (18) 的 $t\ge0$ 部分换成伴随谱 $e^{\beta t}\nu_D$，用 (20)。主项补入 $t<0$ 的伴随谱后成为
+Let $D(g)$ denote $D$ tested against the frequency multiplier $g$. For $\phi_r$, $D(\phi_r)$ is $r$ times an allowed family of current packets. For $\phi_r\sqrt{d_p}$ the corresponding factor becomes $\lambda/r$. Indeed $d_p^{1/2}=(\sqrt\beta)/(2\sinh(x/2))$, and after multiplication by the divergence symbol and division by $\lambda/r$ the scaled derivatives are bounded. Convert the part $t\ge0$ of (18) to the adjoint spectrum $e^{\beta t}\nu_D$ and use (20). After the adjoint spectrum on $t<0$ is added to it, the main term becomes
 $$
  \int_0^{s_0}\|e^{(u/2)\tau}D(\phi_r\sqrt{d_p})^\dagger\|^2du.
 $$
-原负谱项及这次补入的绝对误差均 $\lesssim_* r^{-2}A(r)^2$，因为 $e^{\beta t}\int_0^{s_0}e^{-ut}du\le s_0$ 于负半轴，$s_0d_p\le\epsilon_p^{-2}$。正谱余项用
+The absolute errors from the original negative spectrum term and from this addition are both $\lesssim_* r^{-2}A(r)^2$, because $e^{\beta t}\int_0^{s_0}e^{-ut}du\le s_0$ on the negative half-axis and $s_0d_p\le\epsilon_p^{-2}$. For the remainder on the positive spectrum use
 $$
  (1+s_0t)^{-2}\le C s_0^{-2}\int_0^{s_0}u e^{-ut}du
 $$
-后补入全部伴随谱，其界为
+and then add the full adjoint spectrum. Its bound is
 $$
  C_*r^{-4}s_0^{-2}\int_0^{s_0}u\|e^{(u/2)\tau}D(\phi_r)^\dagger\|^2du .
 $$
-下文 $C_*$ 表示允许星号损失的因子。至此均为对非负谱的逐点比较，无须对余核作空间 Fourier 展开。
+Below, $C_*$ denotes a factor in which starred losses are allowed. Up to this point everything is a pointwise comparison on nonnegative spectra, and no spatial Fourier expansion of the remainder kernel is needed.
 
-用 §6.1 的电流估计。以 $\mathcal A$ 记 $s_0^{-1}\int_0^{s_0}du$，下式中的 $Q,E$ 取时间 $u/2$，电流包已去掉外因子 $r$ 或 $\lambda/r$。直接积分得
+Now use the current estimates of §6.1. Let $\mathcal A$ denote $s_0^{-1}\int_0^{s_0}du$. In the formula below, $Q,E$ are taken at time $u/2$, and the outer factor $r$ or $\lambda/r$ has been removed from the current packets. Direct integration gives
 $$
 \begin{aligned}
  \mathcal A E^2&\lesssim_* r^3\lambda^8,\qquad
@@ -924,33 +923,33 @@ $$
  &\mathcal A[(u/s_0)Q]&\lesssim_* r^3\lambda^8 .
 \end{aligned}
 $$
-例如第二项所用的两个时间均值为 $O(s_0^{-1})$ 和 $O(\lambda s_0^{-3/4})$。因 $s_0\lambda^2\le1$，主项换为 $Q$ 的误差与全部余项之和至多
+For example, the two time averages used for the second item are $O(s_0^{-1})$ and $O(\lambda s_0^{-3/4})$. Since $s_0\lambda^2\le1$, the sum of the error of replacing the main term by $Q$ and all the remainders is at most
 $$
  C_*r^{-2}\big[A(r)^2+r^3\lambda^8+r^3\lambda^{7.5}+
                   r^{1.5}\lambda^{11.5}\big].
 $$
-其中 $r^{-2}A(r)^2\lesssim \lambda^{15}/r^2+\lambda^9+\lambda^8 r$。端点代入后最小无损幂为 $8.5$，故求和为 $o(\lambda^8)$。另一方面 $\mathcal A Q\lesssim_* r^3\lambda^7$，主项总和粗估 $\lesssim_*\sum_r r\lambda^7\lesssim_*\lambda^8$。
+Here $r^{-2}A(r)^2\lesssim \lambda^{15}/r^2+\lambda^9+\lambda^8 r$. Substituting the endpoints, the smallest power without losses is $8.5$, so the sum is $o(\lambda^8)$. On the other hand $\mathcal A Q\lesssim_* r^3\lambda^7$, and the total of the main terms is roughly estimated by $\lesssim_*\sum_r r\lambda^7\lesssim_*\lambda^8$.
 
-于是由 (19) 得 $\int w\,d\sigma\lesssim_*\lambda^8+O(\lambda^{8.1})$。由 $M-1/l=O(\lambda^3)$、$|K|\lesssim\lambda^3\epsilon$ 以及 $\rho,\int d_p\epsilon_p\,dp=O(\lambda^3)$，结合高通粗界即有
+Then (19) gives $\int w\,d\sigma\lesssim_*\lambda^8+O(\lambda^{8.1})$. From $M-1/l=O(\lambda^3)$, $|K|\lesssim\lambda^3\epsilon$ and $\rho,\int d_p\epsilon_p\,dp=O(\lambda^3)$, combined with the rough high-pass bound, we obtain
 $$
  \|\mu-b_p\,dp/l\|_{\rm TV}=O(\lambda^6).
 $$
-由 $n_x=l a_x^\dagger a_x+O((n_x)_2)$ 与 (1)，$\bar n=l\mu(\mathbb T^3)+O(\lambda^6)=\rho+O(\lambda^6)$。从而
+By $n_x=l a_x^\dagger a_x+O((n_x)_2)$ and (1), $\bar n=l\mu(\mathbb T^3)+O(\lambda^6)=\rho+O(\lambda^6)$. Consequently
 $$
  K(p)=2\epsilon_p I/l^2+O(\epsilon_p\lambda^6).
 $$
-这里的推导顺序保证了粗界不依赖下节的精确系数。
+The order of the derivation here guarantees that the rough bound does not depend on the exact coefficient of the next subsection.
 
-### 6.5  双收缩的常数
+### 6.5  The constant of the double contraction
 
-设 $H_{ij}(u,z)$ 为 $P_u^2$ 从指定的 $0,e_i$ 两槽到格点对 $z,z+e_j$（任取末槽，不计次序）的总概率，$h_{ij}(u)=\sum_z H_{ij}(u,z)$。这是相对游走从 $e_i$ 至 $\{\pm e_j\}$ 的概率。令
+Let $H_{ij}(u,z)$ be the total probability under $P_u^2$ of passing from the two prescribed slots at $0,e_i$ to the pair of sites $z,z+e_j$ (with arbitrary final slots, without regard to order), and let $h_{ij}(u)=\sum_z H_{ij}(u,z)$. This is the probability that the relative walk goes from $e_i$ to $\{\pm e_j\}$. Let
 $$
  G=\int_0^\infty h_{11}(u)du.
 $$
-由邻碰界 $h_{ij}(u)\le C(1+u)^{-3/2}$。在二槽空间，以全上态记真空，矩阵 $\langle A_U A_V^\dagger\rangle_{\rm vac}$ 正是各格槽排列的平均投影 $\Pi$。格占据不同时矩阵元为零，相同时由
-$\|(S^-)^m|\!\uparrow\rangle\|^2=m!(l)_m$ 得 $\prod_x\binom{l}{m_x}^{-1}$。故 $P_{u/2}^2\Pi P_{u/2}^2=P_u^2\Pi$，对两端指定相邻异格槽，矩阵元为 $H_{ij}(u,z)/l^2$，抵消两个电流系数 $l$。
+By the neighbor-collision bound, $h_{ij}(u)\le C(1+u)^{-3/2}$. In the two-slot space, with the all-up state as the vacuum, the matrix $\langle A_U A_V^\dagger\rangle_{\rm vac}$ is exactly the averaging projection $\Pi$ over the slot permutations at each site. When the site occupations differ the matrix element is zero, and when they agree,
+$\|(S^-)^m|\!\uparrow\rangle\|^2=m!(l)_m$ gives $\prod_x\binom{l}{m_x}^{-1}$. Hence $P_{u/2}^2\Pi P_{u/2}^2=P_u^2\Pi$. For prescribed slots at adjacent distinct sites at both ends, the matrix element is $H_{ij}(u,z)/l^2$, which cancels the two current coefficients $l$.
 
-用 $\widehat f(p)=\sum_x f(x)e^{ip\cdot x}$，$c_i(p)=1-e^{-ip_i}$，$\chi_0$ 表示 $a^0$ 的截断。令 $W=\sum_r\phi_r^2$，即 $w$ 扣去最软一片。上段主项中 $Q$ 的积分和等于
+Use $\widehat f(p)=\sum_x f(x)e^{ip\cdot x}$ and $c_i(p)=1-e^{-ip_i}$, and let $\chi_0$ denote the cutoff of $a^0$. Let $W=\sum_r\phi_r^2$, that is, $w$ with the softest piece removed. The sum of the integrals of $Q$ in the main term of the previous subsection equals
 $$
  \int W(p)d_p\sum_{ij}c_i(p)\overline{c_j(p)}
  \int_0^{s_0}\sum_z e^{ip\cdot z}H_{ij}(u,z)B_{ij}(u,z)\,du\,dp ,
@@ -959,262 +958,262 @@ $$
  B_{ij}(u,z)=\int e^{iq\cdot z}(e^{-iq_i}-1)(e^{iq_j}-1)
            e^{u\epsilon_q}|\chi_0(q)|^2\mu(dq).
 $$
-这里把两平移点写作 $x,x+z$ 后对 $x$ 求和，再同时反演 $p,q$。分片取实偶，且立方对称性保证 $\mu$ 为偶测度。因 $s_0K_0^2=O(1)$，且 $\int|q|^2\mu(dq)=O(\lambda^5)$，有 $|B_{ij}|\le C\lambda^5$。对每个固定 $u,z$，总变差近似、按 $\lambda$ 缩放及坐标反射对称性给
+Here the two translation points are written as $x,x+z$, one sums over $x$, and then $p,q$ are reflected simultaneously. The pieces are taken real and even, and cubic symmetry ensures that $\mu$ is an even measure. Since $s_0K_0^2=O(1)$ and $\int|q|^2\mu(dq)=O(\lambda^5)$, one has $|B_{ij}|\le C\lambda^5$. For each fixed $u,z$, the total variation approximation, scaling by $\lambda$, and the coordinate reflection symmetry give
 $$
  B_{ij}(u,z)=2I\,\delta_{ij}/l+o(\lambda^5).
 $$
-对角线上 $|e^{iq_i}-1|^2=2(1-\cos q_i)$。非对角线上二阶首项关于任一相关坐标为奇。由于 $\int d_p|p|^2dp=O(\lambda^3)$ 且 $d_p|p|^2dp$ 除以 $\lambda^3$ 后集中在 $p=0$ 附近，固定 $z$ 的相位可换成一。此权在 $1-W$ 上总质量为 $O(\lambda^2r_0)+O(\lambda^\infty)$。以上替换对 $(u,z)$ 用可积的 $H_{ij}$ 作支配，允许 $s_0\to\infty$。最后 $\sum_i|c_i(p)|^2=2\epsilon_p/l$，故
+On the diagonal $|e^{iq_i}-1|^2=2(1-\cos q_i)$. Off the diagonal the second-order leading term is odd in either of the relevant coordinates. Since $\int d_p|p|^2dp=O(\lambda^3)$ and $d_p|p|^2dp$ divided by $\lambda^3$ concentrates near $p=0$, the phase at fixed $z$ can be replaced by one. The total mass of this weight on $1-W$ is $O(\lambda^2r_0)+O(\lambda^\infty)$. The above replacements are dominated in $(u,z)$ by the integrable $H_{ij}$, which allows $s_0\to\infty$. Finally $\sum_i|c_i(p)|^2=2\epsilon_p/l$, so
 $$
  \int w\,d\sigma=\frac{4GI}{l^2}\int d_p\epsilon_p\,dp+o(\lambda^8).
  \tag{21}
 $$
-将 $K$ 的改进式代回 (18) 即得
+Substituting the improved formula for $K$ back into (18) gives
 $$
  \int w\,d\mu=M\rho+\frac{2I}{l^2}(1+2G)\int d_p\epsilon_p\,dp+o(\lambda^8).
 $$
 
-## 7  双体接触相关到第二阶
+## 7  Two-body contact correlations to second order
 
-### 7.1  一次 KMS 分部积分
+### 7.1  One KMS integration by parts
 
-在环带 $|p|\asymp K$，$c r_0\le K\le C K_0$ 取尺度 $K$ 的光滑包 $g$。对局域算符 $X$ 或其绝对可和叠加，有
+On the annulus $|p|\asymp K$ with $c r_0\le K\le C K_0$, take a smooth packet $g$ of scale $K$. For a local operator $X$, or an absolutely summable superposition of such operators, one has
 $$
  \left|\omega(Xa(g))-\omega([a(bg),X])\right|
  \lesssim_* \frac{\|X\|+\|X^\dagger\|}{K}
  \left[A(K)+\lambda^{3.5}K^{1.5}\right].
  \tag{22}
 $$
-这里 $bg$ 表示乘上频率权 $b_p$，也可取共轭公式移动最左创造子。为看清所需一致性，设 $E(dp,dt)$ 为动量与 $\tau$ 的联合谱投影。KMS 给出左边绝对值内的差等于 $\langle X^\dagger,E(dp,dt)D(g)\rangle$ 乘
+Here $bg$ denotes multiplication by the frequency weight $b_p$, and the conjugate formula can also be used to move the leftmost creation operator. To make the required uniformity clear, let $E(dp,dt)$ be the joint spectral projection of momentum and $\tau$. By KMS, the difference inside the absolute value on the left equals the integral with respect to $\langle X^\dagger,E(dp,dt)D(g)\rangle$ of the multiplier
 $$
  m(p,t)=\frac{e^{\beta\epsilon_p}-e^{\beta t}}
  {(e^{\beta\epsilon_p}-1)(\epsilon_p-t)}
 $$
-的积分。$t\le0$ 时 $|m|\lesssim_* K^{-2}$，由分子差商 $\le e^{\beta\epsilon_p}$（用无量纲变量）即得。$t\ge0$ 时改用伴随反演的交叉谱，乘子变为 $e^{-\beta t}m$，有
+For $t\le0$ one has $|m|\lesssim_* K^{-2}$, which follows since the difference quotient of the numerator is $\le e^{\beta\epsilon_p}$ (in dimensionless variables). For $t\ge0$ we use instead the cross spectrum reflected by taking adjoints, the multiplier becomes $e^{-\beta t}m$, and
 $$
  |e^{-\beta t}m|\lesssim_* K^{-2}(1+\beta t)^{-1}.
 $$
-在 $y=\beta t\le2(1+\beta\epsilon_p)$ 内同样用差商，$1+y\lesssim_*1$。余段用 $|1-e^{\beta\epsilon_p-y}|\le1$、$|\beta\epsilon_p-y|\ge y/2$。对两段直接作联合谱 Cauchy，乘子上界作用在已带包的 $D(g)$ 一侧。负段由 (13) 给出 $K A(K)$ 的范数界。正段所需带权范数平方至多
+Within $y=\beta t\le2(1+\beta\epsilon_p)$ the difference quotient is used in the same way, with $1+y\lesssim_*1$. In the remaining range use $|1-e^{\beta\epsilon_p-y}|\le1$ and $|\beta\epsilon_p-y|\ge y/2$. Apply Cauchy for the joint spectrum directly to the two ranges, with the multiplier bound acting on the side of $D(g)$, which already carries the packet. For the negative range (13) gives the norm bound $K A(K)$. The square of the weighted norm needed for the positive range is at most
 $$
  \frac{C}{s_0}\int_0^{s_0}
    \|e^{(u/2)\tau}D(g)^\dagger\|^2du
  \ \lesssim_*\ K^2[A(K)^2+\lambda^7K^3],
 $$
-因为 $(1+\beta t)^{-2}\le C s_0^{-1}\int_0^{s_0}e^{-ut}du$ 于正段，反演后可补入全谱。右端采用 §6.1 的估计、$2ab\le a^2+b^2$ 以及 §6.4 的时间均值。这就证明了 (22)，对 $g$ 的平移无需额外代价。
+because $(1+\beta t)^{-2}\le C s_0^{-1}\int_0^{s_0}e^{-ut}du$ on the positive range, and after reflection the full spectrum can be added. The right-hand side uses the estimates of §6.1, $2ab\le a^2+b^2$, and the time averages of §6.4. This proves (22), and translations of $g$ involve no additional cost.
 
-### 7.2  平滑四点函数
+### 7.2  Smooth four-point functions
 
-考虑等时正规序的两创两湮，每腿是频率支撑在 $|p|\le Ck$、尺度 $r_0\le k\le C K_0$ 的平滑包，中心可任意平移。下文只需所有腿原始尺度相同，缩放导数一致有界的情形。结论是两种 Wick 配对之和加 $o(\lambda^8)$，协方差取 $b_p/l$，误差对各包平移一致。对每腿乘更小尺度的光滑低通或环带时，空间系数绝对和有界，上确界为 $O(K^3)$，其中 $K$ 是实际较小尺度。
+Consider an equal-time normal-ordered product of two creation and two annihilation operators, each leg being a smooth packet with frequency support in $|p|\le Ck$ and scale $r_0\le k\le C K_0$, with arbitrarily translated centers. Below we only need the case in which all legs have the same original scale and uniformly bounded scaled derivatives. The conclusion is the sum of the two Wick pairings plus $o(\lambda^8)$, with covariance $b_p/l$, and the error is uniform in the translations of the packets. When a leg is multiplied by a smooth low-pass or annulus of smaller scale, the absolute sum of the spatial coefficients is bounded and the supremum is $O(K^3)$, where $K$ is the actual smaller scale.
 
-首先给出两条范数估计。任意至多三腿的平滑单项，包括非正规序者，若系数绝对和有界且上确界 $\lesssim_* \lambda^3$，其向量范数与伴随范数均 $\lesssim_*\lambda^{1.5m}$，$m$ 为腿数。平方后交换异类腿到正规序，常数收缩迫使格点相同，给出 $\lesssim_*\lambda^3$。交换子的 $n_x$ 部分可用同格正规多项式展开。更直接地，按 $2m$ 个位置的相等关系分组。若有 $d$ 个不同位置，系数总绝对值 $\lesssim_*\lambda^{3(2m-d)}$。每个位置的局域单项可展开为具有相同粒数变化的正规多项式，常数项仅可能出现在净变化为零的位置。因此剩余正规腿总数至少为单独出现的位置数，即至少 $2d-2m$，由 (1) 与 Cauchy 即够。此论证也适用于大小固定的更多腿。
+We first give two norm estimates. For any smooth monomial with at most three legs, including those that are not normal ordered, if the coefficients have bounded absolute sum and supremum $\lesssim_* \lambda^3$, then its vector norm and the norm of its adjoint are both $\lesssim_*\lambda^{1.5m}$, where $m$ is the number of legs. After squaring, commute legs of opposite type into normal order. A constant contraction forces the lattice sites to coincide and gives $\lesssim_*\lambda^3$. The $n_x$ part of the commutator can be expanded in same-site normal-ordered polynomials. More directly, group by the equality relations among the $2m$ positions. If there are $d$ different positions, the total absolute value of the coefficients is $\lesssim_*\lambda^{3(2m-d)}$. The local monomial at each position can be expanded in normal-ordered polynomials with the same change of particle number, and a constant term can occur only at positions where the net change is zero. Hence the total number of remaining normal-ordered legs is at least the number of positions that occur singly, that is, at least $2d-2m$, and (1) and Cauchy suffice. This argument also applies to a larger fixed number of legs.
 
-其次，若 $v=a(f)\Omega$ 是尺度 $K\asymp r_0$ 的低通腿，$\Omega$ 为态向量，则 $\|v\|\lesssim\lambda\sqrt K$ 由 (19) 前的球界得到。再作用同尺度的 $a(g)$ 可多得 $\lesssim_*\lambda^{1.5}$。为证明，按中心球与倍增球分组，对半径 $R=2^j/K$ 的球 $B$ 有
+Next, if $v=a(f)\Omega$ is a low-pass leg of scale $K\asymp r_0$, with $\Omega$ the state vector, then $\|v\|\lesssim\lambda\sqrt K$ by the ball bound before (19). Acting once more with $a(g)$ of the same scale gives an additional $\lesssim_*\lambda^{1.5}$. To prove this, group into the central ball and dyadically growing balls. For a ball $B$ of radius $R=2^j/K$,
 $$
  \left\|\sum_{x\in B}g_xa_xv\right\|
  \le C\|g|_B\|_2\langle v,N_B v\rangle^{1/2},\qquad N_B=\sum_{x\in B}n_x .
 $$
-对任意固定 $m$，$\langle v,N_B^m v\rangle\le C_m(1+\lambda^3 R^3)^m$，因为每个 $a_x$ 只减粒数，$a_x^\dagger a_x$ 有界，(1) 控制 $N_B^m$ 的矩。插值给
-$\langle v,N_B v\rangle^{1/2}\le C_m\|v\|^{1-1/m}(1+\lambda^3R^3)^{1/2}$。
-逐环用 $\ell^2$ 系数 $C_NK^{1.5}2^{-Nj}$，取 $m\ge 3/\delta$ 即得所述估计，损失按上界 $\lambda\sqrt K$ 计算，无需 $\|v\|$ 下界。
+For any fixed $m$, $\langle v,N_B^m v\rangle\le C_m(1+\lambda^3 R^3)^m$, because each $a_x$ only lowers the particle number, $a_x^\dagger a_x$ is bounded, and (1) controls the moments of $N_B^m$. Interpolation gives
+$\langle v,N_B v\rangle^{1/2}\le C_m\|v\|^{1-1/m}(1+\lambda^3R^3)^{1/2}$.
+Using shell by shell the $\ell^2$ coefficients $C_NK^{1.5}2^{-Nj}$ and taking $m\ge 3/\delta$ gives the stated estimate. The loss is computed relative to the upper bound $\lambda\sqrt K$, and no lower bound on $\|v\|$ is needed.
 
-把四腿共同低通从 $C K_0$ 逐级减至 $r_0$，相邻尺度差用乘积望远镜展开，每项有一环带腿，另三腿频率均 $\lesssim K$，且由于开始时可在原包支撑外加恒等低通，求和准确。若原包尺度更小，可直接从该尺度开始。以下取 $k\ge r_0$，足以覆盖后文所有用途。全低块用上段双湮灭范数平方，得 $O_*(\lambda^5r_0)=O_*(\lambda^{8.1})$。自由配对用 $\int_{B_{Cr_0}} b_p dp=O(\lambda^2r_0)$ 也足够。
+Reduce the common low-pass of the four legs step by step from $C K_0$ to $r_0$, and telescope the product in the differences between adjacent scales. Each term has one annulus leg, and the other three legs have frequencies $\lesssim K$. Since at the start one can additionally apply a low-pass that is identically one on the support of the original packets, the sum is exact. If the original packets have a smaller scale, one can start directly from that scale. Below we take $k\ge r_0$, which is enough to cover all later uses. For the all-low block, the square of the two-annihilation norm of the previous paragraph gives $O_*(\lambda^5r_0)=O_*(\lambda^{8.1})$. For the free pairing, $\int_{B_{Cr_0}} b_p dp=O(\lambda^2r_0)$ also suffices.
 
-每个环带块内将所选腿经同类腿移到最外端，用 (22) 或其共轭式。另三腿给 $\lambda^{4.5}$ 的因子，误差至多
+In each annulus block, move the selected leg past the legs of the same type to the outermost position and use (22) or its conjugate. The other three legs give a factor $\lambda^{4.5}$, and the error is at most
 $$
  C_*\lambda^{4.5} K^{-1}\left[A(K)+\lambda^{3.5}K^{1.5}\right]
  \lesssim_*\lambda^{8.5}
 $$
-（各项依次为 $\lambda^{12}/K,\lambda^9,\lambda^{8.5}\sqrt K,\lambda^8\sqrt K$）。交换子中的 $n$ 修正，收缩系数绝对和 $\lesssim_*\lambda^2 K$，由带权腿上确界 $K^3T/K^2$ 得到。留下的一创一湮及 $n_x$ 如已正规序，其期望由 (1) 控为 $O(\lambda^6)$。若 $n_x$ 还须越过一腿，交换项强制该腿同格，另给 $K^3$，剩余一对由 (1) 控为 $O(\lambda^3)$。总成本 $\lesssim_*\lambda^9$。
+(the terms are in order $\lambda^{12}/K,\lambda^9,\lambda^{8.5}\sqrt K,\lambda^8\sqrt K$). For the $n$ correction in the commutator, the absolute sum of the contraction coefficients is $\lesssim_*\lambda^2 K$, obtained from the supremum $K^3T/K^2$ of the weighted leg. If the one creation and one annihilation operator left over together with $n_x$ are already normal ordered, their expectation is controlled by (1) as $O(\lambda^6)$. If $n_x$ still has to be moved past a leg, the commutator term forces that leg to the same site and gives a further $K^3$, and the remaining pair is controlled by (1) as $O(\lambda^3)$. The total cost is $\lesssim_*\lambda^9$.
 
-常数交换子给出所选腿和两个异类腿的自由协方差，余一对用 §6 的总变差估计换为自由协方差。首对绝对值 $\lesssim\int_{|p|\asymp K} b_p dp$，有限重叠求和为 $O(\lambda^3)$，余一对替换误差 $O(\lambda^6)$。所有环带与全低块合并，证明平滑四点结论。
+The constant commutator gives the free covariance of the selected leg with the two legs of opposite type, and the remaining pair is replaced by the free covariance using the total variation estimate of §6. The absolute value of the first pair is $\lesssim\int_{|p|\asymp K} b_p dp$, whose sum with finite overlap is $O(\lambda^3)$, and the replacement error for the remaining pair is $O(\lambda^6)$. Combining all annuli with the all-low block proves the conclusion for smooth four-point functions.
 
-### 7.3  双体平滑与标量误差
+### 7.3  Two-body smoothing and scalar errors
 
-对合法二槽配置 $X,Y$，记
+For legal two-slot configurations $X,Y$ write
 $$
  \psi_{xy}(a,b)=\frac{e^{i(a\cdot x+b\cdot y)}+e^{i(b\cdot x+a\cdot y)}}2 .
 $$
-**双体接触估计。** 对任意合法二槽配置 $X,Y$ 和 $0\le s\le s_1$，有
+**Two-body contact estimate.** For any legal two-slot configurations $X,Y$ and $0\le s\le s_1$, one has
 $$
  \langle A_X,e^{s\tau}A_Y\rangle
  =\frac{2}{l^2}\int b_a b_b\, e^{s(\epsilon_a+\epsilon_b)}
        \overline{\psi_X(a,b)}\psi_Y(a,b)\,da\,db+R_\lambda(X,Y;s),
  \tag{23}
 $$
-其中余项满足两层估计
+where the remainder satisfies the two-level estimate
 $$
  \sup_{X,Y,\ 0\le s\le s_1}|R_\lambda(X,Y;s)|\le C\lambda^8,\qquad
  \lim_{\lambda\downarrow0}\lambda^{-8}R_\lambda(X,Y;s)=0.
 $$
-第一式对全部合法配置一致，第二式固定两个配置和非负时间。下文每个带星误差均先保留严格大于 8 的幂，不对最后的 $O(\lambda^8)$ 使用星号。
+The first formula is uniform over all legal configurations, and in the second the two configurations and the nonnegative time are fixed. Below, every starred error is first kept with a power strictly greater than 8, and no star is used for the final $O(\lambda^8)$.
 
-先建立对 $|Z|=2$ 且 $0\le v\le C t_*$ 的一体梯度界
+We first establish, for $|Z|=2$ and $0\le v\le C t_*$, the one-body gradient bound
 $$
  \|\nabla a_x\,e^{v\tau}A_Z\|
  \lesssim_* \lambda^{4.5}\big[(1+v)^{-1/2}+\lambda^{1.5}\big].
  \tag{23a}
 $$
-对 $e^{u\tau}(P_u^1a)_x e^{(v-u)\tau}A_Z$ 求导，利用 (3) 积分得
+Differentiating $e^{u\tau}(P_u^1a)_x e^{(v-u)\tau}A_Z$, using (3) and integrating, we get
 $$
  a_x e^{v\tau}A_Z=e^{v\tau}(P_v^1 a)_x A_Z+
  \int_0^v e^{u\tau}(P_u^1D)_x e^{(v-u)\tau} A_Z\,du.
 $$
-起点差分后的首项用一体核梯度行和、(1) 与短时截断。积分中 $D$ 是散度，起点终点两梯度的行和 $\lesssim(1+u)^{-1}$。电流正规展开至少两湮灭，经 (4) 的混合时刻界得 $O(\lambda^6)$，外演化只损失常数，故积分为 $O_*(\lambda^6)$。若 $A_Z$ 换成普通乘积 $a_xa_y$ 的有界 $\ell^1$ 叠加，(23a) 仍成立。两点同格时普通乘积等于 $(1-1/l)A_{xx}$ 或为零。
-置 $t=t_*$。对两端依次用 (6)，得
+After differencing in the starting point, the first term is handled by the gradient row sum of the one-body kernel, (1), and the short-time truncation. In the integral $D$ is a divergence, and the row sum of the two gradients at the starting point and the endpoint is $\lesssim(1+u)^{-1}$. The normal-ordered expansion of the current has at least two annihilation operators, so the mixed-time bound of (4) gives $O(\lambda^6)$. The outer evolution costs only a constant, so the integral is $O_*(\lambda^6)$. If $A_Z$ is replaced by a bounded $\ell^1$ superposition of ordinary products $a_xa_y$, (23a) still holds. When the two points are at the same site, the ordinary product equals $(1-1/l)A_{xx}$ or is zero.
+Put $t=t_*$. Using (6) successively at the two ends, we get
 $$
  \langle A_X,e^{s\tau}A_Y\rangle
   =\langle(P_t^2 A)_X,e^{(s+2t)\tau}(P_t^2 A)_Y\rangle
     +O_*(\lambda^9).
  \tag{23b}
 $$
-具体地，一次替换的误差是 $(P_u^2 D^{(2)})_X$ 与 $e^{(s'+u)\tau}A_Z$ 的配对，从 $0$ 至 $t$ 积分，$s'=s$ 或 $s+t$，对 $Z$ 可另取概率平均。将 $D^{(2)}$ 按排斥边反号求和。若转移任一端两格相距至多 2，则两端距离均至多 3。对这些边两端热核绝对值和 $\lesssim(1+u)^{-3/2}$，由任一固定相对位移概率界。每项一侧 $\ge3$ 湮灭、另一侧 $\ge1$ 湮灭作用于二槽，(1) 与 (4) 给 $O(\lambda^9)$。其余边两粒相离。按 (3) 对单条槽边 $i\to j$ 直接投影，令起终格为 $x,x+e$，另一粒位于 $y$。因三个格互异，得 $D_{Y,ij}=l^{-1}(n_{x+e}a_x-n_xa_{x+e})a_y$，这里用同格对称投影将槽占据替为 $n/l$，槽湮灭替为 $a$。故每条槽边的单创造项为 $(a_{x+e}^\dagger-a_x^\dagger)a_xa_{x+e}a_y$，高次项至少四湮灭两创造，配对 $O(\lambda^{12})$。单创造梯度移到另一侧后用 (23a)。边反号后的热核梯度行和 $\lesssim(1+u)^{-1/2}$，故积分总成本至多
+Specifically, the error of one replacement is the pairing of $(P_u^2 D^{(2)})_X$ with $e^{(s'+u)\tau}A_Z$, integrated from $0$ to $t$, with $s'=s$ or $s+t$, where in addition a probability average over $Z$ may be taken. Sum $D^{(2)}$ over the repulsive edges, using the sign reversal along edges. If at either end of the transition the two sites are at distance at most 2, then at both ends the distance is at most 3. For these edges the sum of the absolute values of the heat kernel at the two ends is $\lesssim(1+u)^{-3/2}$, by the probability bound for any fixed relative displacement. Each term has $\ge3$ annihilation operators on one side and, on the other side, $\ge1$ annihilation operator acting on two slots, and (1) and (4) give $O(\lambda^9)$. For the remaining edges the two particles are separated. Project (3) directly for a single slot edge $i\to j$, with starting and ending sites $x,x+e$ and the other particle at $y$. Since the three sites are distinct, $D_{Y,ij}=l^{-1}(n_{x+e}a_x-n_xa_{x+e})a_y$, where the same-site symmetric projection is used to replace slot occupations by $n/l$ and slot annihilation by $a$. Hence the single-creation term of each slot edge is $(a_{x+e}^\dagger-a_x^\dagger)a_xa_{x+e}a_y$, and the higher-order terms have at least four annihilation and two creation operators and pair to $O(\lambda^{12})$. The gradient of the single creation operator is moved to the other side and (23a) is then used. The gradient row sum of the heat kernel after the sign reversal over edges is $\lesssim(1+u)^{-1/2}$, so the total cost of the integral is at most
 $$
  C_*\int_0^t(1+u)^{-1/2}
  \left[\lambda^9((1+u)^{-1/2}+\lambda^{1.5})+\lambda^{12}\right]du
  \lesssim_*\lambda^9 .
 $$
-求导式中各算符可先取有限叠加，乘积法则在实时间成立，借 KMS 条带或有限体积向量恒等式后取极限可用于这里的虚时间。所有总时长均 $\le C t_*=o(\beta)$，粗截尾的任意幂误差可吸收固定次多项式成本。
+In the differentiation formula, one can first take finite superpositions of the operators. The product rule holds in real time, and by means of the KMS strip, or of finite-volume vector identities followed by a limit, it can be used for the imaginary times here. All total times are $\le C t_*=o(\beta)$, and the errors of arbitrary power from rough tail truncation absorb polynomial costs of fixed degree.
 
-### 7.4  独立热核与缺陷
+### 7.4  The independent heat kernel and the defect
 
-令 $F_{ij}=a_{x(i)}a_{x(j)}$ 对全部槽对定义，$x(i)$ 表示槽 $i$ 所在的格。令 $\mathcal I$ 为限制到互异槽，$Q_v^2$ 为两槽独立热核，$L_{\rm ind}$ 为相应正生成元。$(P_t^2A)_X$ 中把 $A$ 换为 $\mathcal I F$ 只改动同格项，质量 $O((1+t)^{-3/2})$。对 (23b) 的标量代价为 $O_*(\lambda^9)$，因两端各有 $O(\lambda^3)$ 的向量界。用精确恒等式
+Let $F_{ij}=a_{x(i)}a_{x(j)}$ be defined for all pairs of slots, where $x(i)$ denotes the site of the slot $i$. Let $\mathcal I$ be the restriction to distinct slots, $Q_v^2$ the independent heat kernel of two slots, and $L_{\rm ind}$ the corresponding positive generator. Replacing $A$ by $\mathcal I F$ in $(P_t^2A)_X$ changes only the same-site terms, of mass $O((1+t)^{-3/2})$. The scalar cost in (23b) is $O_*(\lambda^9)$, because each end has a vector bound $O(\lambda^3)$. We use the exact identity
 $$
  P_t^2\mathcal I-\mathcal I Q_t^2
   =\int_0^t P_u^2\,V Q_{t-u}^2\,du,\qquad
  V=\mathcal I L_{\rm ind}-L_2\mathcal I .
 $$
-对称函数 $B$ 在邻槽 $i,j$ 上有
+For a symmetric function $B$, on neighboring slots $i,j$ one has
 $$
  (VB)_{ij}=B_{ij}-(B_{ii}+B_{jj})/2,
 $$
-其他位置为零。这是两次独立的撞入对方槽转移之和，系数各为 $1/2$。对 $B_{ij}=b_i b_j$ 且 $b_i$ 彼此交换，上式为 $-(b_i-b_j)^2/2$。一般对独立热核的两行作同样减法，给两次一体梯度。因此缺陷行绝对和受
+and it is zero at other positions. This is the sum of the two independent transitions running into the other's slot, each with coefficient $1/2$. For $B_{ij}=b_i b_j$ with the $b_i$ commuting with one another, the above expression is $-(b_i-b_j)^2/2$. In general, the same subtraction in the two rows of the independent heat kernel gives two one-body gradients. Hence the absolute row sum of the defect is controlled by the quantity
 $$
  C\int_0^t (1+u)^{-3/2}(1+t-u)^{-1}du\lesssim(1+t)^{-1}
 $$
-控制。$u\ge s_1$ 的部分为 $O(t^{-1}s_1^{-1/2}+t^{-3/2}\log(2+t))$。两端都用缺陷的项行和乘积为 $O(t^{-2})$。这些尾部或双缺陷再乘两端范数积 $O(\lambda^6)$ 均为 $o(\lambda^8)$。故仅余独立项及单端 $u\le s_1$ 的缺陷。该缺陷带有可积总质量 $\lesssim(1+u)^{-3/2}du$ 的平移与方向混合，两腿均为相同边差分。
+The part $u\ge s_1$ is $O(t^{-1}s_1^{-1/2}+t^{-3/2}\log(2+t))$. For the terms with defects at both ends, the product of the row sums is $O(t^{-2})$. These tails and double defects, multiplied by the product $O(\lambda^6)$ of the norms at the two ends, are all $o(\lambda^8)$. Thus only the independent term and the defects at a single end with $u\le s_1$ remain. This defect carries a mixture over translations and directions of integrable total mass $\lesssim(1+u)^{-3/2}du$, and its two legs are differences along the same edge.
 
-### 7.5  从虚时间演化到逐腿反热乘子
+### 7.5  From imaginary-time evolution to the leg-by-leg inverse heat multiplier
 
-取 $k_*=\lambda^{1-0.6\delta}$，光滑低通 $\chi$ 于 $|p|\le k_*$ 恒等，支撑于 $|p|\le2k_*$。令 $h=t+s/2$，将 (23b) 中的 $e^{2h\tau}$ 平分到两端。每端为两独立腿的乘积，或带两梯度的缺陷，对缺陷先固定 $P_u^2$ 给出的邻接配置和方向，再按其概率求和。固定后，两类项均可写成
+Take $k_*=\lambda^{1-0.6\delta}$ and a smooth low-pass $\chi$ equal to one on $|p|\le k_*$ and supported in $|p|\le2k_*$. Let $h=t+s/2$, and split $e^{2h\tau}$ in (23b) equally between the two ends. Each end is a product of two independent legs, or a defect with two gradients. For the defect, first fix the neighboring configuration and direction given by $P_u^2$, and then sum with their probabilities. Once these are fixed, both kinds of terms can be written as
 $$
  e^{h\tau}\prod_{j=1}^2 (e^{-(t-u)L_1}a)_{x_j},\qquad
- u=0\ \text{或}\ 0\le u\le s_1 ,
+ u=0\ \text{or}\ 0\le u\le s_1 ,
 $$
-梯度按需施加。可对各腿插入 $\chi$，误差为任意幂，因 $(t-s_1)k_*^2\gtrsim\lambda^{-0.2\delta}$，热乘子外尾的固定阶 Fourier 导数仍为任意幂，故空间核 $\ell^1$ 也如此。槽核对只依赖格点的函数正好是格点一体热核。
+with gradients applied as needed. One can insert $\chi$ on each leg with an error of arbitrary power, because $(t-s_1)k_*^2\gtrsim\lambda^{-0.2\delta}$ and the Fourier derivatives of fixed order of the outer tail of the heat multiplier are still of arbitrary power, hence so is the spatial kernel in $\ell^1$. On functions that depend only on the lattice site, the slot kernel is exactly the one-body heat kernel of the lattice.
 
-置 $\alpha=u+s/2$，定义
+Put $\alpha=u+s/2$ and define
 $$
  F_v=\prod_{j=1}^2 \big[e^{(\alpha-v)L_1}\chi a\big]_{x_j},
  \qquad 0\le v\le h .
 $$
-缺陷时在每腿加一次相应空间差分。考虑 $e^{v\tau}F_v$。所有系数包的 $\ell^1$ 范数 $\lesssim_*1$，上确界 $\lesssim_* k_*^3$，每一空间差分另给 $k_*$。事实上 $\alpha k_*^2=O(1)$，$v k_*^2\lesssim\lambda^{-0.2\delta}$，固定阶缩放导数只损失固定倍 $\delta$ 的幂。要将每端 $e^{h\tau}F_h$ 改成 $F_0$。逐次替换时另一端总为 $e^{w\tau}G$，其中 $w=h$ 或 0，$G$ 是相同类型的未演化乘积。
+In the defect case each leg has in addition the corresponding spatial difference. Consider $e^{v\tau}F_v$. All coefficient packets have $\ell^1$ norm $\lesssim_*1$ and supremum $\lesssim_* k_*^3$, and each spatial difference gives an additional $k_*$. Indeed $\alpha k_*^2=O(1)$ and $v k_*^2\lesssim\lambda^{-0.2\delta}$, so scaled derivatives of fixed order lose only powers that are fixed multiples of $\delta$. At each end, $e^{h\tau}F_h$ is to be changed into $F_0$. In the successive replacements the other end is always $e^{w\tau}G$, where $w=h$ or 0 and $G$ is an unevolved product of the same type.
 
-微分 $\langle e^{v\tau}F_v,e^{w\tau}G\rangle$。线性项抵消，导数是下列两项与 $e^{(v+w)\tau}G$ 的配对之负和，$f,g$ 为 $F_v$ 的两腿系数。
+Differentiate $\langle e^{v\tau}F_v,e^{w\tau}G\rangle$. The linear terms cancel, and the derivative is minus the sum of the pairings of the following two terms with $e^{(v+w)\tau}G$, where $f,g$ are the coefficients of the two legs of $F_v$.
 $$
  D(f)a(g),\qquad a(f)D(g).
 $$
-第二项写成 $D(g)a(f)+[a(f),D(g)]$。以下估算先不利用缺陷梯度，若有梯度各端系数界只会改善。
+Write the second term as $D(g)a(f)+[a(f),D(g)]$. The estimates below do not at first use the defect gradients. If gradients are present, the coefficient bounds at each end only improve.
 
-对 $D(f)a(g)$，散度给 $k_*$。单创造项的边差分移至另一侧，由 (23a) 与三湮灭向量界，积分至多
+For $D(f)a(g)$, the divergence gives $k_*$. The edge difference of the single-creation term is moved to the other side, and by (23a) and the vector bound for three annihilation operators the integral is at most
 $$
  C_*\lambda^9 k_*\int_0^h\big[(1+v)^{-1/2}+\lambda^{1.5}\big]dv
  \lesssim_*\lambda^9 .
 $$
-高次项有至少四湮灭两创造，(4) 给 $C_*\lambda^{12}k_* h$。交换 $f,g$ 同理。
+The higher-order terms have at least four annihilation and two creation operators, and (4) gives $C_*\lambda^{12}k_* h$. The case with $f,g$ exchanged is the same.
 
-为核对交换代价，对一条边 $x,y$ 用精确关系
+To check the cost of the commutator, use for an edge $x,y$ the exact relation
 $$
  [a(f),n_y a_x-n_xa_y]=(f_y-f_x)a_xa_y .
 $$
-因此 $[a(f),D(g)]$ 的系数总绝对值 $\lesssim_* k_*^5$，因为两次梯度的 $\ell^\infty$ 与 $\ell^1$ 范数分别为 $O_*(k_*^4)$、$O_*(k_*)$。剩余两湮灭与另一端配对给 $O_*(\lambda^6)$，积分成本 $O_*(\lambda^6 k_*^5 h)=O_*(\lambda^9)$。此精确交换子已包含全部高次正规项。各估计对位移一致，故还能对单缺陷可积核求和。
+Therefore the total absolute value of the coefficients of $[a(f),D(g)]$ is $\lesssim_* k_*^5$, because the $\ell^\infty$ and $\ell^1$ norms of the two gradients are $O_*(k_*^4)$ and $O_*(k_*)$ respectively. Pairing the remaining two annihilation operators with the other end gives $O_*(\lambda^6)$, and the cost of the integral is $O_*(\lambda^6 k_*^5 h)=O_*(\lambda^9)$. This exact commutator already contains all higher normal-ordered terms. The estimates are uniform in the displacements, so they can also be summed against the integrable kernel of the single defect.
 
-### 7.6  Wick 配对与单缺陷消失
+### 7.6  Wick pairing and vanishing of the single defect
 
-现在对每端 $F_0$ 应用 §7.2。此时 $\alpha k_*^2=O(1)$，缩放半范数一致，故四点替换误差一致为 $o(\lambda^8)$，对单缺陷可积核求和后仍然成立。独立项的两种自由配对经 $a,b$ 互换平均即为 (23) 中的主式，截断权为 $\chi(a)^2\chi(b)^2$，这里取实偶 $\chi$。因 $s\le s_1=o(\beta)$ 且 $\beta k_*^2$ 以幂增长，可去掉截断，误差为任意幂。
+Now apply §7.2 to the $F_0$ at each end. Here $\alpha k_*^2=O(1)$ and the scaled seminorms are uniform, so the four-point replacement error is uniformly $o(\lambda^8)$, and this remains true after summation against the integrable kernel of the single defect. The two free pairings of the independent term, averaged under the exchange of $a,b$, are the main expression in (23), with cutoff weight $\chi(a)^2\chi(b)^2$, where $\chi$ is taken real and even. Since $s\le s_1=o(\beta)$ and $\beta k_*^2$ grows as a power, the cutoff can be removed with an error of arbitrary power.
 
-单缺陷项一端包含同一条格边的两次差分。以格点 $z,z+e$ 为例，除常数 $-1/2$ 外，该端对称波函数成为
+In the single-defect term, one end contains two differences along the same lattice edge. For example, for the sites $z,z+e$, apart from the constant $-1/2$, the symmetric wave function at this end becomes
 $$
  e^{i(a+b)\cdot z}(e^{ia\cdot e}-1)(e^{ib\cdot e}-1)
 $$
-或其共轭。时间反热权总计为 $e^{(s+u)(\epsilon_a+\epsilon_b)}$，$s+u\le2s_1$。故绝对积分由
+or its conjugate. The total inverse heat weight in time is $e^{(s+u)(\epsilon_a+\epsilon_b)}$, with $s+u\le2s_1$. The absolute integral is therefore controlled uniformly by the quantity
 $$
  C\left(\int |a|\,b_a e^{2s_1\epsilon_a}da\right)^2=O(\lambda^8)
 $$
-一致控制。若 $X,Y,s$ 皆固定，先固定 $u,z,e$，以 $a=\lambda A,b=\lambda B$ 缩放，除以 $\lambda^8$ 后的极限中相位为一，差分首项为 $-(A\cdot e)(B\cdot e)$，其余极限权关于两个变量分别为偶，故积分为零。支配函数可取
+If $X,Y,s$ are all fixed, first fix $u,z,e$ and scale by $a=\lambda A,b=\lambda B$. In the limit after division by $\lambda^8$ the phases are one, the leading term of the differences is $-(A\cdot e)(B\cdot e)$, and the rest of the limiting weight is even in each of the two variables separately, so the integral is zero. As dominating function one can take
 $$
  C|A|^{-1}|B|^{-1} e^{-c(|A|^2+|B|^2)}
 $$
-乘从固定端点出发的邻碰核，后者在 $u,z,e$ 上可积。这同时允许 $s_1\to\infty$ 和位移求和。另一端的单缺陷同理。(23) 由此成立，且给出固定端点的小 $o$。还可量化上述抵消。令 $D_{XY}$ 为两配置全部格位的直径。对单缺陷中的每条腿，令 $w$ 为缺陷边起点到另一端所配格位的位移，$\sigma=s+u\le2s_1$。由偶性，正弦的常数相位部分积分为零，故
+times the neighbor-collision kernel started from the fixed endpoint, which is integrable over $u,z,e$. This also allows $s_1\to\infty$ and the summation over displacements. The single defect at the other end is treated in the same way. This establishes (23), and gives the little $o$ for fixed endpoints. The above cancellation can also be quantified. Let $D_{XY}$ be the diameter of the set of all sites of the two configurations. For each leg in the single defect, let $w$ be the displacement from the starting point of the defect edge to the site paired with it at the other end, and let $\sigma=s+u\le2s_1$. By evenness, the constant-phase part of the sine integrates to zero, so
 $$
  \left|\int_a b_a e^{\sigma\epsilon_a} e^{ia\cdot w}(e^{ia\cdot e}-1)\right|
  \le C(1+|w|)\int_a |a|^2 b_a e^{2s_1\epsilon_a}
  \le C\lambda^5(1+|w|).
 $$
-上式中 $e$ 取相应边的方向，$w$ 的正负取决于配对次序。这里用了 $|e^{ia\cdot w}-1|\le |a|\,|w|$。若缺陷从 $X$ 出发，取 $X$ 的一个格位 $x$。由 §3.1 的联合占据上界，缺陷边 $z,z+e$ 的概率至多 $C p_u(z)p_u(z+e)$，其中 $p_u$ 是从 $X$ 两槽各自独立行走所得的格位边缘之和。以一因子的上确界和另一因子的二阶位移矩（单标签跳率有界且步长对称）估计，
+In the above formula $e$ is taken in the direction of the corresponding edge, and the sign of $w$ depends on the order of the pairing. Here we used $|e^{ia\cdot w}-1|\le |a|\,|w|$. If the defect starts from $X$, take a site $x$ of $X$. By the joint occupation upper bound of §3.1, the probability of the defect edge $z,z+e$ is at most $C p_u(z)p_u(z+e)$, where $p_u$ is the sum of the site marginals obtained by letting the two slots of $X$ walk independently. Estimating with the supremum of one factor and the second displacement moment of the other factor (the single-label jump rate is bounded and the steps are symmetric),
 $$
  \sum_z (1+D_{XY}^2+|z-x|^2)p_u(z)p_u(z+e)
  \le C(1+u)^{-3/2}(1+D_{XY}^2+u).
 $$
-两腿相乘再积分，单缺陷贡献至多 $C\lambda^{10}(1+D_{XY}^2+\sqrt{s_1})$，另一端同理。对任意移动端点仍可用上面的一致 $O(\lambda^8)$ 界。
+Multiplying the two legs and integrating, the contribution of the single defect is at most $C\lambda^{10}(1+D_{XY}^2+\sqrt{s_1})$, and the other end is treated in the same way. For arbitrary moving endpoints, the uniform $O(\lambda^8)$ bound above can still be used.
 
-## 8  高动量与磁化计数
+## 8  High momenta and the magnetization count
 
-本节沿用 (1)–(23) 的记号。所有 $O$ 常数可依赖固定的 $\delta,l$，**本节的传播估计不允许任何 $\lambda^{-C\delta}$ 损失**。设 $\theta$ 为与 §6 互补的光滑高通，$K_0=\lambda^{1-\delta}$ 以下为零，$2K_0$ 以上为一，$s_1=\lambda^{-2+3\delta/2}$。取足够小的固定 $\delta>0$。
+This section keeps the notation of (1)–(23). All $O$ constants may depend on the fixed $\delta,l$, but **the propagation estimates of this section allow no $\lambda^{-C\delta}$ loss**. Let $\theta$ be the smooth high-pass complementary to the cutoff of §6; it is zero below $K_0=\lambda^{1-\delta}$ and one above $2K_0$, and $s_1=\lambda^{-2+3\delta/2}$. Take a sufficiently small fixed $\delta>0$.
 
-### 8.1  从谱到短时配对
+### 8.1  From the spectrum to a short-time pairing
 
-因 $\nu_D=(\epsilon_p-t)^2\nu$，
+Since $\nu_D=(\epsilon_p-t)^2\nu$,
 $$
 \mu(\theta)=\int_0^{s_1}s\,ds\int \theta(p)e^{-s\epsilon_p}e^{st}d\nu_D(p,t)+O(\lambda^\infty). \tag{24}
 $$
-确实在 $t\le\epsilon_p/2$，时间尾的相对误差为 $(1+x)e^{-x}$，其中 $x=s_1(\epsilon_p-t)\gtrsim\lambda^{-\delta/2}$。其余谱用 $e^{\beta t}d\nu$ 与 $e^{\beta t}d\nu_D$ 的总质量有界，且 $(\beta-s_1)t\gtrsim\lambda^{-2\delta}$。这里 $O(\lambda^\infty)$ 指每个固定幂均成立。
+Indeed, for $t\le\epsilon_p/2$ the relative error of the time tail is $(1+x)e^{-x}$, where $x=s_1(\epsilon_p-t)\gtrsim\lambda^{-\delta/2}$. For the rest of the spectrum we use that the total masses of $e^{\beta t}d\nu$ and $e^{\beta t}d\nu_D$ are bounded and that $(\beta-s_1)t\gtrsim\lambda^{-2\delta}$. Here $O(\lambda^\infty)$ means that the bound holds for every fixed power.
 
-在半径 $r\gtrsim K_0$ 的光滑二进壳上，令 $\theta_r$ 为分割所得权。取正向边 $e_i$，$D$ 是 $j_i$ 的格散度。取一对方向 $i,j$，两散度乘子连同 $\theta_r e^{-s\epsilon_p}$ 的逆变换为核 $W_s$。令 $d_r=r^2e^{-csr^2}$，则
+On a smooth dyadic shell of radius $r\gtrsim K_0$, let $\theta_r$ be the weight obtained from the partition. Take the positive edges $e_i$; $D$ is the lattice divergence of $j_i$. Take a pair of directions $i,j$, and let the kernel $W_s$ be the inverse transform of the two divergence multipliers together with $\theta_r e^{-s\epsilon_p}$. Let $d_r=r^2e^{-csr^2}$. Then
 $$
 \|W_s\|_1\le C d_r,\qquad \|W_s\|_\infty\le C r^3d_r.
 $$
-这是缩放后分部积分所得，任意固定次 $sr^2$ 多项式均能吸入指数。故下文配对可采用核 $W_s/d_r$，空间的一次平移求和绝对花常数，一旦限定平移向量花 $Cr^3$。若要用向量 Cauchy，则把乘子拆为两个光滑包的内积，各取一个散度和半个热因子，一边用 $\theta_r$，另一边用稍宽且在其支撑恒为一的截断。除 $r e^{-csr^2/2}$ 后各自空间 $\ell^1$ 范数有界，$\ell^\infty$ 范数 $\le Cr^3$。这也适用于最外有限个环面坐标片。下列所有行和开销均在这两个包之外计算。
+This is obtained by scaling and then integrating by parts; any fixed-degree polynomial in $sr^2$ can be absorbed into the exponential. Hence the pairings below may use the kernel $W_s/d_r$: one absolute summation over spatial translations costs a constant, and once the translation vector is prescribed the cost is $Cr^3$. If a vector Cauchy inequality is to be used, the multiplier is split into the inner product of two smooth packets, each taking one divergence and half of the heat factor, one side using $\theta_r$ and the other a slightly wider cutoff that is identically one on its support. After division by $r e^{-csr^2/2}$, each has bounded spatial $\ell^1$ norm and $\ell^\infty$ norm $\le Cr^3$. This also applies to the outermost finitely many coordinate patches of the torus. All row-sum costs below are computed outside these two packets.
 
-### 8.2  只展开一次每端的传播
+### 8.2  Expanding the propagation only once at each end
 
-称 $m$ 阶项为平移族 $A_X^\dagger F$，其中 $F$ 是 §3.2 的可用向量，$|X|=m\ge1$，并满足对每个所需固定 $Z$ 有
+We call a translation family $A_X^\dagger F$ a term of order $m$ if $F$ is an admissible vector in the sense of §3.2, $|X|=m\ge1$, and for every required fixed $Z$
 $$
 \|A_ZF\|\le C\lambda^{3(m+1+|Z|)/2}.
 $$
-包括空集。允许固定各相对位移后再作绝对可和叠加。由 (1) 和 $n$ 的有限正规展开，
+This includes the empty set. Absolutely summable superpositions, taken after fixing the relative displacements, are allowed. By (1) and the finite normal-ordered expansion of $n$,
 $$
-j_i(x)=l(a_{x+e_i}^\dagger-a_x^\dagger)A_{x,x+e_i}+\text{阶数至少二的项}.
+j_i(x)=l(a_{x+e_i}^\dagger-a_x^\dagger)A_{x,x+e_i}+\text{terms of order at least two}.
 $$
-第一项为一阶。只需以下两条规则。
+The first term is of order one. Only the following two rules are needed.
 
-1. 未作外层传播的 $m,n$ 阶项按上述空间核配对，若交换中有 $q$ 次收缩，$0\le q\le \min(m,n)$，界为
+1. Pair terms of orders $m,n$, to which no outer propagation has been applied, with the spatial kernel above. If $q$ contractions occur in the commutation, $0\le q\le \min(m,n)$, the bound is
 $$
 C\lambda^{3(m+n+1-q)}
 \begin{cases}1,&q=0,\\ r^3,&q>0.\end{cases} \tag{8a}
 $$
-把两串 $A_X A_Y^\dagger$ 换序即可。单格上反复使用 $[a,a^\dagger]=1/l-2n/l^2$，将所得对角多项式向中间移，系数有界。未收缩的湮灭子作用于对侧的 $F$，任一收缩均固定相对平移。特别地，带空间包的二阶以上项范数平方不超过 $C(\lambda^{15}+r^3\lambda^9)$。外层再传播任意 $v\le s_1$，此范数平方界仍成立，由 §3 高正谱截断，超多项式误差省去。此处包平方的空间相关核同样满足上述两范数条件。
+It suffices to reorder the two strings $A_X A_Y^\dagger$. On a single site we use $[a,a^\dagger]=1/l-2n/l^2$ repeatedly and move the resulting diagonal polynomials to the middle; the coefficients are bounded. The uncontracted annihilation operators act on the $F$ of the opposite side, and any contraction fixes the relative translation. In particular, the squared norm of terms of order two or more carrying a spatial packet is at most $C(\lambda^{15}+r^3\lambda^9)$. If the outer layer is propagated further by any $v\le s_1$, this bound on the squared norm still holds by the high positive-spectrum cutoff of §3, where the superpolynomially small errors are omitted. The spatial correlation kernel of the squared packet here likewise satisfies the two norm conditions above.
 
-2. 用 (10) 传播一项时间 $w$，零次项仍属 $m$ 阶，核行和至多一。积分项为
+2. Use (10) to propagate one term for time $w$. The zeroth-order term is still of order $m$, and its kernel row sum is at most one. The integral term is
 $$
 \int_0^w e^{(w-u)\tau}\sum_Y P_u^m(X,Y) D_Y^\dagger e^{u\tau} F\,du .
 $$
-每项去掉外层传播后阶数至少 $m+1$，累计绝对系数 $\le C\sqrt{1+w}$。确因 (3) 中 $D_Y^\dagger$ 的单项为 $A_V^\dagger A_U$，$|V|=m+|U|$。对 $A_U e^{u\tau}F$ 用 (4) 的全位置版本，有新增湮灭子的全部矩界。占位叠加合法时相乘只改常数，否则为零。系数先用边反号合并为排斥核终点差分，绝对行和 $\le C(1+u)^{-1/2}$。这些估计与内部相对位移无关。高正谱截断可在固定各位移后实施，所需算符范数代价一致有界或至多多项式。
+After removal of the outer propagation each term has order at least $m+1$, and the accumulated absolute coefficient is $\le C\sqrt{1+w}$. This is indeed so because the monomials of $D_Y^\dagger$ in (3) are $A_V^\dagger A_U$, $|V|=m+|U|$. For $A_U e^{u\tau}F$ we use the version of (4) valid at all positions, which gives all moment bounds with the additional annihilation operators. When a superposition of occupied positions is legal, the multiplication changes only constants; otherwise the result is zero. The coefficients are first combined, by the sign reversal along edges, into endpoint differences of the repulsive kernel, with absolute row sum $\le C(1+u)^{-1/2}$. These estimates do not depend on the internal relative displacements. The high positive-spectrum cutoff can be carried out after the displacements have been fixed, and the operator-norm cost required is uniformly bounded or at most polynomial.
 
-具体在 $\langle j_i,e^{s\tau}j_j\rangle$ 中先展开右端。右端零次项直接用 (8a)。右端积分项把时间 $s-u$ 用自伴性移至左端，左端再展开一次。遇左端零次项仍用 (8a)，遇左端积分项则两边均至少二阶，用规则 1 的向量范数界和 Cauchy。此操作的时间开销至多 $C(1+s)$。凡至少一侧二阶，未收缩项至多 $C\lambda^{12}$，有收缩项至多 $Cr^3\lambda^9$。
+Concretely, in $\langle j_i,e^{s\tau}j_j\rangle$ we first expand the right end. For the zeroth-order term at the right end we use (8a) directly. In the integral term at the right end the time $s-u$ is moved to the left end by self-adjointness, and the left end is then expanded once. When the zeroth-order term at the left end occurs we again use (8a); when the integral term at the left end occurs both sides have order at least two, and we use the vector norm bound of rule 1 and Cauchy. The time cost of this operation is at most $C(1+s)$. Whenever at least one side has order two, the uncontracted terms are at most $C\lambda^{12}$ and the contracted terms are at most $Cr^3\lambda^9$.
 
-只剩两端一阶、右端零次的配对。无收缩部分按 (8a) 有 $\lambda^9$，另有右端差分热核 $\|\nabla P_s^1\|_1\le C(1+s)^{-1/2}$，因为此时 $F=A_{x,x+e_j}$ 与创造子取边的哪个端点无关。单收缩的 $n$ 修正至多 $Cr^3\lambda^9$，这里用 $n\le C a^\dagger a$ 及两侧各一次额外湮灭。于是只留常数收缩，即两差分间的一体热核 $P_s^1/l$，乘两次 $l$ 与 $\langle A_X,e^{s\tau}A_Y\rangle$。上述操作的每壳总误差不超过
+There remains only the pairing in which both ends are of order one and the right end is of zeroth order. The uncontracted part carries $\lambda^9$ by (8a), and in addition the differenced heat kernel at the right end gives $\|\nabla P_s^1\|_1\le C(1+s)^{-1/2}$, because here $F=A_{x,x+e_j}$ does not depend on which endpoint of the edge the creation operator takes. The $n$ correction to the single contraction is at most $Cr^3\lambda^9$; here we use $n\le C a^\dagger a$ and one additional annihilation on each side. Hence only the constant contraction is left, that is, the one-body heat kernel $P_s^1/l$ between the two differences, multiplied by two factors $l$ and by $\langle A_X,e^{s\tau}A_Y\rangle$. The total error per shell of the above operations does not exceed
 $$
 C r^2\int_0^\infty s e^{-csr^2}
 \big[(1+s)(\lambda^{12}+r^3\lambda^9)+\lambda^9(1+s)^{-1/2}\big]\,ds
 \le C(\lambda^{12} r^{-4}+\lambda^9 r^{-1}).
 $$
-按壳求和为 $O(\lambda^{8+4\delta}+\lambda^{8+\delta})=o(\lambda^8)$。特别地，此法只需一边的热核差分。若只求先验粗界，保留的常数收缩按 (4) 与 Cauchy 每壳至多 $Cr\lambda^6$，故 (24) 独立给出 $\mu(\theta)=O(\lambda^6)$，未用 (23)。
+Summed over the shells this is $O(\lambda^{8+4\delta}+\lambda^{8+\delta})=o(\lambda^8)$. In particular, this method needs a heat-kernel difference on one side only. If only an a priori rough bound is wanted, the retained constant contraction is, by (4) and Cauchy, at most $Cr\lambda^6$ per shell, so (24) independently gives $\mu(\theta)=O(\lambda^6)$, without using (23).
 
-### 8.3  主项与奇偶抵消
+### 8.3  The main term and the parity cancellation
 
-代入 (23)，因一体收缩固定平移求和中的一个相对位置（热核绝对和为一），(23) 的一致误差每壳乘上
-$r^5\int_0^\infty s e^{-csr^2}ds\le Cr$。每固定壳和固定时间的一体热核可求和，逐项用 (23) 的小 $o$。由时间指数控制和壳几何可和，总误差 $o(\lambda^8)$。
+Substitute (23). Since the one-body contraction fixes one relative position in the translation sum (the absolute sum of the heat kernel is one), the uniform error of (23) is multiplied on each shell by
+$r^5\int_0^\infty s e^{-csr^2}ds\le Cr$. For each fixed shell and fixed time the one-body heat kernel is summable, and the little $o$ of (23) is used term by term. By the exponential control in time and the geometric summability over shells, the total error is $o(\lambda^8)$.
 
-写 $k=a+b-p$，动量取模。两体平面波在边上给 $e^{i(a+b)x}(e^{ia_i}+e^{ib_i})/2$，产生腿提供 $e^{-ik_i}-1$，于是余下积分为
+Write $k=a+b-p$, with momenta taken modulo the torus periods. On an edge the two-body plane wave gives $e^{i(a+b)x}(e^{ia_i}+e^{ib_i})/2$, and the creation leg supplies $e^{-ik_i}-1$, so the remaining integral is
 $$
 \frac{2}{l^3}\int_{a,b,p}\theta(p)b_a b_b\,|V|^2\int_0^{s_1}s e^{-sH}\,ds ,
 \qquad H=\epsilon_p+\epsilon_k-\epsilon_a-\epsilon_b,
@@ -1223,134 +1222,134 @@ $$
 V=l\sum_i(1-e^{-ip_i})(e^{-ik_i}-1)(e^{ia_i}+e^{ib_i})/2
 =l\sum_i[\cos(p_i-a_i)+\cos(p_i-b_i)-\cos a_i-\cos b_i].
 $$
-这里两体配对给 $2/l^2$，一体给 $1/l$，两个电流的 $l$ 已放入 $V$。当 $|a|+|b|>c_0K_0$，因 $s_1=o(\beta)$，两 Bose 因子吸收反热指数后仍给超多项式小量。$c_0$ 固定充分小，则余域 $H\ge c|p|^2$，时间积分可换为 $H^{-2}$，误差仍超多项式小。
+Here the two-body pairing gives $2/l^2$, the one-body contraction gives $1/l$, and the $l$ of the two currents has been put into $V$. When $|a|+|b|>c_0K_0$, since $s_1=o(\beta)$, the two Bose factors absorb the inverse heat exponential and still give a superpolynomially small quantity. With $c_0$ fixed sufficiently small, $H\ge c|p|^2$ on the remaining region, and the time integral can be replaced by $H^{-2}$, again with a superpolynomially small error.
 
-令 $F=V+H$。恒有 $F(p,0,b)=F(p,a,0)=0$ 且混合二阶导数一致有界，故
+Let $F=V+H$. We have identically $F(p,0,b)=F(p,a,0)=0$, and the mixed second derivatives are uniformly bounded, so
 $$
 \left||V|^2/H^2-1\right|
 =\left|-2F/H+F^2/H^2\right|\le C|a||b|/|p|^2 .
 $$
-作 $a=\lambda A,\ b=\lambda B$，测度给 $\lambda^6$。括号内差除 $\lambda^2$ 后在固定 $p\ne0$ 趋于
-$-2 A^{\mathsf T}(\partial_a\partial_b F)(p,0,0)B/(2\epsilon_p)$。
-乘上 Bose 因子后由 $C |p|^{-2}\prod_{X=A,B}|X|/(\exp(c|X|^2)-1)$ 支配。极限在 $A$ 下为奇，积分为零。常数项删掉的低球至多 $C\rho^2 K_0^3=o(\lambda^8)$。所以
+Put $a=\lambda A,\ b=\lambda B$; the measure gives $\lambda^6$. The difference in the bars divided by $\lambda^2$ tends, for fixed $p\ne0$, to
+$-2 A^{\mathsf T}(\partial_a\partial_b F)(p,0,0)B/(2\epsilon_p)$.
+After multiplication by the Bose factors it is dominated by $C |p|^{-2}\prod_{X=A,B}|X|/(\exp(c|X|^2)-1)$. The limit is odd in $A$, and its integral is zero. The low ball removed from the constant term contributes at most $C\rho^2 K_0^3=o(\lambda^8)$. Therefore
 $$
 \mu(\theta)=2\rho^2/l^3+o(\lambda^8). \tag{25}
 $$
 
-### 8.4  磁化计数
+### 8.4  The magnetization count
 
-单格上 $l a^\dagger a=n-n(n-1)/l$。当 $l>1$，在 $n=0,1,2$ 的本征空间逐一代入得 $n(n-1)/l=(l-1)A_{xx}^\dagger A_{xx}$，其余本征空间的误差由 (1) 为 $O(\lambda^9)$。当 $l=1$ 该差恒零。用 (23) 同格同刻值，
+On a single site $l a^\dagger a=n-n(n-1)/l$. When $l>1$, substituting one by one in the eigenspaces $n=0,1,2$ gives $n(n-1)/l=(l-1)A_{xx}^\dagger A_{xx}$, and the error from the other eigenspaces is $O(\lambda^9)$ by (1). When $l=1$ this difference is identically zero. Using the same-site, same-time value of (23),
 $$
 \bar n=l\mu(\mathbb T^3)+(l-1)2\rho^2/l^2+o(\lambda^8).
 $$
-结合 §6.5 末式与 (25)，并用 $w+\theta=1$。在 $\theta$ 的支撑上 $\beta\epsilon_p\gtrsim\lambda^{-2\delta}$，故 $Mb_p+d_pK$ 的高通积分为任意幂小量。二次项合为
-$-2\bar n\rho/l+2\rho^2/l^2+2(l-1)\rho^2/l^2=-2(\bar n-\rho)\rho/l=O(\lambda^9)$，
-此处已由 §6 得 $\bar n=\rho+O(\lambda^6)$。$K$ 的线性项与 (21) 则给
+We combine this with the last formula of §6.5 and (25), and use $w+\theta=1$. On the support of $\theta$ we have $\beta\epsilon_p\gtrsim\lambda^{-2\delta}$, so the high-pass integral of $Mb_p+d_pK$ is smaller than any power. The quadratic terms combine to
+$-2\bar n\rho/l+2\rho^2/l^2+2(l-1)\rho^2/l^2=-2(\bar n-\rho)\rho/l=O(\lambda^9)$,
+where $\bar n=\rho+O(\lambda^6)$ has already been obtained in §6. The linear term of $K$ and (21) then give
 $$
 \bar n-\rho=\frac{2I}{l}(1+2G)\int_p d_p\epsilon_p+o(\lambda^8).
 $$
-由 $\epsilon_{\lambda q}/T\to S|q|^2$ 和高斯积分，展开 Bose 级数后逐项积分可得
-$I\sim T^{5/2}\zeta(5/2)/[4S(4\pi S)^{3/2}]$，
-$\int d_p\epsilon_p\sim (3/2) T^{3/2}\zeta(3/2)/(4\pi S)^{3/2}$。支配可分别用 $C|q|^2/(\exp(c|q|^2)-1)$ 与 $C(1+|q|^{-2})e^{-c|q|^2}$。最终
+By $\epsilon_{\lambda q}/T\to S|q|^2$ and Gaussian integrals, expanding the Bose series and integrating term by term gives
+$I\sim T^{5/2}\zeta(5/2)/[4S(4\pi S)^{3/2}]$,
+$\int d_p\epsilon_p\sim (3/2) T^{3/2}\zeta(3/2)/(4\pi S)^{3/2}$. For domination one can use $C|q|^2/(\exp(c|q|^2)-1)$ and $C(1+|q|^{-2})e^{-c|q|^2}$ respectively. Finally,
 $$
 C_S=\frac{3\zeta(3/2)\zeta(5/2)}{512\pi^3 S^5}(1+2G). \tag{26}
 $$
 
-## 9  简单立方格的双体常数与 Dyson 原式
+## 9  The two-body constant of the simple cubic lattice and Dyson's original formula
 
-本节独立计算 §6 的返回时间积分，并与由 Dyson 双体散射方程得到的系数逐项对照。得出磁化极限本身仍需前文证明 (26)。此处不假设 Dyson 关于多体项余量的任何结论。
+This section independently evaluates the return-time integral of §6 and compares it item by item with the coefficient obtained from Dyson's two-body scattering equation. Obtaining the magnetization limit itself still requires the preceding proof of (26). No conclusion of Dyson about the remainder of the many-body terms is assumed here.
 
-### 9.1  返回时间积分
+### 9.1  The return-time integral
 
-记 $l=2S$，$\int_p$ 表示三维环面上的归一 Haar 积分，令
+Write $l=2S$, let $\int_p$ denote the normalized Haar integral on the three-dimensional torus, and let
 $$
 g(z)=\int_p\frac{\cos(p\cdot z)}{2\sum_{i=1}^3(1-\cos p_i)},\qquad
 \alpha=6g(0)-1,\qquad \Gamma=6[g(e_1)-g(e_1+e_2)]. \tag{27}
 $$
-这积分绝对收敛，$g$ 趋于零且是正格点 Laplace 算子 $D f(z)=\sum_{\delta=\pm e_i}(f(z)-f(z+\delta))$ 的基本解。记 $g_1=g(e_1)$，$g_{11}=g(e_1+e_2)$。在 $0,e_1$ 处求值给
+This integral converges absolutely, and $g$ tends to zero and is the fundamental solution of the positive lattice Laplacian $D f(z)=\sum_{\delta=\pm e_i}(f(z)-f(z+\delta))$. Write $g_1=g(e_1)$, $g_{11}=g(e_1+e_2)$. Evaluation at $0,e_1$ gives
 $$
 \alpha=6g_1=g(0)+g(2e_1)+4g_{11}.
 $$
-矩阵 $B_{ij}=g(e_i-e_j)+g(e_i+e_j)$ 在常数向量、零和向量上的特征值分别为 $\alpha,\Gamma$。写 $c_i=\cos p_i,\ q=(c_1+c_2+c_3)/3$，则
+The matrix $B_{ij}=g(e_i-e_j)+g(e_i+e_j)$ has eigenvalues $\alpha,\Gamma$ on constant vectors and on zero-sum vectors, respectively. Write $c_i=\cos p_i,\ q=(c_1+c_2+c_3)/3$. Then
 $$
 \Gamma=\int_p\frac{c_1(1-c_2)}{1-q}
 =\frac16\int_p\frac{(c_1-c_2)^2}{1-q}
 =\frac16\int_p\frac{(c_1-c_2)^2}{1-q^2}.
 $$
-第二等号用 $\int_p c_1=0$ 和置换对称，最后将三个余弦同时反号。由于 $|c_1-c_2|\le 3(1-|q|)$ 且 $|c_1-c_2|\le 2$，有 $0<\Gamma<1$。
+The second equality uses $\int_p c_1=0$ and permutation symmetry, and the last one reverses the signs of the three cosines simultaneously. Since $|c_1-c_2|\le 3(1-|q|)$ and $|c_1-c_2|\le 2$, we have $0<\Gamma<1$.
 
-考虑两个排斥槽的相对格点坐标在偶函数上的作用。距离向量非零且非邻格时，每个方向速率为 $l$（两端各贡献 $l/2$）。相邻时向零速率改为 $l-1$，两槽直接互换对偶函数无效。处于零时仍以每方向 $l$ 跳出。$l=1$ 时零不可达，辅助定义其跳出率为同样数值。令 $u(z)$ 为从 $z$ 出发在 $\{\pm e_1\}$ 上的总期望停留时间，$u_i=u(e_i),u_0=u(0)$，则 $G=u_1$。邻碰估计给出一致可积的时间上界 $C(1+t)^{-3/2}$，而固定时间从无穷远命中概率趋零，故 $u$ 有限且趋零。用正生成元作用于时间积分即得
+Consider the action of the relative lattice coordinate of two repulsive slots on even functions. When the displacement vector is nonzero and the sites are not nearest neighbors, the rate in each direction is $l$ (each end contributes $l/2$). When they are adjacent, the rate toward zero becomes $l-1$, and a direct interchange of the two slots has no effect on even functions. At zero, the jumps out still occur at rate $l$ in each direction. For $l=1$ zero is not reachable, and as an auxiliary definition its exit rates are given the same value. Let $u(z)$ be the total expected occupation time of $\{\pm e_1\}$ starting from $z$, and $u_i=u(e_i),u_0=u(0)$. Then $G=u_1$. The neighbor-collision estimate gives a uniform integrable time bound $C(1+t)^{-3/2}$, and the hitting probability at a fixed time from infinity tends to zero, so $u$ is finite and tends to zero. Applying the positive generator to the time integral gives
 $$
 u_0=\tfrac13\sum_i u_i,\qquad
 lDu=\mathbf 1_{\{\pm e_1\}}+
 \sum_i(u_i-u_0)\mathbf 1_{\{\pm e_i\}}.
 $$
-与 $g$ 卷积得到唯一趋零解，唯一性由最大值原理。故 $lu_0=2g_1$，邻值满足 $l(u_i)_i=B e_1+B(u_i-u_0)_i$，这里右端 $e_1$ 是三维标准基。将其投影到零和空间，
+Convolution with $g$ gives the unique solution tending to zero, uniqueness being by the maximum principle. Hence $lu_0=2g_1$, and the neighbor values satisfy $l(u_i)_i=B e_1+B(u_i-u_0)_i$, where $e_1$ on the right-hand side is the standard basis vector in three dimensions. Projecting this onto the zero-sum space,
 $$
 G=\frac{\alpha}{3l}+\frac{2\Gamma}{3(l-\Gamma)},\qquad
 Q:=1+2G=1+\frac{\alpha}{3S}+\frac{4\Gamma}{3(2S-\Gamma)}. \tag{28}
 $$
 
-### 9.2  原文的单位和直接对照
+### 9.2  Units of the original papers and direct comparison
 
-引用 Freeman J. Dyson 的 [I, General Theory of Spin-Wave Interactions](https://doi.org/10.1103/PhysRev.102.1217) 和 [II, Thermodynamic Behavior of an Ideal Ferromagnet](https://doi.org/10.1103/PhysRev.102.1230)，均载于 Physical Review **102** (1956)。式号前的 I、II 指这两篇文章。以下计算只需原文的符号定义与其保留项。关键对照位置是 [I，第 1219–1220 页](https://electronicsandbooks.com/edt/manual/Magazine/P/Physical%20Review/Physical%20Review%201954-1956/root/data/PhysRev%201954-1956/pdf/PR/v102/i5/PR_v102_p1217_1.pdf#page=3)、[I，第 1224 页](https://electronicsandbooks.com/edt/manual/Magazine/P/Physical%20Review/Physical%20Review%201954-1956/root/data/PhysRev%201954-1956/pdf/PR/v102/i5/PR_v102_p1217_1.pdf#page=8)、[II，第 1241 页](https://electronicsandbooks.com/edt/manual/Magazine/P/Physical%20Review/Physical%20Review%201954-1956/root/data/PhysRev%201954-1956/pdf/PR/v102/i5/PR_v102_p1230_1.pdf#page=12) 和 [II，第 1243 页](https://electronicsandbooks.com/edt/manual/Magazine/P/Physical%20Review/Physical%20Review%201954-1956/root/data/PhysRev%201954-1956/pdf/PR/v102/i5/PR_v102_p1230_1.pdf#page=14)。
+We cite Freeman J. Dyson, [I, General Theory of Spin-Wave Interactions](https://doi.org/10.1103/PhysRev.102.1217) and [II, Thermodynamic Behavior of an Ideal Ferromagnet](https://doi.org/10.1103/PhysRev.102.1230), both in Physical Review **102** (1956). The prefixes I and II before equation numbers refer to these two papers. The computation below needs only the symbol definitions of the original papers and the terms they retain. The key places for the comparison are [I, pages 1219–1220](https://electronicsandbooks.com/edt/manual/Magazine/P/Physical%20Review/Physical%20Review%201954-1956/root/data/PhysRev%201954-1956/pdf/PR/v102/i5/PR_v102_p1217_1.pdf#page=3), [I, page 1224](https://electronicsandbooks.com/edt/manual/Magazine/P/Physical%20Review/Physical%20Review%201954-1956/root/data/PhysRev%201954-1956/pdf/PR/v102/i5/PR_v102_p1217_1.pdf#page=8), [II, page 1241](https://electronicsandbooks.com/edt/manual/Magazine/P/Physical%20Review/Physical%20Review%201954-1956/root/data/PhysRev%201954-1956/pdf/PR/v102/i5/PR_v102_p1230_1.pdf#page=12) and [II, page 1243](https://electronicsandbooks.com/edt/manual/Magazine/P/Physical%20Review/Physical%20Review%201954-1956/root/data/PhysRev%201954-1956/pdf/PR/v102/i5/PR_v102_p1230_1.pdf#page=14).
 
-* I (5) 在 $j$ 和所有有向邻向量 $\delta$ 上求和，系数为 $-J/2$。I (17),(24) 给 $\gamma_p=2\sum_i\cos p_i,\ \epsilon_p=JS(\gamma_0-\gamma_p)$。本题每无向边计一次，故 **Dyson 的 $J=1$**，能量平移不影响密度。格距、每原胞体积和 Boltzmann 常数均取一，简单立方 $\gamma_0=6,\ v=1$，I (107)–(109) 与 II (135) 给 $\theta=3T/(2\pi JS\gamma_0v)=T/(4\pi S)$。
-* I (6),(7),(12) 的场沿负 $z$，旋转自旋轴后 $L=h$，一个偏离饱和的自旋量子使场能增加 $h$。原子饱和磁矩记为 $m_{\rm at}$，原文每原子磁化强度 $M$ 需除以 $m_{\rm at}/S$ 才是题中单位。II (143) 右端方括号内正是此单位，首项 $S$。
-* I (74),(85),(90)–(92) 的 $G_0,\Gamma^s$ 分别等于 $g,\Gamma$，II (44)–(46) 的 $\alpha$ 等于 (27) 的 $\alpha$。I (103) 给简单立方 $\lambda_1=0,\lambda_2=1$，仅存一个无迹通道。在 [II，第 1243 页，式 (138)–(140)](https://electronicsandbooks.com/edt/manual/Magazine/P/Physical%20Review/Physical%20Review%201954-1956/root/data/PhysRev%201954-1956/pdf/PR/v102/i5/PR_v102_p1230_1.pdf#page=14) 中，将几何参数记为 $G_{\rm D}$，以区别于停留时间 $G$。将 I (85) 的积分代入 II (139)，简单立方格有 $G_{\rm D}=2/\Gamma=10.79695\ldots$，表列值为 $10$。代入 (138) 得
+* I (5) sums over $j$ and all directed neighbor vectors $\delta$ with coefficient $-J/2$. I (17),(24) give $\gamma_p=2\sum_i\cos p_i,\ \epsilon_p=JS(\gamma_0-\gamma_p)$. In our problem each undirected edge is counted once, so **Dyson's $J=1$**, and the energy shift does not affect the density. The lattice spacing, the volume per primitive cell and the Boltzmann constant are all taken to be one. For the simple cubic lattice $\gamma_0=6,\ v=1$, and I (107)–(109) with II (135) give $\theta=3T/(2\pi JS\gamma_0v)=T/(4\pi S)$.
+* The field in I (6),(7),(12) points along negative $z$. After rotation of the spin axes $L=h$, and one quantum of spin deviation from saturation increases the field energy by $h$. Denote the atomic saturation moment by $m_{\rm at}$; the magnetization per atom $M$ of the original papers has to be divided by $m_{\rm at}/S$ to be in the units of our problem. The square bracket on the right-hand side of II (143) is exactly in these units, with leading term $S$.
+* $G_0,\Gamma^s$ in I (74),(85),(90)–(92) equal $g,\Gamma$ respectively, and $\alpha$ in II (44)–(46) equals the $\alpha$ of (27). I (103) gives $\lambda_1=0,\lambda_2=1$ for the simple cubic lattice, so that only one traceless channel is present. In [II, page 1243, equations (138)–(140)](https://electronicsandbooks.com/edt/manual/Magazine/P/Physical%20Review/Physical%20Review%201954-1956/root/data/PhysRev%201954-1956/pdf/PR/v102/i5/PR_v102_p1230_1.pdf#page=14), denote the geometric parameter by $G_{\rm D}$ to distinguish it from the occupation time $G$. Substituting the integral of I (85) into II (139), we have $G_{\rm D}=2/\Gamma=10.79695\ldots$ for the simple cubic lattice, where the tabulated value is $10$. Substitution into (138) gives
 $$
 Q_{\rm D}=1+\frac{4}{3(G_{\rm D}S-1)}+\frac{\alpha}{3S}=Q .
 $$
-* II (136),(138),(143),(147) 的组合为 $C_1=3\pi/4,\ C_3=Q_{\rm D}C_1,\ a_3=2\zeta(3/2)\zeta(5/2)C_3$。因此亏损的首个相互作用项与 II (122) 相同，
+* The combination of II (136),(138),(143),(147) is $C_1=3\pi/4,\ C_3=Q_{\rm D}C_1,\ a_3=2\zeta(3/2)\zeta(5/2)C_3$. Hence the first interaction term of the deficit is the same as II (122),
 $$
 \frac{a_3}{S}\theta^4
 =\frac{3\zeta(3/2)\zeta(5/2)}{512\pi^3 S^5}Q\,T^4 .
 $$
-这里 $C_1$ 也能从单粒子色散的四次项 $-S\sum_i p_i^4/12$ 直接计算。相对于自由高斯热核，时长 $n/T$ 的首次修正为 $3T/(16nS)=3\pi\theta/(4n)$。整个自由项仅有 $T^{3/2+j}$，$j$ 为非负整数。具体地，将 $\int_p e^{-n\epsilon_p/T}$ 在零点作变量替换 $z_i=2\sin(p_i/2)$，体积密度 $\prod_i(1-z_i^2/4)^{-1/2}$ 展开到四次，余项在零点附近为 $O(|z|^6)$，外部指数小。积分余项为 $O((T/n)^{9/2})$，可求和，故扣除整项 $\rho_{\rm free,S}$ 确实不改变 $T^4$ 系数。
+Here $C_1$ can also be computed directly from the quartic term $-S\sum_i p_i^4/12$ of the one-particle dispersion. Relative to the free Gaussian heat kernel, the first correction for duration $n/T$ is $3T/(16nS)=3\pi\theta/(4n)$. The entire free term contains only $T^{3/2+j}$, with $j$ a nonnegative integer. Concretely, in $\int_p e^{-n\epsilon_p/T}$ make the change of variables $z_i=2\sin(p_i/2)$ at the zero point and expand the volume density $\prod_i(1-z_i^2/4)^{-1/2}$ to fourth order. The remainder is $O(|z|^6)$ near the zero point and exponentially small outside. The integrated remainder is $O((T/n)^{9/2})$, which is summable, so subtracting the whole term $\rho_{\rm free,S}$ indeed does not change the $T^4$ coefficient.
 
-**比较结论。** (26) 与按 Dyson 双体散射方程保留格点积分、精确求出的四阶系数相同。II (118) 的 $1.68$，以及 II (139),(140) 简单立方列的 $10,0.52$ 是近似数。若将后两数作为精确输入，则所有 $S$ 的系数都会严格偏大，详见 §9.4。
+**Conclusion of the comparison.** (26) agrees with the fourth-order coefficient evaluated exactly from Dyson's two-body scattering equation with the lattice integrals retained. The value $1.68$ of II (118), and the values $10,0.52$ listed for the simple cubic lattice in II (139),(140), are approximate numbers. If the latter two numbers were used as exact input, the coefficients for all $S$ would be strictly too large; see §9.4 for details.
 
-### 9.3  从 Dyson 的散射振幅复算
+### 9.3  Recomputation from Dyson's scattering amplitude
 
-为独立核对汇总公式中的几何因子，以下直接从 I (69)–(73)、II (107)–(109) 重算，不使用 I (82)、II (115) 的分数系数或表列近似值。
+To check independently the geometric factors in the summary formulas, we now recompute directly from I (69)–(73) and II (107)–(109), without using the fractional coefficients or tabulated approximate values of I (82) and II (115).
 
-设入射动量 $a,b$，半和与半差为 $P=(a+b)/2,\ r=(a-b)/2$。写 $C_\delta=\cos(P\cdot\delta),\ R_\delta=\cos(r\cdot\delta)$，所有 $\delta,\Delta$ 取六个邻向量，$d=a\cdot b,\ \eta=|a|+|b|$。记
+Let the incoming momenta be $a,b$, with half sum and half difference $P=(a+b)/2,\ r=(a-b)/2$. Write $C_\delta=\cos(P\cdot\delta),\ R_\delta=\cos(r\cdot\delta)$, where all $\delta,\Delta$ range over the six neighbor vectors, and $d=a\cdot b,\ \eta=|a|+|b|$. Denote
 $$
 \mathcal G(z)=\int_p
  \frac{\cos(p\cdot z)}
  {2\sum_i\cos P_i(\cos r_i-\cos p_i)-i0}.
 $$
-这是 I (70) 除去能量单位后的格点核。按 I (71) 去掉质心相位，波函数为 $\cos(r\cdot z)+\sum_\delta A_\delta\mathcal G(z-\delta)$，$A_{-\delta}=A_\delta$。用 I (72),(73)，即将波函数在位移 $\Delta$ 的值减去其在零点的值乘 $C_\Delta$，得到
+This is the lattice kernel of I (70) after division by the energy unit. With the center-of-mass phase removed as in I (71), the wave function is $\cos(r\cdot z)+\sum_\delta A_\delta\mathcal G(z-\delta)$, $A_{-\delta}=A_\delta$. Using I (72),(73), that is, subtracting from the value of the wave function at displacement $\Delta$ its value at zero multiplied by $C_\Delta$, we obtain
 $$
 l A_\Delta=R_\Delta-C_\Delta+
  \sum_\delta A_\delta\left[\tfrac12\mathcal G(\delta+\Delta)
  +\tfrac12\mathcal G(\delta-\Delta)-C_\Delta\mathcal G(\delta)\right]. \tag{D1}
 $$
 
-对固定 $z$ 有 $\mathcal G(z)=g(z)+o(1)$。为说明这一点，零点附近用 $w_i=2\sqrt{\cos P_i}\sin(p_i/2)$，分母变成 $|w|^2-E-i0$，$E=2\sum_i\cos P_i(1-\cos r_i)$。在固定小球 $|w|\le R$ 中，球面平均后的光滑密度写作 $F_P(t)$，$t=|w|$，在小 $P$ 下一致有界且一致 Lipschitz。径向积分与 $E=0$ 时之差等于
+For fixed $z$ we have $\mathcal G(z)=g(z)+o(1)$. To see this, near the zero point use $w_i=2\sqrt{\cos P_i}\sin(p_i/2)$; the denominator becomes $|w|^2-E-i0$, $E=2\sum_i\cos P_i(1-\cos r_i)$. In a fixed small ball $|w|\le R$, write the smooth density after spherical averaging as $F_P(t)$, $t=|w|$; it is uniformly bounded and uniformly Lipschitz for small $P$. The difference between the radial integral and its value at $E=0$ equals
 $$
 E\,\operatorname{pv}\int_0^R\frac{F_P(t)}{t^2-E}\,dt
  +i\pi\sqrt E F_P(\sqrt E)/2.
 $$
-主值中减去并加回 $F_P(\sqrt E)$，非常数部分为 $O(E|\log E|)$（含外因子 $E$），常数部分用 $\log|(R-\sqrt E)/(R+\sqrt E)|/(2\sqrt E)$ 即得 $O(E)$。球外没有奇点，故断言成立。取相反的边界值约定不影响此结论。
+In the principal value, subtract and add back $F_P(\sqrt E)$. The nonconstant part is $O(E|\log E|)$ (including the outer factor $E$), and for the constant part $\log|(R-\sqrt E)/(R+\sqrt E)|/(2\sqrt E)$ gives $O(E)$. Outside the ball there is no singularity, so the claim holds. Taking the opposite boundary-value convention does not affect this conclusion.
 
-(D1) 右端线性项极限矩阵为 $B-2g_1\mathbf 1\mathbf 1^{\mathsf T}$，特征值 $0,\Gamma,\Gamma$。因 $l\ge1>\Gamma$，可连续求逆。利用 $R_{\pm e_i}-C_{\pm e_i}=a_i b_i/2+O(\eta^4)$ 得
+The limiting matrix of the linear term on the right-hand side of (D1) is $B-2g_1\mathbf 1\mathbf 1^{\mathsf T}$, with eigenvalues $0,\Gamma,\Gamma$. Since $l\ge1>\Gamma$, it can be inverted continuously. Using $R_{\pm e_i}-C_{\pm e_i}=a_i b_i/2+O(\eta^4)$ we get
 $$
 A_{\pm e_i}=
 \frac{a_i b_i-d/3}{2(l-\Gamma)}+\frac{d}{6l}+o(\eta^2).
 \tag{D2}
 $$
-为求 $\sum R_\delta A_\delta$ 到四阶，不能把 (D2) 直接代入全部求和。将 (D1) 乘 $C_\Delta$ 求和。由 $\mathcal G$ 的差分方程，对 $\delta\ne0$ 有
-$\sum_\Delta C_\Delta\mathcal G(\delta-\Delta)=(\sum_\Delta C_\Delta R_\Delta)\mathcal G(\delta)$，故
+To find $\sum R_\delta A_\delta$ to fourth order, one cannot substitute (D2) directly into the whole sum. Multiply (D1) by $C_\Delta$ and sum. By the difference equation of $\mathcal G$, for $\delta\ne0$ we have
+$\sum_\Delta C_\Delta\mathcal G(\delta-\Delta)=(\sum_\Delta C_\Delta R_\Delta)\mathcal G(\delta)$, so
 $$
 l\sum_\delta C_\delta A_\delta=
 \left[\sum_\delta C_\delta(R_\delta-C_\delta)\right]
 \left[1+\sum_\delta A_\delta\mathcal G(\delta)\right]. \tag{D3}
 $$
-这就是 II (109)。第二括号为 $1+g_1d/l+o(\eta^2)$。第一括号等于
-$\sum_i[\cos a_i+\cos b_i-1-\cos(a_i+b_i)]$，二次项为 $d$，四次项分别关于 $a,b$ 取偶部后为 $-\sum_i a_i^2 b_i^2/4$。
+This is II (109). The second bracket is $1+g_1d/l+o(\eta^2)$. The first bracket equals
+$\sum_i[\cos a_i+\cos b_i-1-\cos(a_i+b_i)]$, whose quadratic term is $d$ and whose quartic term, after taking the even part in $a,b$ separately, is $-\sum_i a_i^2 b_i^2/4$.
 
-用 $\langle\cdot\rangle$ 表示固定长度后对两方向独立平均。令 $B_0=|a|^2|b|^2$，则 $\langle d^2\rangle=\langle\sum_i a_i^2 b_i^2\rangle=B_0/3$。由 (D3) 和 (D2) 依次得到
+Let $\langle\cdot\rangle$ denote the independent average over the two directions at fixed lengths. Let $B_0=|a|^2|b|^2$; then $\langle d^2\rangle=\langle\sum_i a_i^2 b_i^2\rangle=B_0/3$. From (D3) and (D2) we obtain in turn
 $$
 \begin{aligned}
 \left\langle\sum C_\delta A_\delta\right\rangle
@@ -1359,22 +1358,22 @@ $$
  &=B_0\left[\frac1{9(l-\Gamma)}+\frac1{18l}\right]+o(\eta^4).
 \end{aligned}
 $$
-求和得到 $B_0 Q/(12l)+o(\eta^4)$。二次项 $d/l$ 在任一独立反号对称权下都消失，故晶格色散对径向权的修正与二次项相乘也不会出现四阶贡献。
+Summation gives $B_0 Q/(12l)+o(\eta^4)$. The quadratic term $d/l$ vanishes under any weight symmetric under independent sign reversals, so the product of the lattice-dispersion correction to the radial weight with the quadratic term gives no fourth-order contribution either.
 
-II (108) 中振幅是 $-4SJ\sum R_\delta A_\delta/N$，$N$ 为格点数，故其四阶角平均为 $-JQB_0/(6N)$，与 II (114) 的 $\gamma_0=6$ 相符。II (107) 以 $(2N)^{-1}$ 对两动量求和，场权为两个 Bose 因子。记 $Z_s(x)=\sum_{n\ge1}e^{-nx}/n^s$，则在本题单位下 Dyson 取出的自由能项为
+In II (108) the amplitude is $-4SJ\sum R_\delta A_\delta/N$, where $N$ is the number of lattice sites, so its fourth-order angular average is $-JQB_0/(6N)$, in agreement with $\gamma_0=6$ in II (114). II (107) sums over the two momenta with $(2N)^{-1}$, and the field weight is two Bose factors. Write $Z_s(x)=\sum_{n\ge1}e^{-nx}/n^s$. Then in the units of our problem the free-energy term extracted by Dyson is
 $$
 -\frac{Q}{12}\left(\int_{\mathbb R^3}
 \frac{|p|^2}{\exp((S|p|^2+h)/T)-1}\frac{d^3p}{(2\pi)^3}\right)^2
 =-\frac{3Q}{16S^2}\frac{T^5}{(4\pi S)^3}Z_{5/2}(h/T)^2 .
 $$
-只对此显式项求 $h=0$ 右导数，$Z_{5/2}'(0+)=-\zeta(3/2)$，结果正是 (26) 乘 $T^4$。这个对照未对未知余项作微分，实际磁化亏损由前文在零场态中计算。
+Taking the right derivative at $h=0$ of this explicit term only, with $Z_{5/2}'(0+)=-\zeta(3/2)$, the result is exactly (26) times $T^4$. This comparison does not differentiate the unknown remainder; the actual magnetization deficit is computed in the zero-field state by the preceding sections.
 
-另作一次单位检查。[Hofmann，式 (2.3),(3.2)–(3.5)](https://arxiv.org/pdf/1510.08930#page=9) 取色散曲率 $2SJ_{\rm H}$，故 $J_{\rm H}=1/2$。其 $l_3=S^2J_{\rm H}/20$，$(8l_1+6l_2)/(5S^2J_{\rm H})=[(10S-1)\alpha+4S]/[60(10S-1)S]$。代入 (2.3) 的自由能项 $-3(8l_1+6l_2+5l_3)T^5 Z_{5/2}^2/(128\pi^3 S^7)$ 得因子 $1+\alpha/(3S)+4/[3(10S-1)]$，即将 (28) 中 $\Gamma$ 取近似值 $1/5$。
+We make one more check of the units. [Hofmann, equations (2.3),(3.2)–(3.5)](https://arxiv.org/pdf/1510.08930#page=9) takes the dispersion curvature $2SJ_{\rm H}$, so $J_{\rm H}=1/2$. There $l_3=S^2J_{\rm H}/20$, $(8l_1+6l_2)/(5S^2J_{\rm H})=[(10S-1)\alpha+4S]/[60(10S-1)S]$. Substitution into the free-energy term $-3(8l_1+6l_2+5l_3)T^5 Z_{5/2}^2/(128\pi^3 S^7)$ of (2.3) gives the factor $1+\alpha/(3S)+4/[3(10S-1)]$, that is, (28) with $\Gamma$ replaced by the approximate value $1/5$.
 
 
-### 9.4  可复算的严格数值区间
+### 9.4  Reproducible rigorous numerical intervals
 
-本节只核对舍入误差，不用于证明极限存在。[dyson_bounds.py](./dyson_bounds.py) 仅用 Python 标准库的整数和有理数运算，给出
+This section only checks rounding errors and is not used to prove the existence of the limit. [dyson_bounds.py](./dyson_bounds.py) uses only the integer and rational arithmetic of the Python standard library and gives
 $$
 \begin{aligned}
 0.51638605915197 &<\alpha<0.51638605915198,\\
@@ -1382,135 +1381,135 @@ $$
 1.64739265821251 &<Q(1/2)<1.64739265821252 .
 \end{aligned}
 $$
-由于 (28) 对 $\alpha,\Gamma$ 严格递增，原文汇总表中以 $G_{\rm D}=10,\alpha=0.52$ 作近似时，对任一允许的 $S$ 都会偏大。以下给出所用区间算法。
+Since (28) is strictly increasing in $\alpha,\Gamma$, the approximation $G_{\rm D}=10,\alpha=0.52$ in the summary table of the original paper gives too large a value for every admissible $S$. We now describe the interval algorithm used.
 
-$\alpha+1$ 和 $\Gamma$ 分别是 $\int_p W/(1-q^2)$，其中 $W=1$ 或 $(c_1-c_2)^2/6$。几何级数取 $0\le n<N=80$。记
+$\alpha+1$ and $\Gamma$ are, respectively, $\int_p W/(1-q^2)$ with $W=1$ or $(c_1-c_2)^2/6$. In the geometric series take $0\le n<N=80$. Write
 $$
 v_{nk}=6^{-2n}\binom{2n}{2k}\binom{2k}{k}^2
          \binom{2n-2k}{n-k}.
 $$
-两种权下 $\int_p Wq^{2n}$ 分别为 $\sum_{k=0}^n v_{nk}$ 和 $\sum_{k=0}^n v_{nk}/[6(k+1)^2]$。事实上，取 $(p_1,p_2)=(u+v,u-v)$ 保持归一 Haar 分布，余弦和变成 $2\cos u\cos v$，余弦差为 $-2\sin u\sin v$。用 $\int\cos^{2k}u=\binom{2k}k4^{-k}$ 与 $\int\cos^{2k}u\sin^2u=(2k+2)^{-1}\int\cos^{2k}u$ 即得。
+For the two weights $\int_p Wq^{2n}$ is $\sum_{k=0}^n v_{nk}$ and $\sum_{k=0}^n v_{nk}/[6(k+1)^2]$, respectively. Indeed, setting $(p_1,p_2)=(u+v,u-v)$ preserves the normalized Haar distribution, the sum of cosines becomes $2\cos u\cos v$, and the difference of cosines is $-2\sin u\sin v$. The claim follows from $\int\cos^{2k}u=\binom{2k}k4^{-k}$ and $\int\cos^{2k}u\sin^2u=(2k+2)^{-1}\int\cos^{2k}u$.
 
-余项在 $|q|\le2/3$ 的部分至多 $4(2/3)^{2N}$。其余由对称性取 $q>2/3$ 翻倍。置 $x_i=\sin(p_i/2)$，$y=2|x|^2/3=1-q$，$\omega=x/|x|$，此时球 $|x|^2<1/2$ 完全位于变量域。用 $d^3p/(2\pi)^3=\pi^{-3}\prod_i(1-x_i^2)^{-1/2}d^3x$ 得翻倍后积分
+The part of the remainder with $|q|\le2/3$ is at most $4(2/3)^{2N}$. For the rest, by symmetry, take $q>2/3$ and double. Put $x_i=\sin(p_i/2)$, $y=2|x|^2/3=1-q$, $\omega=x/|x|$; then the ball $|x|^2<1/2$ lies entirely in the domain of the variables. With $d^3p/(2\pi)^3=\pi^{-3}\prod_i(1-x_i^2)^{-1/2}d^3x$ the doubled integral is
 $$
 \frac{3\sqrt 6}{2\pi^2}\,c\int_0^{1/3}
  y^{j-1/2}(1-y)^{2N}
  \left\langle \frac{U(\omega)}{1-y/2}
  \prod_{i=1}^3(1-\tfrac32 y\omega_i^2)^{-1/2}\right\rangle_{\omega}\,dy ,
 $$
-两种权下 $(c,j,U)$ 分别为 $(1,0,1)$ 和 $(3/2,2,(\omega_1^2-\omega_2^2)^2)$。
+where for the two weights $(c,j,U)$ is $(1,0,1)$ and $(3/2,2,(\omega_1^2-\omega_2^2)^2)$, respectively.
 
-将角平均写为 $\sum_{d\ge0}b_d y^d$。由二项式和单位球面矩
+Write the angular average as $\sum_{d\ge0}b_d y^d$. By the binomial formula and the moments of the unit sphere
 $$
 \left\langle\prod_i\omega_i^{2k_i}\right\rangle
 =\frac{\prod_i(2k_i-1)!!}{(2\sum_i k_i+1)!!}
 $$
-可有理计算。球面矩由三维标准高斯向量的方向与长度独立直接得到。$0\le U\le1$，每个二项式系数 $\binom{2k}k/4^k\le1$，且 $\sum_{|k|=n}\prod_i\omega_i^{2k_i}\le(\sum_i\omega_i^2)^n=1$，故 $b_d\le(3/2)^{d}\sum_{m\ge0}3^{-m}=(3/2)^{d+1}$。
+it can be computed rationally. The sphere moments follow directly from the independence of the direction and length of a three-dimensional standard Gaussian vector. We have $0\le U\le1$, each binomial coefficient satisfies $\binom{2k}k/4^k\le1$, and $\sum_{|k|=n}\prod_i\omega_i^{2k_i}\le(\sum_i\omega_i^2)^n=1$, so $b_d\le(3/2)^{d}\sum_{m\ge0}3^{-m}=(3/2)^{d+1}$.
 
-取 $M=16$，令 $\mathcal B_s=B(s+1/2,2N+1)$。用 $\sum_{d<M}b_d\mathcal B_{j+d}$ 代替上式径向积分，所遗漏的正尾至多 $3(3/2)^M\mathcal B_{j+M}$，因为 $3y/2\le1/2$。延伸到 $1$ 多计的部分至多 $2(2/3)^{2N}\sum_{d<M}b_d$。这些界均为有理数，$\mathcal B_s$ 可分部积分求得。外因子的 $\sqrt6$ 以整数平方根夹住，$\pi$ 用 Machin 公式 $16\arctan(1/5)-4\arctan(1/239)$ 的交错级数前 40、41 项夹住。脚本最后将上下界向外取整到 $10^{-14}$。
+Take $M=16$ and let $\mathcal B_s=B(s+1/2,2N+1)$. Replace the radial integral above by $\sum_{d<M}b_d\mathcal B_{j+d}$. The omitted positive tail is at most $3(3/2)^M\mathcal B_{j+M}$, because $3y/2\le1/2$. The excess from extending the integral to $1$ is at most $2(2/3)^{2N}\sum_{d<M}b_d$. All these bounds are rational numbers, and $\mathcal B_s$ can be found by integration by parts. In the outer factor, $\sqrt6$ is enclosed by integer square roots, and $\pi$ is enclosed by the first 40 and 41 terms of the alternating series in Machin's formula $16\arctan(1/5)-4\arctan(1/239)$. Finally the script rounds the lower and upper bounds outward to $10^{-14}$.
 
-## 附录 A  钉扎输入的有限体积证明
+## Appendix A  Finite-volume proof of the pinning input
 
-此处给出 §1.2 所需概率命题的证明。多钉测试和返回恒等式依照 [P](https://github.com/openai/math/blob/main/preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026/paper.pdf) §§3–4，稀疏归纳沿用 P §§5–7 的思想。这里只证明本题所需版本，时间网格可对每个有限体积单独加密，取一周期完成能量比较。确定性的局域 Nash 不等式和单位流界见 §2.4a，其构造只用 §2.4 的格路。以下在 §1.3 的论证中只调用给定正则事件以后的确定性估计和由加点公式所得的无条件路径计数，因而不以 (1) 或 (2) 为前提。
+Here we prove the probabilistic propositions required in §1.2. The multi-pin test and the return identity follow [P](https://github.com/openai/math/blob/main/preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026/paper.pdf) §§3–4, and the sparse induction uses the ideas of P §§5–7. We prove only the version needed for the present problem; the time grid may be refined separately for each finite volume, and the energy comparison is completed over one period. The deterministic local Nash inequality and unit-flow bound are given in §2.4a, whose construction uses only the lattice paths of §2.4. Of the argument of §1.3 we invoke below only the deterministic estimates valid once the regularity event is given and the unconditional path count obtained from the point-insertion formula, so neither (1) nor (2) is presupposed.
 
-### A.1  同时测试
+### A.1  Simultaneous test
 
-先设所有钉有限，取 $T_0$ 为与 $D$ 不交的 $m\ge1$ 个同刻槽点，$P'=D\cup T_0$。沿实际图的各圈从 $P'$ 中每点走到严格正时长的下一个钉，得置换 $\sigma$。令
+First suppose that there are only finitely many pins. Take $T_0$ to be $m\ge1$ same-time slot points disjoint from $D$, and let $P'=D\cup T_0$. Following the cycles of the actual graph from each point of $P'$ to the next pin at strictly positive duration, we obtain a permutation $\sigma$. Let
 $$
 mr=\mathbb E_{P'}|T_0\cap\sigma(T_0)|.
 $$
-要证 $\mathbb P_D(T_0\subset B_D)\le(2r)^m$。
+We have to prove $\mathbb P_D(T_0\subset B_D)\le(2r)^m$.
 
-称多项式稳定若所有变量取值于开上半平面时非零。用到以下初等事实。
+We call a polynomial stable if it is nonzero whenever all variables take values in the open upper half-plane. The following elementary facts are used.
 
-* 有界次数的逐系数极限、变量取实数和偏微分均保持稳定或给出零多项式。极限的情形可过假定零点作不恒为零的一维复切片并用 Rouché 定理，实特化取极限即可。对偏微分，先将该变量取 $iR$ 并除以 $(iR)^k$，$k$ 为该变量次数。极限首项系数稳定，故固定其余上半平面变量后次数仍为 $k$。若 $k>0$，对数导数为 $\sum_j(z-\zeta_j)^{-1}$，$\operatorname{Im}\zeta_j\le0$，其虚部严格为负。
-* 对多重仿射稳定多项式，任意两变量按概率 $u$ 随机互换后取期望，仍稳定。固定其余变量后写 $q=a+bz+cw+ezw$。稳定性给 $\operatorname{Im}((a+bz)\overline{(c+ez)})\ge0$，因关于 $w$ 的根不在上半平面；互换 $b,c$ 后同样成立。以 $b_u=(1-u)b+uc,\ c_u=(1-u)c+ub$ 代入此虚部，结果是上述两虚部的加权和再加 $u(1-u)|b-c|^2\operatorname{Im}z$。若非平凡混合且 $b\ne c$，结果严格正，分母非零且根在下半平面。其他情形直接成立。
+* Coefficientwise limits of bounded degree, setting variables to real values, and partial differentiation all preserve stability or give the zero polynomial. For limits, take a one-dimensional complex slice through an assumed zero on which the polynomial is not identically zero and use Rouché's theorem; real specialization follows by taking a limit. For partial differentiation, first set the variable equal to $iR$ and divide by $(iR)^k$, where $k$ is the degree in this variable. The limiting leading coefficient is stable, so after the other variables have been fixed in the upper half-plane the degree is still $k$. If $k>0$, the logarithmic derivative is $\sum_j(z-\zeta_j)^{-1}$, $\operatorname{Im}\zeta_j\le0$, and its imaginary part is strictly negative.
+* For a multi-affine stable polynomial, interchanging any two variables at random with probability $u$ and taking the expectation again gives a stable polynomial. Fix the other variables and write $q=a+bz+cw+ezw$. Stability gives $\operatorname{Im}((a+bz)\overline{(c+ez)})\ge0$, because the root in $w$ is not in the upper half-plane; the same holds after interchanging $b,c$. Substituting $b_u=(1-u)b+uc,\ c_u=(1-u)c+ub$ into this imaginary part, the result is the weighted sum of the two imaginary parts above plus $u(1-u)|b-c|^2\operatorname{Im}z$. If the mixture is nontrivial and $b\ne c$, the result is strictly positive, the denominator is nonzero and the root is in the lower half-plane. The other cases are immediate.
 
-在所有钉时及时间缝切开时间圆，取槽切片的不交并 $V$，令 $\pi$ 是沿一段从每个切片到下一切片的置换。基准法则下
+Cut the time circle at all pin times and at the time seam, let $V$ be the disjoint union of the slot slices, and let $\pi$ be the permutation that carries each slice to the next slice along one segment. Under the reference law
 $$
 \mathbb E_b\prod_{i\in V}(x_i+y_{\pi(i)})
 $$
-稳定。事实上各区间独立，每段置换可用独立 Bernoulli 换位及确定置换的乘积近似。Poisson 交换用细分后每小段每边有无标记来近似，有限体积内小段中出现两个标记的总概率趋零。均匀格内排列是格内全换位 Poisson 过程长时间的极限，因为有限群上每个排列在单位时间有正概率且均匀分布平稳。分层置换只是上述各独立块复合确定层移。故从恒等置换的稳定多项式出发，在 $y$ 变量上逐次用第二条事实，取极限时全一取值非零。
+is stable. Indeed the intervals are independent, and the permutation of each segment can be approximated by products of independent Bernoulli transpositions and deterministic permutations. Poisson exchanges are approximated, after subdivision, by whether each edge has a mark in each small segment; in finite volume the total probability that two marks occur in a small segment tends to zero. A uniform on-site permutation is the long-time limit of the Poisson process of all transpositions within the site, because on the finite group every permutation has positive probability in unit time and the uniform distribution is stationary. The layered permutation is just the composition of these independent blocks with a deterministic layer shift. Hence, starting from the stable polynomial of the identity permutation, we apply the second fact successively in the $y$ variables, and in the limit the value with all variables equal to one is nonzero.
 
-逐个删除 $q\notin P'$，令 $x_q=y_q=t$ 后取 $t$ 的一次系数，稳定性保留。置换中若 $i\to q\to j$，相应两因子变成 $(x_i+t)(t+y_j)$，提取给 $x_i+y_j$；若 $q$ 是不动点则给因子二。故最后得到
+Delete the points $q\notin P'$ one by one: set $x_q=y_q=t$ and take the coefficient of first degree in $t$, which preserves stability. If $i\to q\to j$ in the permutation, the two corresponding factors become $(x_i+t)(t+y_j)$, and the extraction gives $x_i+y_j$; if $q$ is a fixed point it gives a factor two. Hence we finally obtain
 $$
 \mathbb E_b 2^{c_{P'}}\prod_{i\in P'}(x_i+y_{\sigma(i)}).
 $$
-对 $i\in P'\setminus T_0$ 的 $x_i$ 各微分一次，再令全部 $x_i=0$ 并归一化，得随机子集 $\sigma(T_0)$ 在 $\mathbb P_{P'}$ 下的稳定生成多项式。
+Differentiating once in each $x_i$ with $i\in P'\setminus T_0$, then setting all $x_i=0$ and normalizing, we obtain the stable generating polynomial of the random subset $\sigma(T_0)$ under $\mathbb P_{P'}$.
 
-若条件为指定若干点已经入选，剩余子集仍具有稳定生成多项式，因条件化只涉及求导、实特化和正数归一。任取剩余两点，其他变量置一，二元多项式 $a+bz+cw+ezw$ 的系数为非负实数且和为一。前述虚部不等式即 $bc\ge ae$，故两个入选指标协方差 $ae-bc\le0$。逐个移除条件，所有指定点同时入选概率至多单点概率之积。于是
+If we condition on certain specified points having been selected, the remaining subset still has a stable generating polynomial, because the conditioning involves only differentiation, real specialization and normalization by a positive number. Take any two of the remaining points and set the other variables to one; the coefficients of the bivariate polynomial $a+bz+cw+ezw$ are nonnegative real numbers with sum one. The inequality for the imaginary part above is just $bc\ge ae$, so the covariance of the two selection indicators is $ae-bc\le0$. Removing the conditions one by one, the probability that all specified points are selected simultaneously is at most the product of the single-point probabilities. Hence
 $$
 \mathbb P_{P'}(\sigma(T_0)=T_0)\le
 \prod_{j\in T_0}\mathbb P_{P'}(j\in\sigma(T_0))\le r^m .
 $$
-左侧的事件等于 $T_0\subset B_D$，去掉 $m$ 个钉使图权至多增大 $2^m$ 且配分函数不减，故得所求。边界全时钉用递增稠密切点取极限。固定体积图的跳跃数几乎必然有限，圈在边界的每次停留有正时长，沿实际图从 $T_0$ 至再次回到 $T_0$ 的时间有限，所有相关事件及有界权均收敛。
+The event on the left equals $T_0\subset B_D$. Removing $m$ pins increases the graph weight by a factor of at most $2^m$ and does not decrease the partition function, so the claim follows. For the boundary pinned at all times, take the limit along increasing dense sets of cut points. In a graph of fixed volume the number of jumps is almost surely finite, each stay of a cycle at the boundary has positive duration, and the time along the actual graph from $T_0$ until the next return to $T_0$ is finite, so all the events involved and the bounded weights converge.
 
-### A.2  由实际圈到每周期重采的返回概率
+### A.2  From actual cycles to return probabilities resampled in each period
 
-在 $\mathbb P_{P'}$ 下露出 $B_{P'}$ 全部轨道。按 §2.2 的分解，条件于露出 $a$，剩余图为独立洞交换、强制搬运及均匀缝补全的法则 $Q_a$ 再条件于剩余圈全都触钉，后事件的 $Q_a$ 概率几乎处处正。该分解只用基础法则和逐图计数。
+Under $\mathbb P_{P'}$ expose all trajectories of $B_{P'}$. By the decomposition of §2.2, conditionally on the exposure $a$, the remaining graph has the law $Q_a$ of independent hole exchanges, forced transport and uniform seam completion, further conditioned on all remaining cycles hitting pins, and the $Q_a$ probability of the latter event is almost everywhere positive. This decomposition uses only the base law and graph-by-graph counting.
 
-先取有限钉集 $J$，在各钉时及缝切开，洞切片并集写成 $J\sqcup U$。$Q_a$ 下的分层置换矩阵为 $\Pi$，平均为 $K$，均按列传递。由 §2.3 的外幂恒等式，
-$\mathbb E_{Q_a}\det(I-D'\Pi)=\det(I-D'K)$ 对任意确定矩阵 $D'$ 成立。取 $D'=\operatorname{diag}(W,I_U)$。若有全在 $U$ 中的圈，其指标是 $D'\Pi$ 的不变向量。若所有圈触 $J$，记后事件为 $G_J$，则 $\Pi_{UU}$ 幂零，Schur 消元给 $\det(I-D'\Pi)=\det(I-W\Sigma)$，$\Sigma$ 是下一个钉的置换矩阵。因此 $Q_a(G_J)=\det(I-K_{UU})$。该量正时 $K_{UU}$ 是谱半径小于一的非负次随机矩阵，消元后比较 $W$ 的一次项得
+First take a finite pin set $J$, cut at all pin times and at the seam, and write the union of the hole slices as $J\sqcup U$. Under $Q_a$ let the layered permutation matrix be $\Pi$ and its mean $K$, both transferring by columns. By the exterior-power identity of §2.3,
+$\mathbb E_{Q_a}\det(I-D'\Pi)=\det(I-D'K)$ holds for every deterministic matrix $D'$. Take $D'=\operatorname{diag}(W,I_U)$. If there is a cycle lying entirely in $U$, its indicator is an invariant vector of $D'\Pi$. If all cycles hit $J$, an event we denote by $G_J$, then $\Pi_{UU}$ is nilpotent and Schur elimination gives $\det(I-D'\Pi)=\det(I-W\Sigma)$, where $\Sigma$ is the permutation matrix to the next pin. Therefore $Q_a(G_J)=\det(I-K_{UU})$. When this quantity is positive, $K_{UU}$ is a nonnegative substochastic matrix with spectral radius less than one, and comparing the first-degree terms in $W$ after elimination gives
 $$
 \mathbb E_{Q_a}[\Sigma\mid G_J]=K_{JJ}+K_{JU}(I-K_{UU})^{-1}K_{UJ}.
 $$
-右式是每段重采的单体洞游走在严格正时间首次击中 $J$ 的核。
+The right-hand side is the kernel of the first hit of $J$ at strictly positive time by the one-body hole walk resampled in each segment.
 
-对于全时边界，固定上述实际露出，令 $J_n$ 取所有有限额外钉、$T_0$ 和递增稠密边界切点。$G_{J_n}$ 递增至所有剩余圈触 $P'$ 的事件，故充分大时可用该恒等式。左侧从 $i\in T_0$ 到 $T_0$ 的质量按实际轨道的有限返回和有界收敛取极限。右侧对所有 $n$ 耦合同一条未杀死的重采洞游走，严格正时间先中 $T_0$ 的事件递减。属于其交集的轨道已有有限首次正返回时间，若此前触边界就会被稠密切点检出。故交集几乎必然是先于全时边界及其他钉命中 $T_0$。取露出平均给 §1.2 的 $mr=\sum_{i\in T_0}\mathbb E_{P'}q_i$。这里对无钉圈条件化之前才能应用外幂恒等式。
+For the all-time boundary, fix the above actual exposure and let $J_n$ consist of all the finitely many extra pins, $T_0$ and increasing dense boundary cut points. $G_{J_n}$ increases to the event that all remaining cycles hit $P'$, so sufficiently far along the sequence the identity can be used. On the left, the mass from $i\in T_0$ to $T_0$ passes to the limit by the finite return of the actual trajectory and bounded convergence. On the right, couple one and the same unkilled resampled hole walk for all $n$; the events of hitting $T_0$ first at strictly positive time are decreasing. A trajectory belonging to their intersection already has a finite first positive return time, and if it had touched the boundary before that, this would be detected by the dense cut points. Hence the intersection is almost surely the event of hitting $T_0$ before the all-time boundary and the other pins. Averaging over the exposure gives $mr=\sum_{i\in T_0}\mathbb E_{P'}q_i$ of §1.2. Here the exterior-power identity can be applied only before conditioning on pin-free cycles.
 
-### A.3  稀疏测试与正则事件
+### A.3  Sparse test and the regularity event
 
-设 $\alpha_0=1/100,\ \nu_0=1/300,\ p=\beta^{-13/10}$。称一个同刻互异槽集稀疏，若每个最大范数球 $B_h(x)$ 中所占槽数至多 $L(1+h)^{\alpha_0}$，$L$ 是足够大的固定常数。我们证明每个确定同刻稀疏集 $T_0$ 都满足
+Let $\alpha_0=1/100,\ \nu_0=1/300,\ p=\beta^{-13/10}$. We call a set of distinct same-time slots sparse if the number of its slots in every maximum-norm ball $B_h(x)$ is at most $L(1+h)^{\alpha_0}$, where $L$ is a sufficiently large fixed constant. We prove that every deterministic same-time sparse set $T_0$ satisfies
 $$
 \mathbb P_D(T_0\subset B_D)\le p^{|T_0|}.
 \tag{A1}
 $$
-此处 $p$ 比 §1.2 所需的 $(5/\beta)^{10/11}$ 更小。
+Here $p$ is smaller than the $(5/\beta)^{10/11}$ required in §1.2.
 
-在每个固定体积取有限圆网格，包含时间缝、一切指定额外钉时和查询时刻，网格足够细使任一网格小段在任意钉法下发生至少一次实际换位的概率不超过 $p^6$。可行性由 §1.3 加点估计及体积有限得到。以下对网格上尚未加钉的内部槽点总数归纳，断言为 (A1) 对全部网格稀疏集成立。初始全钉情形显然。对 $T_0$ 非空且与 $D$ 不交的归纳步，$P'=D\cup T_0$ 下已知 (A1)。在此法则下先证关于任意锚点的正则性概率。
+In each fixed volume take a finite grid on the circle that contains the time seam, all specified extra pin times and the query times, and that is so fine that under any pinning the probability of at least one actual transposition in any given grid segment does not exceed $p^6$. This is possible by the point-insertion estimate of §1.3 and the finiteness of the volume. We now use induction on the total number of interior slot points on the grid that are not yet pinned; the assertion is that (A1) holds for all grid sparse sets. The initial case, with everything pinned, is obvious. In the induction step for $T_0$ nonempty and disjoint from $D$, (A1) is known under $P'=D\cup T_0$. Under this law we first prove the regularity probability with respect to an arbitrary anchor point.
 
-在网格时刻，全阻塞意味着格中指定的第一槽是障碍。局域正则条件失败的概率至多 $C R^3 p^6$，因为 $L\ge6$ 时任意六格的代表槽均稀疏。再证对固定 $z$ 有
+At a grid time, a fully blocked site has its designated first slot as an obstacle. The probability that the local regularity condition fails is at most $C R^3 p^6$, because for $L\ge6$ the representative slots of any six sites are sparse. Next we prove that for fixed $z$
 $$
-\mathbb P_{P'}(z\text{ 阻塞且所在簇关于 }z\text{ 的半径}\ge d)
+\mathbb P_{P'}(z\text{ is blocked and lies in a cluster whose radius about }z\text{ is}\ge d)
 \le C e^{-c d^\gamma},\qquad \gamma>0 .
 $$
-取固定整数 $b\ge 16$ 足够大，使 $\gamma=\log_b2\le\alpha_0$，层尺度 $d_j=64 b^j$。若从 $z$ 有步长至多八的阻塞路到距离至少 $d_j$ 的点，$j\ge1$，取两个子根为 $z$ 和首次达到距离 $d_j/2$ 的路点。两个子根沿原路各有达到距离 $d_{j-1}$ 的后续路径。反复到层零，得 $2^j$ 个叶点。首次越过半径阈值时至多超出八步格距。由 $d_i/2+8+(d_{i-1}+8)\le d_i+8$ 逐层归纳，层 $i$ 子树的叶点距其根至多 $d_i+8$。当 $i\ge1$ 时，$b\ge16$ 且 $d_i\ge1024$，故两儿子的叶集相距至少 $d_i/2-2(d_{i-1}+8)\ge d_i/4$。因而半径 $h$ 球至多见到 $2^i$ 个叶，$i$ 为满足 $d_{i+1}>8h$ 的最小非负整数，若 $i\ge j$ 则取平凡界。故叶槽集满足稀疏条件，只需预先固定足够大的 $L$。每个层 $i$ 根的第二子根至多 $C d_i^3$ 种选择，故固定根的叶集总数至多
+Take a fixed integer $b\ge 16$ so large that $\gamma=\log_b2\le\alpha_0$, and level scales $d_j=64 b^j$. If there is a blocked path with steps of length at most eight from $z$ to a point at distance at least $d_j$, $j\ge1$, take as the two child roots $z$ and the path point at which distance $d_j/2$ is first reached. Each of the two child roots has a continuation along the original path that reaches distance $d_{j-1}$. Repeating this down to level zero gives $2^j$ leaves. At the first crossing of a radius threshold the overshoot is at most eight lattice units. By $d_i/2+8+(d_{i-1}+8)\le d_i+8$ and induction over the levels, the leaves of a level $i$ subtree are at distance at most $d_i+8$ from its root. When $i\ge1$, $b\ge16$ and $d_i\ge1024$, so the leaf sets of the two children are at distance at least $d_i/2-2(d_{i-1}+8)\ge d_i/4$. Hence a ball of radius $h$ sees at most $2^i$ leaves, where $i$ is the smallest nonnegative integer with $d_{i+1}>8h$; if $i\ge j$ we take the trivial bound. Therefore the set of leaf slots satisfies the sparseness condition, provided only that a sufficiently large $L$ has been fixed in advance. For each level $i$ root there are at most $C d_i^3$ choices of the second child root, so the total number of leaf sets with a fixed root is at most
 $$
 \prod_{i=1}^j(Cd_i^3)^{2^{j-i}}\le C_b^{2^j}.
 $$
-取 $d_j\le d<d_{j+1}$，归纳假设及并集界给所示伸展指数尾，对小 $d$ 增大常数。对距锚点 $r>10R$ 的全部格将 $d=(1+r)^{\nu_0}$ 代入求和，得第二正则条件单独失败概率至多 $C e^{-cR^{\gamma\nu_0}}$。
+Taking $d_j\le d<d_{j+1}$, the induction hypothesis and the union bound give the stated stretched-exponential tail, with the constant increased for small $d$. For all sites at distance $r>10R$ from the anchor point, substituting $d=(1+r)^{\nu_0}$ and summing shows that the probability that the second regularity condition alone fails is at most $C e^{-cR^{\gamma\nu_0}}$.
 
-归纳中积分涉及网格外时刻。任一确定时刻与其前网格点之间若无实际换位，槽的障碍状态相同，因为时间缝已在网格中。因此总非正则概率至多
+The integrals in the induction involve times off the grid. If there is no actual transposition between a given deterministic time and the grid point preceding it, the obstacle status of the slots is the same, because the time seam is already in the grid. Hence the total probability of irregularity is at most
 $$
 \Delta=C R^3 p^6+C e^{-cR^{\gamma\nu_0}}+p^6 .
 $$
-该加项只在当次归纳中使用。归纳完成后任意指定查询时刻均可直接列为网格点，故第二条件仍保留单独的伸展指数尾，不带 $p^6$。
+This additional term is used only within the current induction. After the induction has been completed, any specified query time can be listed directly as a grid point, so the second condition still retains its separate stretched-exponential tail, without $p^6$.
 
 
-### A.4  多源能量比较闭合归纳
+### A.4  Multi-source energy comparison closes the induction
 
-取 $R=\lceil C_0\beta\rceil$，$C_0$ 如 §1.3。沿用该节的 $U,Q,\eta_0,f,g,e_g$，$m=|T_0|$ 现在可随体积增大。由 A.1–A.2，
+Take $R=\lceil C_0\beta\rceil$, with $C_0$ as in §1.3. We keep the $U,Q,\eta_0,f,g,e_g$ of that section; $m=|T_0|$ may now grow with the volume. By A.1–A.2,
 $$
 mr\le \mathbb E_{P'}[\langle\eta_0,Q\eta_0\rangle+
 \langle(U+U^*)\eta_0,g\rangle-e_g].
 $$
-正向或反向从每个源 $j$ 在自己的 $R$ 球内局域化，质量损失的期望至多 $Ce^{-c\beta}$。每个源非正则总时长超过 $\beta/100$ 的概率至多 $100\Delta$。在这两项开销中每个源至多支付一次，因为目标函数 $\eta_0,g$ 及其后段传播上确界至多一。留下的完整传播单项由 §1.3 的中点分割得 $C\beta^{-3/2}$，其对应终点在 $R$ 球内，至多 $C R^{\alpha_0}$ 个。因此
+Localize the forward or backward propagation from each source $j$ in its own $R$ ball; the expected loss of mass is at most $Ce^{-c\beta}$. For each source, the probability that the total irregular duration exceeds $\beta/100$ is at most $100\Delta$. Each source pays each of these two costs at most once, because the target functions $\eta_0,g$ and their later-stage propagations have supremum at most one. By the midpoint splitting of §1.3 a single entry of the remaining full propagation is $C\beta^{-3/2}$, and the corresponding endpoints lie in the $R$ ball and number at most $C R^{\alpha_0}$. Therefore
 $$
 \mathbb E_{P'}\langle\eta_0,Q\eta_0\rangle
 \le C m(\Delta+e^{-c\beta}+R^{\alpha_0}\beta^{-3/2}).
 $$
 
-对交叉项在中间三分之一时段分割并平均。每个源的局域化、坏总时长及分割时刻非正则的期望总开销仍至多 $C(\Delta+e^{-c\beta})$。固定露出与分割时刻，所有保留源共用同一个未局域化的后段伴随函数 $Y$。记 $\mu_j$ 为各保留源在中间时刻的局域质量，$J_j$ 为 §1.3 按此质量加权的单位流之和。由该节的 Young 不等式 $\|J_j\|_2\le C\beta^{-1/4}$。现证明
+For the cross term, split at a time in the middle third of the period and average. For each source, the expected total cost of localization, bad total duration and irregularity at the splitting time is still at most $C(\Delta+e^{-c\beta})$. For fixed exposure and splitting time, all retained sources share one and the same unlocalized later-stage adjoint function $Y$. Let $\mu_j$ be the localized mass of each retained source at the intermediate time, and $J_j$ the sum of the unit flows of §1.3 weighted by this mass. By the Young inequality of that section, $\|J_j\|_2\le C\beta^{-1/4}$. We now prove
 $$
 \left\|\sum_j J_j\right\|_2^2\le C m R^{\alpha_0}\beta^{-1/2}.
 $$
-距某源 $j$ 不超过 $4R$ 的源至多 $C R^{\alpha_0}$ 个，逐对 Cauchy 即可。若两源相距 $d>4R$，两局域质量的任意支点相距至少 $d/2$。单位流包络 $(1+|x|)^{-1.99}$ 的自卷积在此距离至多 $C d^{-0.98}$，可分两端半距离球及其余倍增环求和。两份质量都至多一，故同一界控制该对流的绝对配对。对每个源把远源按 $2^a R$ 分组，求和至多 $C R^{\alpha_0-0.98}$，足够。流和界得证。
+At most $C R^{\alpha_0}$ sources lie at distance at most $4R$ from a given source $j$, and for these Cauchy applied pair by pair suffices. If two sources are at distance $d>4R$, any support points of the two localized masses are at distance at least $d/2$. The self-convolution of the unit-flow envelope $(1+|x|)^{-1.99}$ at this distance is at most $C d^{-0.98}$, as is seen by splitting into the balls of half the distance around the two ends and the remaining doubling annuli and summing. Both masses are at most one, so the same bound controls the absolute pairing of this pair of flows. For each source, group the far sources by $2^a R$; the sum is at most $C R^{\alpha_0-0.98}$, which suffices. This proves the bound on the sum of the flows.
 
-因此每个分割时刻的保留配对总和至多
-$C\sqrt{m R^{\alpha_0}}\beta^{-1/4}\sqrt{\mathcal E(Y)}$。时间平均后以 §1.3 的能量损失式得
-$C\sqrt{m R^{\alpha_0}}\beta^{-3/4}\sqrt{e_g}$。两方向合计后吸收 $e_g$，得到
+Hence at each splitting time the sum of the retained pairings is at most
+$C\sqrt{m R^{\alpha_0}}\beta^{-1/4}\sqrt{\mathcal E(Y)}$. After averaging in time, the energy-loss formula of §1.3 gives
+$C\sqrt{m R^{\alpha_0}}\beta^{-3/4}\sqrt{e_g}$. Adding the two directions and absorbing $e_g$, we obtain that
 $$
 r\le C(\Delta+e^{-c\beta}+R^{\alpha_0}\beta^{-3/2})
 \le C(\beta^{-4.8}+\beta^{-1.49})\le p/2
 $$
-对充分大的 $\beta$ 一致成立。这里 $\Delta\le C\beta^{-4.8}+Ce^{-c^\prime\beta^{\gamma\nu_0}}$。固定 $b$ 后 $\gamma\nu_0>0$，可取 $\beta_0$ 使所有 $\beta\ge\beta_0$ 都有 $c^\prime\beta^{\gamma\nu_0}\ge4.8\log\beta$，再增大阈值使上式末步成立。用 A.1 即闭合 (A1)。所有常数独立于网格大小、体积和 $m$。由 A.3 可在任意确定钉集、任意确定时刻使用 §1.2 的几何概率界。再经 §1.3 可对不要求稀疏的任意固定阶得到 (1)。
+holds uniformly for sufficiently large $\beta$. Here $\Delta\le C\beta^{-4.8}+Ce^{-c^\prime\beta^{\gamma\nu_0}}$. With $b$ fixed, $\gamma\nu_0>0$, so we can choose $\beta_0$ such that $c^\prime\beta^{\gamma\nu_0}\ge4.8\log\beta$ for all $\beta\ge\beta_0$, and then increase the threshold so that the last step of the above display holds. Using A.1 closes (A1). All constants are independent of the grid size, the volume and $m$. By A.3 the geometric probability bounds of §1.2 can be used for any deterministic pin set and at any deterministic time. By §1.3 we then obtain (1) for any fixed order, without requiring sparseness.
