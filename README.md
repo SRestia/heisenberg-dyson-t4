@@ -2,6 +2,8 @@
 
 **Status:** complete proof with a verification record. Not peer reviewed. The main route uses results from unrefereed OpenAI preprints; Appendix A gives a second route for those inputs (see below).
 
+> [Project difficulty · v2](https://github.com/SRestia/ai-for-math-research/blob/main/docs/scoring-v2.md)　 **105.5 · 6-low**　 ·　 Outside the two-point boundary band
+
 Consider the nearest-neighbour quantum Heisenberg ferromagnet on the simple cubic lattice,
 $H_\Lambda=\sum_{\{x,y\},\,|x-y|_1=1}(S^2-\mathbf S_x\cdot\mathbf S_y)$, with each undirected bond counted once and fixed spin $S\in\{\tfrac12,1,\tfrac32,\dots\}$. Let $m_S(T)$ be the spontaneous magnetization: take the thermodynamic limit of the pressure first, then its right derivative at zero field, and let $T\downarrow0$ last. Let $\epsilon_p=2S\sum_{i=1}^3(1-\cos p_i)$ be the exact lattice one-magnon dispersion and $\rho_{\mathrm{free},S}(T)=\int_{[-\pi,\pi)^3}(e^{\epsilon_p/T}-1)^{-1}\,\frac{dp}{(2\pi)^3}$ the full ideal-magnon density. The paper proves
 
@@ -55,6 +57,12 @@ Neither preprint is peer reviewed. Appendix A proves the pinning inputs from P (
 7. **The constant (§9).** $1+2G$ equals the bracket above; comparison with Dyson's papers and rigorous numerical intervals.
 
 ## Difficulty in our project
+
+**[v2 · S18](https://github.com/SRestia/ai-for-math-research/blob/main/docs/scoring-v2.md#收藏册怎样读) · 2026-12-30**　**105.5 · 6-low** · Claude 105.9 · GPT 105.0. Outside the two-point boundary band.
+
+The rating estimates the difficulty of the full original problem before a solution. It does not certify the proof or establish priority. Scores on the two scales are not directly comparable.
+
+### Original rating and scale (v1, historical)
 
 In our project this problem is rated **104.7/120, layer 6-low**, the screening score from two vendors (GPT 105; Gemini 105 and 104). After the final review Claude rated it independently at 109 ± 3 (6-medium); weighting the three vendors equally gives about 106.2, still 6-low. The score rates the problem itself, Dyson's 1956 $T^4$ term, as it stood before it was solved; it is not lowered because recent OpenAI preprints supply inputs.
 
